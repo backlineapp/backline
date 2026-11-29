@@ -1,6 +1,6 @@
 {
- "total": 315,
- "actualizado": "2026-11-27",
+ "total": 317,
+ "actualizado": "2026-11-29",
  "grupos": [
   {
    "id": "el-altar-del-holocausto",
@@ -17429,6 +17429,124 @@
      "tipo": "disco",
      "enlace": "https://unlugartranquilo.bandcamp.com/album/somosfuego",
      "portada": "https://f4.bcbits.com/img/a2748861312_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "henkore",
+   "nombre": "Henkore",
+   "estilos": "Metalcore / Metal moderno",
+   "ciudad": "Pamplona",
+   "estado": "Activo",
+   "enlace_principal": "Web",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/3cOHyUtr5PGLunZY5Bg3at",
+   "apple_music": "",
+   "youtube": "https://www.youtube.com/@Henkoreband",
+   "web": "https://henkore.com",
+   "discografia": "Kill The Silence, Poisoned Dreams, Agony, Restart, The Edge",
+   "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029d2cddf50e01ec9a965a87ba",
+   "discos": [
+    {
+     "titulo": "Kill The Silence",
+     "anio": "",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/18tefJh8MLk6YmVBI3bqX5",
+     "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029d2cddf50e01ec9a965a87ba"
+    },
+    {
+     "titulo": "Poisoned Dreams",
+     "anio": "",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/track/3WHb2YtHvEPyDHGe2PJqup",
+     "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c11ff9ec313ed1e58c15e4ce"
+    },
+    {
+     "titulo": "Agony",
+     "anio": "",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/track/1ijpiWjuKWZJT3b6pMW5wG",
+     "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02cf03806911c5aa4a102fb494"
+    },
+    {
+     "titulo": "Restart",
+     "anio": "",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/track/2jCRkmbg0vC9DQWNQ3yisD",
+     "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022bf1034a96cf1f0431c2dc4a"
+    },
+    {
+     "titulo": "The Edge",
+     "anio": "",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/track/1ziijkvjxLsYQO1ULAFCBC",
+     "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ccf7c8891330c361078946db"
+    }
+   ]
+  },
+  {
+   "id": "herra",
+   "nombre": "Herra",
+   "estilos": "Metalcore / Metal moderno / Death metal melódico (en euskera)",
+   "ciudad": "Vitoria-Gasteiz",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://herra.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/2jjOeng3VHMG7YtL5KuJeL",
+   "apple_music": "https://music.apple.com/es/artist/herra/655462123",
+   "youtube": "https://www.youtube.com/channel/UCbdL7hqYcDPz8IFzhGxsVOw",
+   "web": "",
+   "discografia": "40 segundu (2026), ZAZPI (2024), Lainoak Biotzean (2022), Oroitzapenak (2022), Adimenaren Kartzela (2021), Egun Ilunak (2020), Herra (2016)",
+   "portada": "https://f4.bcbits.com/img/a2273547140_16.jpg",
+   "discos": [
+    {
+     "titulo": "40 segundu",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://herra.bandcamp.com/track/40-segundu",
+     "portada": "https://f4.bcbits.com/img/a2273547140_16.jpg"
+    },
+    {
+     "titulo": "ZAZPI",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://herra.bandcamp.com/album/zazpi",
+     "portada": "https://f4.bcbits.com/img/a3215248825_16.jpg"
+    },
+    {
+     "titulo": "Lainoak Biotzean",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://herra.bandcamp.com/track/lainoak-biotzean",
+     "portada": "https://f4.bcbits.com/img/a1229536875_16.jpg"
+    },
+    {
+     "titulo": "Oroitzapenak",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://herra.bandcamp.com/track/oroitzapenak",
+     "portada": "https://f4.bcbits.com/img/a3780731367_16.jpg"
+    },
+    {
+     "titulo": "Adimenaren Kartzela",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://herra.bandcamp.com/track/adimenaren-kartzela",
+     "portada": "https://f4.bcbits.com/img/a1207742118_16.jpg"
+    },
+    {
+     "titulo": "Egun Ilunak",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://herra.bandcamp.com/album/egun-ilunak",
+     "portada": "https://f4.bcbits.com/img/a0286173337_16.jpg"
+    },
+    {
+     "titulo": "Herra",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://herra.bandcamp.com/album/herra",
+     "portada": "https://f4.bcbits.com/img/a2728818501_16.jpg"
     }
    ]
   }
