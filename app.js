@@ -98,10 +98,13 @@
   var DE_LA_FICHA = { gestionar: true };
 
   var grupos = [];
-  // Filtros de Explorar. zona: '' (toda España), 'c:Andalucía' (una
-  // comunidad) o 'p:Cádiz' (una provincia). La zona se recuerda en el móvil.
+  // País elegido (paises.js). null si aún falta elegirlo en el arranque.
+  var pais = Pais.actual();
+  // Filtros de Explorar. zona: '' (todo el país), 'c:Andalucía' (una
+  // comunidad; en Portugal, un distrito) o 'p:Cádiz' (una provincia).
+  // La zona se recuerda en el móvil, aparte para cada país.
   var CLAVE_ZONA = 'backline-zona';
-  var estado = { texto: '', familia: null, zona: leerZona(), orden: 'az' };
+  var estado = { texto: '', familia: null, zona: '', orden: 'az' };
 
   // Grupos con conciertos próximos (se llena cuando se piden).
   var gruposConConcierto = {};
@@ -431,7 +434,8 @@
   // Al quitar el arranque, si es la primera vez se muestra la bienvenida.
   function quitarArranque() {
     var a = el.arranque;
-    if (!a || a.classList.contains('saliendo')) return;
+    // Mientras se elige el país, el arranque no se quita.
+    if (!pais || !a || a.classList.contains('saliendo')) return;
     a.classList.add('saliendo');
     setTimeout(function () {
       a.hidden = true;
@@ -470,9 +474,46 @@
     el.arranque.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') quitarArranque();
     });
-    setTimeout(quitarArranque, 2600);
-  } else {
-    Instalar.alEntrar();
+  }
+
+  // Con el país ya elegido: el arranque se va solo a los 2,6 s (o al tocarlo).
+  function arrancar() {
+    if (el.arranque) setTimeout(quitarArranque, 2600);
+    else Instalar.alEntrar();
+  }
+
+  // La primera vez: logo y selector de país. Al elegir, se entra.
+  function mostrarSelectorPais() {
+    var a = el.arranque;
+    var lema = document.getElementById('arranque-lema');
+    var pista = document.getElementById('arranque-pista');
+    var caja = document.getElementById('arranque-paises');
+    var botones = document.getElementById('arranque-botones');
+    if (!a || !caja || !botones) { Pais.elegir('es'); pais = Pais.actual(); cargarGrupos(); arrancar(); return; }
+    a.classList.add('eligiendo');
+    a.removeAttribute('role');
+    a.removeAttribute('tabindex');
+    a.removeAttribute('aria-label');
+    if (lema) lema.hidden = true;
+    if (pista) pista.hidden = true;
+    botones.textContent = '';
+    Pais.lista().forEach(function (p) {
+      var b = crear('button', 'arranque-pais');
+      b.type = 'button';
+      b.lang = p.idioma;
+      b.appendChild(crear('span', 'arranque-pais-nombre', p.nombre));
+      b.appendChild(crear('span', 'arranque-pais-idioma', p.idiomaNombre));
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!Pais.elegir(p.codigo)) return;
+        pais = Pais.actual();
+        a.classList.remove('eligiendo');
+        cargarGrupos();
+        quitarArranque();
+      });
+      botones.appendChild(b);
+    });
+    caja.hidden = false;
   }
 
   // "Instalar la app" al pie de Mis grupos. Si ya está instalada, no se ve.
@@ -828,7 +869,7 @@
     return tipo === 'p:' ? g._zona.provincia === nombre : g._zona.comunidad === nombre;
   }
 
-  // Opciones del selector: Toda España y, por orden alfabético, cada
+  // Opciones del selector: todo el país («Toda España») y, por orden alfabético, cada
   // comunidad con grupos. Si tiene varias provincias, va como grupo de
   // opciones: «Toda Andalucía» y cada provincia. Cada opción lleva cuántos grupos tiene.
   function pintarZonas() {
@@ -846,7 +887,7 @@
       return o;
     };
     el.zona.textContent = '';
-    el.zona.appendChild(opcion('', 'Toda España', grupos.length));
+    el.zona.appendChild(opcion('', pais.todo, grupos.length));
     Object.keys(comunidades).sort(orden).forEach(function (nombre) {
       var c = comunidades[nombre];
       var provincias = Object.keys(c.provincias);
@@ -872,7 +913,7 @@
   }
 
   function pintarBotonZona() {
-    el.zonaTexto.textContent = estado.zona ? estado.zona.slice(2) : 'Toda España';
+    el.zonaTexto.textContent = estado.zona ? estado.zona.slice(2) : pais.todo;
     el.zonaBoton.classList.toggle('activa', !!estado.zona);
   }
 
@@ -880,11 +921,16 @@
     estado.zona = valor;
     el.zona.value = valor;
     pintarBotonZona();
-    try { localStorage.setItem(CLAVE_ZONA, valor); } catch (e) { /* sin permiso para guardar: no pasa nada */ }
+    try { localStorage.setItem(claveZona(), valor); } catch (e) { /* sin permiso para guardar: no pasa nada */ }
+  }
+
+  // España guarda la zona como siempre; los demás países, cada uno aparte.
+  function claveZona() {
+    return pais && pais.codigo !== 'es' ? CLAVE_ZONA + '-' + pais.codigo : CLAVE_ZONA;
   }
 
   function leerZona() {
-    try { return localStorage.getItem(CLAVE_ZONA) || ''; } catch (e) { return ''; }
+    try { return localStorage.getItem(claveZona()) || ''; } catch (e) { return ''; }
   }
 
   // Fila de un grupo (portada, nombre, estilo · ciudad). La usan Explorar y Mis grupos.
@@ -1201,6 +1247,7 @@
     if (partes[0] === 'grupo' && partes[1]) {
       var id = decodeURIComponent(partes[1]);
       var grupo = grupos.filter(function (g) { return g.id === id; })[0];
+      if (!grupo) irAlPaisDelGrupo(id);
       pintarFicha(grupo);
       document.title = grupo ? grupo.nombre + ' · Backline' : 'Backline';
       mostrar('ficha');
@@ -1247,6 +1294,7 @@
     if (partes[0] === 'gestionar' && partes[1]) {
       var idG = decodeURIComponent(partes[1]);
       var grupoG = grupos.filter(function (g) { return g.id === idG; })[0];
+      if (!grupoG) irAlPaisDelGrupo(idG);
       // Si se llega desde la ficha, "volver" es como el botón atrás del móvil.
       var desdeFicha = pantallaActual === 'ficha';
       Panel.pintarGestionar(el.contenidoGestionar, grupoG, function () {
@@ -1278,6 +1326,7 @@
     // Kit para grupos: no es pestaña, se llega por enlace o desde "Mi panel".
     if (partes[0] === 'kit') {
       var grupoK = Kit.pintar(el.contenidoKit, partes[1] ? decodeURIComponent(partes[1]) : '', pantallaActual === 'panel');
+      if (partes[1] && !grupoK) irAlPaisDelGrupo(decodeURIComponent(partes[1]));
       document.title = (grupoK ? 'Kit de ' + grupoK.nombre : 'Kit para grupos') + ' · Backline';
       mostrar('kit');
       window.scrollTo(0, 0);
@@ -1447,50 +1496,89 @@
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-  fetch('grupos.json')
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function (datos) {
-      grupos = (datos.grupos || [])
-        .map(function (g, i) {
-          g._nombre = normalizar(g.nombre);
-          g._familias = familiasDe(g.estilos);
-          g._zona = Zonas.zonaDe(g.ciudad);
-          g._ordenOriginal = i; // para saber cuáles son los más nuevos
-          return g;
-        })
-        .sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); })
-        .map(function (g, i) {
-          g._acento = i % 2 ? 'acento-ambar' : 'acento-cian';
-          return g;
-        });
-      pintarFiltros();
-      pintarZonas();
-      pintarOrdenExplorar();
-      pintarLista();
-      window.addEventListener('hashchange', alCambiarRuta);
-      alCambiarRuta();
+  // Busca en qué país está un grupo (para enlaces y avisos de grupos de otro
+  // país). Devuelve el código del país o null.
+  function paisDelGrupo(id) {
+    var paises = Pais.lista();
+    return paises.reduce(function (anterior, p) {
+      return anterior.then(function (hallado) {
+        if (hallado) return hallado;
+        return fetch(p.datos).then(function (r) { return r.ok ? r.json() : { grupos: [] }; })
+          .then(function (d) {
+            return (d.grupos || []).some(function (g) { return g.id === id; }) ? p.codigo : null;
+          }, function () { return null; });
+      });
+    }, Promise.resolve(null));
+  }
 
-      // Pedir conciertos próximos de todos los grupos para Explorar.
-      Nube.proximasFechas(null).then(function (fechas) {
-        fechas.forEach(function (f) {
-          var id = f.publicacion.grupo_id;
-          // Guardar la fecha más próxima de cada grupo.
-          if (!gruposConConcierto[id] || f.fecha < gruposConConcierto[id]) {
-            gruposConConcierto[id] = f.fecha;
-          }
-        });
-        conciertosListos = true;
-        pintarOrdenExplorar();
-        if (estado.orden === 'conciertos') pintarLista();
-      }, function () { /* sin conexión: no pasa nada, el orden "Con conciertos" no aparece */ });
-    })
-    .catch(function () {
-      el.aviso.textContent = 'No se han podido cargar los grupos. Revisa la conexión y vuelve a intentarlo.';
-      el.aviso.hidden = false;
+  // Se abre un grupo que no es del país elegido: si es de otro país
+  // disponible, se cambia a ese país y se abre allí.
+  function irAlPaisDelGrupo(id) {
+    if (!pais || Pais.lista().length < 2) return;
+    paisDelGrupo(id).then(function (c) {
+      if (c && c !== pais.codigo && Pais.elegir(c)) location.reload();
     });
+  }
+
+  function cargarGrupos() {
+    estado.zona = leerZona();
+    fetch(pais.datos)
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (datos) {
+        grupos = (datos.grupos || [])
+          .map(function (g, i) {
+            g._nombre = normalizar(g.nombre);
+            g._familias = familiasDe(g.estilos);
+            g._zona = Zonas.zonaDe(g.ciudad, pais.codigo);
+            g._ordenOriginal = i; // para saber cuáles son los más nuevos
+            return g;
+          })
+          .sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); })
+          .map(function (g, i) {
+            g._acento = i % 2 ? 'acento-ambar' : 'acento-cian';
+            return g;
+          });
+        pintarFiltros();
+        pintarZonas();
+        pintarOrdenExplorar();
+        pintarLista();
+        window.addEventListener('hashchange', alCambiarRuta);
+        alCambiarRuta();
+
+        // Pedir conciertos próximos de todos los grupos para Explorar.
+        Nube.proximasFechas(null).then(function (fechas) {
+          fechas.forEach(function (f) {
+            var id = f.publicacion.grupo_id;
+            // Guardar la fecha más próxima de cada grupo.
+            if (!gruposConConcierto[id] || f.fecha < gruposConConcierto[id]) {
+              gruposConConcierto[id] = f.fecha;
+            }
+          });
+          conciertosListos = true;
+          pintarOrdenExplorar();
+          if (estado.orden === 'conciertos') pintarLista();
+        }, function () { /* sin conexión: no pasa nada, el orden "Con conciertos" no aparece */ });
+      })
+      .catch(function () {
+        el.aviso.textContent = 'No se han podido cargar los grupos. Revisa la conexión y vuelve a intentarlo.';
+        el.aviso.hidden = false;
+      });
+  }
+
+  // Arranque: con país elegido, se cargan sus grupos. Sin país: si llega con
+  // el enlace de un grupo, se entra en el país de ese grupo; si no, selector.
+  (function empezar() {
+    if (pais) { cargarGrupos(); arrancar(); return; }
+    var m = /^#\/(?:grupo|kit|gestionar)\/([^\/?#]+)/.exec(location.hash);
+    if (!m) { mostrarSelectorPais(); return; }
+    paisDelGrupo(decodeURIComponent(m[1])).then(function (c) {
+      if (c && Pais.elegir(c)) { pais = Pais.actual(); cargarGrupos(); arrancar(); }
+      else mostrarSelectorPais();
+    });
+  })();
 
   // Guarda la app en el móvil para que cargue rápido y se pueda instalar.
   // sw.js guarda cada versión entera; cuando hay una nueva completa, la

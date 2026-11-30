@@ -11,7 +11,8 @@
 // Mientras tanto, la app siempre se sirve desde la versión guardada, así que
 // nunca se mezclan archivos de dos versiones.
 //
-// Los datos de los grupos (grupos.json) van aparte y NO dependen de la
+// Los datos de los grupos (grupos.json y los de otros países, como
+// grupos-pt.json) van aparte y NO dependen de la
 // versión: se piden siempre a internet al abrir la app y, si no hay
 // conexión, se usa la última copia guardada.
 //
@@ -24,7 +25,7 @@
 // IMPORTANTE: cada vez que cambie un archivo de la app (pantallas, estilos,
 // código, iconos, tipografías), hay que subir este número. Es el único número
 // de versión. Para cambiar grupos.json NO hace falta tocarlo.
-var VERSION = 41;
+var VERSION = 42;
 
 var CACHE = 'backline-v' + VERSION;
 var ARCHIVOS = [
@@ -45,6 +46,7 @@ var ARCHIVOS = [
   'instalar.js',
   'avisos.js',
   'zonas.js',
+  'paises.js',
   'app.js',
   'manifest.json',
   'logo.svg',
@@ -60,18 +62,21 @@ var ARCHIVOS = [
   'kit/backline_siguenos_claro.png'
 ];
 
-// Última copia de los datos de los grupos. Se conserva al cambiar de versión.
+// Última copia de los datos de los grupos de cada país (ver paises.js).
+// Se conserva al cambiar de versión.
 var DATOS = 'backline-datos';
 var GRUPOS = 'grupos.json';
+var DATOS_PAISES = ['grupos.json', 'grupos-pt.json'];
 
-// Pide grupos.json a internet (comprobando siempre que sea el último) y
-// guarda la copia para usarla sin conexión.
-function gruposDeInternet() {
-  return fetch(new Request(GRUPOS, { cache: 'no-cache' })).then(function (respuesta) {
-    if (!respuesta.ok) throw new Error(GRUPOS + ': ' + respuesta.status);
+// Pide los datos de un país a internet (comprobando siempre que sean los
+// últimos) y guarda la copia para usarla sin conexión.
+function gruposDeInternet(archivo) {
+  archivo = archivo || GRUPOS;
+  return fetch(new Request(archivo, { cache: 'no-cache' })).then(function (respuesta) {
+    if (!respuesta.ok) throw new Error(archivo + ': ' + respuesta.status);
     var copia = respuesta.clone();
     return caches.open(DATOS)
-      .then(function (c) { return c.put(GRUPOS, copia); })
+      .then(function (c) { return c.put(archivo, copia); })
       .then(function () { return respuesta; });
   });
 }
@@ -117,15 +122,19 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  // Datos de los grupos: primero internet; sin conexión, la última copia.
-  if (url.pathname === new URL(GRUPOS, self.registration.scope).pathname) {
-    e.respondWith(
-      gruposDeInternet().catch(function () {
-        return caches.open(DATOS).then(function (c) { return c.match(GRUPOS); })
-          .then(function (guardado) { return guardado || Response.error(); });
-      })
-    );
-    return;
+  // Datos de los grupos (de cualquier país): primero internet; sin
+  // conexión, la última copia.
+  for (var i = 0; i < DATOS_PAISES.length; i++) {
+    var archivo = DATOS_PAISES[i];
+    if (url.pathname === new URL(archivo, self.registration.scope).pathname) {
+      e.respondWith(
+        gruposDeInternet(archivo).catch(function () {
+          return caches.open(DATOS).then(function (c) { return c.match(archivo); })
+            .then(function (guardado) { return guardado || Response.error(); });
+        })
+      );
+      return;
+    }
   }
 
   // Archivos de la app: siempre de la versión guardada.

@@ -89,6 +89,62 @@ button { font-family: inherit; }
   transition: opacity 0.4s ease;
 }
 .arranque.saliendo { opacity: 0; pointer-events: none; }
+.arranque.eligiendo { cursor: default; }
+
+/* Selector de país (solo la primera vez y si hay más de un país) */
+.arranque-paises {
+  width: min(300px, 100%);
+  margin-top: 34px;
+  text-align: center;
+  animation: aparece 0.8s ease 0.45s both;
+}
+.arranque-elige {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--tenue);
+}
+.arranque-elige-2 { margin-top: 2px; color: var(--apagado); }
+.arranque-botones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+.arranque-pais {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.arranque-pais:hover,
+.arranque-pais:focus-visible {
+  border-color: var(--ambar);
+  background: rgba(232, 161, 58, 0.08);
+  outline: none;
+}
+.arranque-pais:active { transform: scale(0.99); }
+.arranque-pais-nombre {
+  font-family: var(--titulos);
+  font-size: 17px;
+  font-weight: 600;
+}
+.arranque-pais-idioma {
+  font-size: 13px;
+  color: var(--apagado);
+}
 
 .arranque-logo {
   width: min(260px, 70vw);
@@ -124,7 +180,7 @@ button { font-family: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arranque-logo, .arranque-lema, .arranque-pista { animation: none; }
+  .arranque-logo, .arranque-lema, .arranque-pista, .arranque-paises { animation: none; }
 }
 
 /* ---------- Pantalla de bienvenida (primera vez) ---------- */

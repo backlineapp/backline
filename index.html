@@ -23,12 +23,20 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <!-- Pantalla de arranque: logo y lema -->
+  <!-- Pantalla de arranque: logo y lema (en el idioma del país elegido).
+       La primera vez, en lugar del lema, el selector de país (lo pinta app.js). -->
   <div id="arranque" class="arranque" role="button" tabindex="0" aria-label="Entrar en Backline">
     <img class="arranque-logo" src="logo.svg" alt="Backline">
-    <p class="arranque-lema">El backstage de tus grupos favoritos</p>
-    <p class="arranque-pista">Toca para entrar</p>
+    <p id="arranque-lema" class="arranque-lema">El backstage de tus grupos favoritos</p>
+    <div id="arranque-paises" class="arranque-paises" hidden>
+      <p class="arranque-elige" lang="es">Elige tu país</p>
+      <p class="arranque-elige arranque-elige-2" lang="pt-PT">Escolhe o teu país</p>
+      <div id="arranque-botones" class="arranque-botones"></div>
+    </div>
+    <p id="arranque-pista" class="arranque-pista">Toca para entrar</p>
   </div>
+  <!-- País elegido: pone el lema en su idioma antes de que se vea -->
+  <script src="paises.js"></script>
 
   <!-- Pantalla de bienvenida: solo aparece la primera vez que entras -->
   <div id="bienvenida" class="bienvenida" hidden>
