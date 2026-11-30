@@ -40,6 +40,10 @@
       datos: 'grupos.json',
       todo: 'Toda España',
       lema: 'El backstage de tus grupos favoritos',
+      // Pase del selector: escena, palabra para «grupos» y color de la banda.
+      escena: 'Escena underground española',
+      palabraGrupos: 'grupos',
+      color: 'ambar',
       publicado: true
     },
     {
@@ -50,6 +54,9 @@
       datos: 'grupos-pt.json',
       todo: 'Todo Portugal',
       lema: 'O backstage das tuas bandas favoritas',
+      escena: 'Cena underground portuguesa',
+      palabraGrupos: 'bandas',
+      color: 'cian',
       // Se abre a todos cuando la app esté entera en portugués.
       publicado: false
     }

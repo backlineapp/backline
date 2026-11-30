@@ -78,22 +78,6 @@
       if (destino) setTimeout(function () { destino.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
     }
 
-    // País: solo si hay más de uno para elegir. Al cambiar, se vuelve a ver
-    // el selector del arranque.
-    if (window.Pais && Pais.lista().length > 1 && Pais.actual()) {
-      var pais = seccion(contenedor, 'País');
-      var fila = crear('p', 'sobre-pais');
-      fila.appendChild(document.createTextNode('Estás en Backline ' + Pais.actual().nombre + '. '));
-      var cambiar = crear('button', 'enlace-pie', 'Cambiar de país');
-      cambiar.type = 'button';
-      cambiar.addEventListener('click', function () {
-        Pais.olvidar();
-        location.replace(location.pathname + location.search);
-      });
-      fila.appendChild(cambiar);
-      pais.appendChild(fila);
-    }
-
     var contacto = seccion(contenedor, 'Contacto');
     var p = crear('p');
     p.appendChild(document.createTextNode('¿Una sugerencia, un error, un grupo que falta? Escribe a '));

@@ -100,6 +100,8 @@
   var grupos = [];
   // País elegido (paises.js). null si aún falta elegirlo en el arranque.
   var pais = Pais.actual();
+  // Pinta el país en la cabecera (se define junto al selector de país).
+  var pintarCabeceraPais = function () {};
   // Filtros de Explorar. zona: '' (todo el país), 'c:Andalucía' (una
   // comunidad; en Portugal, un distrito) o 'p:Cádiz' (una provincia).
   // La zona se recuerda en el móvil, aparte para cada país.
@@ -435,7 +437,7 @@
   function quitarArranque() {
     var a = el.arranque;
     // Mientras se elige el país, el arranque no se quita.
-    if (!pais || !a || a.classList.contains('saliendo')) return;
+    if (!pais || !a || a.classList.contains('saliendo') || a.classList.contains('eligiendo')) return;
     a.classList.add('saliendo');
     setTimeout(function () {
       a.hidden = true;
@@ -482,14 +484,19 @@
     else Instalar.alEntrar();
   }
 
-  // La primera vez: logo y selector de país. Al elegir, se entra.
-  function mostrarSelectorPais() {
+  // Selector de país: logo y un «pase de backstage» por país. Sale la primera
+  // vez (si hay más de un país) y al tocar el país en la cabecera (cambio:
+  // true), con una × para cerrarlo sin cambiar nada.
+  function mostrarSelectorPais(cambio) {
     var a = el.arranque;
     var lema = document.getElementById('arranque-lema');
     var pista = document.getElementById('arranque-pista');
     var caja = document.getElementById('arranque-paises');
     var botones = document.getElementById('arranque-botones');
+    var cerrar = document.getElementById('arranque-cerrar');
     if (!a || !caja || !botones) { Pais.elegir('es'); pais = Pais.actual(); cargarGrupos(); arrancar(); return; }
+    a.hidden = false;
+    a.classList.remove('saliendo');
     a.classList.add('eligiendo');
     a.removeAttribute('role');
     a.removeAttribute('tabindex');
@@ -498,13 +505,37 @@
     if (pista) pista.hidden = true;
     botones.textContent = '';
     Pais.lista().forEach(function (p) {
-      var b = crear('button', 'arranque-pais');
+      var b = crear('button', 'pase pase-' + p.color);
       b.type = 'button';
       b.lang = p.idioma;
-      b.appendChild(crear('span', 'arranque-pais-nombre', p.nombre));
-      b.appendChild(crear('span', 'arranque-pais-idioma', p.idiomaNombre));
+      b.setAttribute('aria-label', p.nombre + ' · ' + p.idiomaNombre);
+      if (cambio && pais && pais.codigo === p.codigo) b.classList.add('pase-actual');
+      var banda = crear('span', 'pase-banda');
+      banda.appendChild(crear('span', null, 'ALL ACCESS'));
+      b.appendChild(banda);
+      var cuerpo = crear('span', 'pase-cuerpo');
+      // Sin el nombre del país: la escena ya lo dice (y el código, en marca de agua).
+      cuerpo.appendChild(crear('span', 'pase-nombre', p.escena));
+      var pie = crear('span', 'pase-pie');
+      pie.appendChild(crear('span', 'pase-idioma', p.idiomaNombre));
+      var cuenta = crear('span', 'pase-cuenta');
+      pie.appendChild(cuenta);
+      cuerpo.appendChild(pie);
+      b.appendChild(cuerpo);
+      b.appendChild(crear('span', 'pase-codigo', p.codigo.toUpperCase()));
+      // Cuántos grupos tiene cada país (llega un momento después).
+      fetch(p.datos).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        var n = d && d.grupos ? d.grupos.length : 0;
+        if (n) cuenta.textContent = n + ' ' + p.palabraGrupos;
+      }, function () {});
       b.addEventListener('click', function (e) {
         e.stopPropagation();
+        if (cambio) {
+          if (pais && pais.codigo === p.codigo) { cerrarSelectorPais(); return; }
+          // Otro país: se guarda y se abre la app de nuevo, desde el principio.
+          if (Pais.elegir(p.codigo)) location.replace(location.pathname + location.search);
+          return;
+        }
         if (!Pais.elegir(p.codigo)) return;
         pais = Pais.actual();
         a.classList.remove('eligiendo');
@@ -513,8 +544,51 @@
       });
       botones.appendChild(b);
     });
+    if (cerrar) {
+      cerrar.hidden = !cambio;
+      cerrar.onclick = function (e) { e.stopPropagation(); cerrarSelectorPais(); };
+    }
+    if (cambio) {
+      // Tecla Escape: cerrar sin cambiar.
+      document.addEventListener('keydown', function alPulsar(e) {
+        if (e.key !== 'Escape') return;
+        document.removeEventListener('keydown', alPulsar);
+        if (a.classList.contains('eligiendo')) cerrarSelectorPais();
+      });
+    }
     caja.hidden = false;
   }
+
+  // Cerrar el selector abierto desde la cabecera, sin cambiar de país.
+  function cerrarSelectorPais() {
+    var a = el.arranque;
+    a.classList.add('saliendo');
+    setTimeout(function () {
+      a.hidden = true;
+      a.classList.remove('saliendo', 'eligiendo');
+      document.getElementById('arranque-paises').hidden = true;
+      document.getElementById('arranque-cerrar').hidden = true;
+      var lema = document.getElementById('arranque-lema');
+      var pista = document.getElementById('arranque-pista');
+      if (lema) lema.hidden = false;
+      if (pista) pista.hidden = false;
+    }, 400);
+  }
+
+  // País en la cabecera (ES, PT…): solo si hay más de un país.
+  (function () {
+    var boton = document.getElementById('pais-boton');
+    if (!boton) return;
+    function pintar() {
+      if (!pais || Pais.lista().length < 2) { boton.hidden = true; return; }
+      document.getElementById('pais-codigo').textContent = pais.codigo.toUpperCase();
+      boton.setAttribute('aria-label', 'País: ' + pais.nombre + '. Cambiar de país');
+      boton.hidden = false;
+    }
+    boton.addEventListener('click', function () { mostrarSelectorPais(true); });
+    pintarCabeceraPais = pintar;
+    pintar();
+  })();
 
   // "Instalar la app" al pie de Mis grupos. Si ya está instalada, no se ve.
   el.pieInstalar.hidden = Instalar.instalada();
@@ -1522,6 +1596,7 @@
 
   function cargarGrupos() {
     estado.zona = leerZona();
+    pintarCabeceraPais();
     fetch(pais.datos)
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);

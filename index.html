@@ -28,9 +28,8 @@
   <div id="arranque" class="arranque" role="button" tabindex="0" aria-label="Entrar en Backline">
     <img class="arranque-logo" src="logo.svg" alt="Backline">
     <p id="arranque-lema" class="arranque-lema">El backstage de tus grupos favoritos</p>
+    <button id="arranque-cerrar" class="arranque-cerrar" type="button" aria-label="Cerrar" hidden>×</button>
     <div id="arranque-paises" class="arranque-paises" hidden>
-      <p class="arranque-elige" lang="es">Elige tu país</p>
-      <p class="arranque-elige arranque-elige-2" lang="pt-PT">Escolhe o teu país</p>
       <div id="arranque-botones" class="arranque-botones"></div>
     </div>
     <p id="arranque-pista" class="arranque-pista">Toca para entrar</p>
@@ -72,6 +71,13 @@
     <a href="#/explorar" class="logo" aria-label="Backline, ir a Explorar">
       <img src="logo.svg" alt="Backline">
     </a>
+    <!-- País en el que estás: al tocarlo se vuelve a elegir (solo si hay más de uno) -->
+    <button id="pais-boton" class="pais-boton" type="button" hidden>
+      <span id="pais-codigo"></span>
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </header>
 
   <main id="app">

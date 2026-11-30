@@ -93,81 +93,128 @@ button { font-family: inherit; }
 
 /* Selector de país (solo la primera vez y si hay más de un país) */
 .arranque-paises {
-  width: min(300px, 100%);
-  margin-top: 34px;
+  width: min(330px, 100%);
+  margin-top: 40px;
   text-align: center;
   animation: aparece 0.8s ease 0.45s both;
 }
-.arranque-elige {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--tenue);
-}
-.arranque-elige-2 { margin-top: 2px; color: var(--apagado); }
 .arranque-botones {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 16px;
+  margin-top: 22px;
 }
-.arranque-pais {
+
+/* Cada país es un «pase de backstage» */
+.pase {
+  position: relative;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
   width: 100%;
-  min-height: 52px;
-  padding: 14px 18px;
+  min-height: 132px;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--linea);
-  border-radius: 12px;
-  background: var(--superficie);
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--superficie-2), var(--superficie));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   color: var(--texto);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.arranque-pais:hover,
-.arranque-pais:focus-visible {
-  border-color: var(--ambar);
-  background: rgba(232, 161, 58, 0.08);
-  outline: none;
+/* Ranura del cordón */
+.pase::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 46px;
+  height: 8px;
+  margin-left: -23px;
+  border-radius: 4px;
+  background: var(--fondo-hondo);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
 }
-.arranque-pais:active { transform: scale(0.99); }
-.arranque-pais-nombre {
+.pase:hover, .pase:focus-visible { border-color: var(--tenue); outline: none; }
+.pase:active { transform: scale(0.985); }
+.pase-actual { border-color: var(--tenue); }
+.pase-banda {
+  flex: 0 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pase-banda span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
   font-family: var(--titulos);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--fondo);
 }
-.arranque-pais-idioma {
-  font-size: 13px;
+.pase-ambar .pase-banda { background: var(--ambar); }
+.pase-cian .pase-banda { background: var(--cian); }
+.pase-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 30px 18px 14px;
+}
+.pase-nombre {
+  max-width: 13ch;
+  padding-right: 34px;
+  font-family: var(--titulos);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.pase-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+.pase-idioma {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--apagado);
+}
+.pase-cuenta { font-family: var(--titulos); font-size: 15px; font-weight: 600; }
+/* Código del país, en marca de agua */
+.pase-codigo {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  font-family: var(--titulos);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(234, 238, 244, 0.07);
+  pointer-events: none;
 }
 
-.arranque-logo {
-  width: min(260px, 70vw);
-  height: auto;
-  animation: aparece-logo 0.9s cubic-bezier(.2, .8, .2, 1) both;
-}
-.arranque-lema {
-  margin: 18px 0 0;
-  font-size: 14.5px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--tenue);
-  text-align: center;
-  animation: aparece 1s ease 0.5s both;
-}
-.arranque-pista {
+/* Cerrar el selector abierto desde la cabecera */
+.arranque-cerrar {
   position: absolute;
-  bottom: calc(54px + env(safe-area-inset-bottom));
-  margin: 0;
-  font-size: 12px;
-  color: var(--apagado);
-  animation: aparece 1s ease 1.1s both;
+  top: calc(env(safe-area-inset-top) + 12px);
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tenue);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
 }
+.arranque-cerrar:hover, .arranque-cerrar:focus-visible { color: var(--texto); background: var(--superficie); outline: none; }
 
 @keyframes aparece-logo {
   0% { transform: scale(0.7); opacity: 0; }
@@ -291,7 +338,28 @@ button { font-family: inherit; }
   background: linear-gradient(180deg, var(--superficie), var(--fondo));
   border-bottom: 1px solid var(--linea);
 }
+.cabecera { display: flex; align-items: center; justify-content: space-between; }
 .logo { display: inline-block; line-height: 0; }
+
+/* País en la cabecera: ES ▾ */
+.pais-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--tenue);
+  font-family: var(--titulos);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.pais-boton:hover, .pais-boton:focus-visible { color: var(--texto); border-color: var(--tenue); outline: none; }
+.pais-boton[hidden] { display: none; }
 .logo img { height: 30px; width: auto; }
 
 #app {
