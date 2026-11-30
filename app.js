@@ -726,8 +726,10 @@
 
   function pintarFiltros() {
     el.filtros.textContent = '';
+    // Los estilos, en orden alfabético ("Todos" siempre el primero).
     var opciones = [{ nombre: 'Todos', valor: null }].concat(
       FAMILIAS.map(function (f) { return { nombre: f.nombre, valor: f.nombre }; })
+        .sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }); })
     );
     opciones.forEach(function (op) {
       var b = crear('button', 'filtro', op.nombre);
