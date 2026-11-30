@@ -110,7 +110,7 @@ button { font-family: inherit; }
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 132px;
+  min-height: 118px;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--linea);
@@ -160,9 +160,8 @@ button { font-family: inherit; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 30px 18px 14px;
+  justify-content: center;
+  padding: 30px 18px 18px;
 }
 .pase-nombre {
   max-width: 13ch;
@@ -173,19 +172,6 @@ button { font-family: inherit; }
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
-.pase-pie {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 10px;
-}
-.pase-idioma {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--apagado);
-}
-.pase-cuenta { font-family: var(--titulos); font-size: 15px; font-weight: 600; }
 /* Código del país, en marca de agua */
 .pase-codigo {
   position: absolute;

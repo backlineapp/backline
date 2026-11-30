@@ -36,13 +36,11 @@
       codigo: 'es',
       nombre: 'España',
       idioma: 'es',
-      idiomaNombre: 'Español',
       datos: 'grupos.json',
       todo: 'Toda España',
       lema: 'El backstage de tus grupos favoritos',
-      // Pase del selector: escena, palabra para «grupos» y color de la banda.
+      // Pase del selector: escena y color de la banda.
       escena: 'Escena underground española',
-      palabraGrupos: 'grupos',
       color: 'ambar',
       publicado: true
     },
@@ -50,12 +48,10 @@
       codigo: 'pt',
       nombre: 'Portugal',
       idioma: 'pt-PT',
-      idiomaNombre: 'Português',
       datos: 'grupos-pt.json',
       todo: 'Todo Portugal',
       lema: 'O backstage das tuas bandas favoritas',
       escena: 'Cena underground portuguesa',
-      palabraGrupos: 'bandas',
       color: 'cian',
       // Se abre a todos cuando la app esté entera en portugués.
       publicado: false

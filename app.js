@@ -508,7 +508,7 @@
       var b = crear('button', 'pase pase-' + p.color);
       b.type = 'button';
       b.lang = p.idioma;
-      b.setAttribute('aria-label', p.nombre + ' · ' + p.idiomaNombre);
+      b.setAttribute('aria-label', p.nombre);
       if (cambio && pais && pais.codigo === p.codigo) b.classList.add('pase-actual');
       var banda = crear('span', 'pase-banda');
       banda.appendChild(crear('span', null, 'ALL ACCESS'));
@@ -516,18 +516,8 @@
       var cuerpo = crear('span', 'pase-cuerpo');
       // Sin el nombre del país: la escena ya lo dice (y el código, en marca de agua).
       cuerpo.appendChild(crear('span', 'pase-nombre', p.escena));
-      var pie = crear('span', 'pase-pie');
-      pie.appendChild(crear('span', 'pase-idioma', p.idiomaNombre));
-      var cuenta = crear('span', 'pase-cuenta');
-      pie.appendChild(cuenta);
-      cuerpo.appendChild(pie);
       b.appendChild(cuerpo);
       b.appendChild(crear('span', 'pase-codigo', p.codigo.toUpperCase()));
-      // Cuántos grupos tiene cada país (llega un momento después).
-      fetch(p.datos).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-        var n = d && d.grupos ? d.grupos.length : 0;
-        if (n) cuenta.textContent = n + ' ' + p.palabraGrupos;
-      }, function () {});
       b.addEventListener('click', function (e) {
         e.stopPropagation();
         if (cambio) {
