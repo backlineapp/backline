@@ -510,14 +510,11 @@
       b.lang = p.idioma;
       b.setAttribute('aria-label', p.nombre);
       if (cambio && pais && pais.codigo === p.codigo) b.classList.add('pase-actual');
-      var banda = crear('span', 'pase-banda');
-      banda.appendChild(crear('span', null, 'ALL ACCESS'));
-      b.appendChild(banda);
+      // Pase en vertical: ranura del cordón, nombre del país y banda «All access».
       var cuerpo = crear('span', 'pase-cuerpo');
-      // Solo el nombre del país (el pase «All access» ya lo dice todo).
       cuerpo.appendChild(crear('span', 'pase-nombre', p.nombre));
       b.appendChild(cuerpo);
-      b.appendChild(crear('span', 'pase-codigo', p.codigo.toUpperCase()));
+      b.appendChild(crear('span', 'pase-banda', 'ALL ACCESS'));
       b.addEventListener('click', function (e) {
         e.stopPropagation();
         if (cambio) {
