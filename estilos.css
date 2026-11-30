@@ -110,7 +110,7 @@ button { font-family: inherit; }
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 118px;
+  min-height: 108px;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--linea);
@@ -164,10 +164,9 @@ button { font-family: inherit; }
   padding: 30px 18px 18px;
 }
 .pase-nombre {
-  max-width: 13ch;
   padding-right: 34px;
   font-family: var(--titulos);
-  font-size: 24px;
+  font-size: 30px;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.01em;

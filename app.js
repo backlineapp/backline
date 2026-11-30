@@ -514,8 +514,8 @@
       banda.appendChild(crear('span', null, 'ALL ACCESS'));
       b.appendChild(banda);
       var cuerpo = crear('span', 'pase-cuerpo');
-      // Sin el nombre del país: la escena ya lo dice (y el código, en marca de agua).
-      cuerpo.appendChild(crear('span', 'pase-nombre', p.escena));
+      // Solo el nombre del país (el pase «All access» ya lo dice todo).
+      cuerpo.appendChild(crear('span', 'pase-nombre', p.nombre));
       b.appendChild(cuerpo);
       b.appendChild(crear('span', 'pase-codigo', p.codigo.toUpperCase()));
       b.addEventListener('click', function (e) {
