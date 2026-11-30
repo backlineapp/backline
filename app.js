@@ -779,7 +779,9 @@
     FAMILIAS.forEach(function (f) {
       cuantos[f.nombre] = cfg.grupos.filter(function (g) { return g._familias.indexOf(f.nombre) !== -1; }).length;
     });
-    var familias = FAMILIAS.map(function (f) { return f.nombre; }).filter(function (n) { return cuantos[n] > 0; });
+    // Los estilos, en orden alfabético.
+    var familias = FAMILIAS.map(function (f) { return f.nombre; }).filter(function (n) { return cuantos[n] > 0; })
+      .sort(function (a, b) { return a.localeCompare(b, 'es', { sensitivity: 'base' }); });
     if (est.familia && familias.indexOf(est.familia) === -1) est.familia = null;
     var selE = nuevoSelector('Filtrar por estilo');
     var o = crear('option', null, 'Todos los estilos (' + cfg.grupos.length + ')'); o.value = ''; selE.appendChild(o);
