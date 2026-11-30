@@ -432,6 +432,31 @@ button { font-family: inherit; }
 }
 .flecha { color: var(--apagado); font-size: 16px; }
 
+/* Explorar: botón pequeño para seguir sin entrar en la ficha */
+.fila-seguir { position: relative; }
+.tarjeta.con-seguir { padding-right: 88px; }
+.seguir-mini {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 64px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fondo);
+  background: var(--acento);
+  border: 1px solid var(--acento);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.seguir-mini[aria-pressed="true"] {
+  color: var(--tenue);
+  background: transparent;
+  border-color: var(--linea);
+  font-size: 14px;
+}
+
 /* Número de grupos y filtro por zona, en la misma línea */
 .fila-contador {
   display: flex;

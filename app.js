@@ -443,7 +443,10 @@
     setTimeout(function () {
       a.hidden = true;
       var sigoAlguno = grupos.some(function (g) { return Seguidos.sigo(g.id); });
-      if (esPrimeraVez() && !sigoAlguno && el.bienvenida) {
+      // Quien llega con el enlace de una ficha o del kit va directo a esa
+      // pantalla, sin bienvenida: viene a ver ese grupo.
+      var llegaConEnlace = /^#\/(grupo|kit)\//.test(location.hash);
+      if (esPrimeraVez() && !sigoAlguno && !llegaConEnlace && el.bienvenida) {
         el.bienvenida.hidden = false;
       } else {
         Instalar.alEntrar();
@@ -869,7 +872,7 @@
       return;
     }
 
-    el.lista.appendChild(filas(visibles));
+    el.lista.appendChild(filas(visibles, true));
   }
 
   // ---------- Filtro por zona (Explorar) ----------
@@ -932,9 +935,11 @@
   }
 
   // Fila de un grupo (portada, nombre, estilo · ciudad). La usan Explorar y Mis grupos.
-  function filaGrupo(g) {
+  // En Explorar lleva además un botón pequeño para seguir al grupo sin entrar
+  // en su ficha (en Mis grupos no, para no quitar filas sin querer).
+  function filaGrupo(g, conSeguir) {
     var li = document.createElement('li');
-    var a = crear('a', 'tarjeta ' + g._acento);
+    var a = crear('a', 'tarjeta ' + g._acento + (conSeguir ? ' con-seguir' : ''));
     a.href = '#/grupo/' + encodeURIComponent(g.id);
     a.appendChild(imagenPortada(g, {
       clase: 'portada',
@@ -948,16 +953,40 @@
     // La ciudad, en su propia línea para que no se corte detrás de estilos largos.
     if (g.ciudad) texto.appendChild(crear('p', 'tarjeta-ciudad', g.ciudad));
     a.appendChild(texto);
-    var flecha = crear('span', 'flecha', '›');
-    flecha.setAttribute('aria-hidden', 'true');
-    a.appendChild(flecha);
+    if (!conSeguir) {
+      var flecha = crear('span', 'flecha', '›');
+      flecha.setAttribute('aria-hidden', 'true');
+      a.appendChild(flecha);
+    }
     li.appendChild(a);
+    if (conSeguir) {
+      li.className = 'fila-seguir';
+      li.appendChild(botonSeguirMini(g));
+    }
     return li;
   }
 
-  function filas(lista) {
+  // Botón pequeño de la lista: "Seguir" o, si ya lo sigues, una marca ✓.
+  function botonSeguirMini(grupo) {
+    var b = crear('button', 'seguir-mini ' + grupo._acento);
+    b.type = 'button';
+    function actualizar() {
+      var sigo = Seguidos.sigo(grupo.id);
+      b.textContent = sigo ? '✓' : 'Seguir';
+      b.setAttribute('aria-pressed', String(sigo));
+      b.setAttribute('aria-label', (sigo ? 'Dejar de seguir a ' : 'Seguir a ') + grupo.nombre);
+    }
+    b.addEventListener('click', function () {
+      Seguidos.alternar(grupo.id);
+      actualizar();
+    });
+    actualizar();
+    return b;
+  }
+
+  function filas(lista, conSeguir) {
     var trozo = document.createDocumentFragment();
-    lista.forEach(function (g) { trozo.appendChild(filaGrupo(g)); });
+    lista.forEach(function (g) { trozo.appendChild(filaGrupo(g, conSeguir)); });
     return trozo;
   }
 
