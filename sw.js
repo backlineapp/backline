@@ -25,7 +25,7 @@
 // IMPORTANTE: cada vez que cambie un archivo de la app (pantallas, estilos,
 // código, iconos, tipografías), hay que subir este número. Es el único número
 // de versión. Para cambiar grupos.json NO hace falta tocarlo.
-var VERSION = 43;
+var VERSION = 44;
 
 var CACHE = 'backline-v' + VERSION;
 var ARCHIVOS = [
@@ -47,6 +47,8 @@ var ARCHIVOS = [
   'avisos.js',
   'zonas.js',
   'paises.js',
+  'textos.js',
+  'textos-pt.js',
   'app.js',
   'manifest.json',
   'logo.svg',
@@ -157,7 +159,7 @@ self.addEventListener('push', function (e) {
   e.waitUntil(self.registration.showNotification(titulo, {
     body: datos.texto || '',
     icon: 'icono-192.png',
-    lang: 'es',
+    lang: datos.idioma || 'es',
     // Un aviso nuevo de la misma publicación sustituye al anterior.
     tag: datos.etiqueta || undefined,
     data: { ruta: typeof datos.ruta === 'string' ? datos.ruta : '' }

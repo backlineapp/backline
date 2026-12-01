@@ -242,7 +242,8 @@
 
   // Opciones con todas las comunidades y provincias de España (sin números),
   // para elegir zona aunque todavía no haya nada en ella.
-  function opcionesTodas(select, textoTodo) {
+  // pais: 'es' (o nada) o 'pt'. En Portugal, los distritos (un solo nivel).
+  function opcionesTodas(select, textoTodo, pais) {
     var opcion = function (valor, texto) {
       var o = document.createElement('option');
       o.value = valor;
@@ -251,6 +252,11 @@
     };
     select.textContent = '';
     select.appendChild(opcion('', textoTodo));
+    if (pais === 'pt') {
+      DISTRITOS_PT.slice().sort(function (a, b) { return a.localeCompare(b, 'pt'); })
+        .forEach(function (d) { select.appendChild(opcion('c:' + d, d)); });
+      return;
+    }
     comunidades().forEach(function (c) {
       var provincias = provinciasDe(c).sort(function (a, b) { return a.localeCompare(b, 'es'); });
       if (provincias.length < 2) {
@@ -259,7 +265,7 @@
       }
       var grupo = document.createElement('optgroup');
       grupo.label = c;
-      grupo.appendChild(opcion('c:' + c, 'Toda ' + c));
+      grupo.appendChild(opcion('c:' + c, window.T ? T('Toda {zona}', { zona: c }) : 'Toda ' + c));
       provincias.forEach(function (p) { grupo.appendChild(opcion('p:' + p, p)); });
       select.appendChild(grupo);
     });
