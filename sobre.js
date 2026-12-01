@@ -90,9 +90,9 @@
 
     var legal = crear('p', 'sobre-legal');
     var priv = crear('a', null, T('Privacidad'));
-    priv.href = 'privacidad.html';
+    priv.href = T('privacidad.html');
     var cond = crear('a', null, T('Condiciones de uso'));
-    cond.href = 'condiciones.html';
+    cond.href = T('condiciones.html');
     legal.appendChild(priv);
     legal.appendChild(crear('span', 'pie-separador', '·'));
     legal.appendChild(cond);

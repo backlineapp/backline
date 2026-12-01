@@ -30,7 +30,8 @@ import html as h
 import os
 from pathlib import Path
 
-ARCHIVO = Path(__file__).parent / 'grupos.json'
+# Por defecto, los grupos de España; GRUPOS_ARCHIVO=grupos-pt.json para Portugal.
+ARCHIVO = Path(__file__).parent / os.environ.get('GRUPOS_ARCHIVO', 'grupos.json')
 ESPERA = 1.5  # segundos entre peticiones para no saturar Bandcamp
 
 
@@ -266,7 +267,7 @@ def main():
         with open(ARCHIVO, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
             f.write('\n')
-        print(f'grupos.json actualizado.')
+        print(f'{ARCHIVO.name} actualizado.')
         if os.environ.get('DISCOS_NUEVOS'):
             with open(os.environ['DISCOS_NUEVOS'], 'w', encoding='utf-8') as f:
                 json.dump(encontrados_nuevos, f, ensure_ascii=False, indent=1)

@@ -25,7 +25,7 @@
 // IMPORTANTE: cada vez que cambie un archivo de la app (pantallas, estilos,
 // código, iconos, tipografías), hay que subir este número. Es el único número
 // de versión. Para cambiar grupos.json NO hace falta tocarlo.
-var VERSION = 45;
+var VERSION = 46;
 
 var CACHE = 'backline-v' + VERSION;
 var ARCHIVOS = [
@@ -33,6 +33,8 @@ var ARCHIVOS = [
   'index.html',
   'privacidad.html',
   'condiciones.html',
+  'privacidade.html',
+  'condicoes.html',
   'estilos.css',
   'seguidos.js',
   'libs/supabase.js',
@@ -61,7 +63,9 @@ var ARCHIVOS = [
   'icono-512.png',
   'apple-touch-icon.png',
   'kit/backline_siguenos_oscuro.png',
-  'kit/backline_siguenos_claro.png'
+  'kit/backline_siguenos_claro.png',
+  'kit/backline_seguenos_oscuro.png',
+  'kit/backline_seguenos_claro.png'
 ];
 
 // Última copia de los datos de los grupos de cada país (ver paises.js).

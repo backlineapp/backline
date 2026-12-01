@@ -361,6 +361,9 @@
       'Se vires algo inapropriado numa publicação, usa «Denunciar esta publicação», no fim de cada concerto, disco, vídeo ou notícia.',
     'Privacidad': 'Privacidade',
     'Condiciones de uso': 'Condições de utilização',
+    // Páginas legales en portugués
+    'privacidad.html': 'privacidade.html',
+    'condiciones.html': 'condicoes.html',
 
     // ---------- Acceso (entrar con el correo) ----------
     'No se ha podido conectar. Revisa la conexión y vuelve a intentarlo.': 'Não foi possível ligar. Verifica a ligação e tenta novamente.',
