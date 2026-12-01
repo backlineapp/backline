@@ -113,9 +113,53 @@
     return null;
   }
 
+  // ---------- Portugal: distritos (y las regiones de Azores y Madeira) ----------
+  // En Portugal el filtro es de un solo nivel: el distrito va en «comunidad»
+  // y no hay provincia.
+  var DISTRITOS_PT = ['Aveiro', 'Beja', 'Braga', 'Bragança', 'Castelo Branco', 'Coimbra', 'Évora', 'Faro',
+    'Guarda', 'Leiria', 'Lisboa', 'Portalegre', 'Porto', 'Santarém', 'Setúbal', 'Viana do Castelo',
+    'Vila Real', 'Viseu', 'Açores', 'Madeira'];
+  // Ciudad (sin mayúsculas ni tildes) -> distrito. Para un grupo de una ciudad
+  // que no esté aquí, basta con añadirla.
+  var CIUDADES_PT = {
+    'lisbon': 'Lisboa', 'amadora': 'Lisboa', 'sintra': 'Lisboa', 'cascais': 'Lisboa', 'oeiras': 'Lisboa',
+    'loures': 'Lisboa', 'odivelas': 'Lisboa', 'vila franca de xira': 'Lisboa', 'mafra': 'Lisboa',
+    'torres vedras': 'Lisboa', 'alverca': 'Lisboa', 'alverca do ribatejo': 'Lisboa',
+    'almada': 'Setúbal', 'seixal': 'Setúbal', 'barreiro': 'Setúbal', 'montijo': 'Setúbal', 'palmela': 'Setúbal',
+    'sesimbra': 'Setúbal',
+    'vila nova de gaia': 'Porto', 'gaia': 'Porto', 'matosinhos': 'Porto', 'maia': 'Porto', 'gondomar': 'Porto',
+    'valongo': 'Porto', 'povoa de varzim': 'Porto', 'vila do conde': 'Porto', 'santo tirso': 'Porto',
+    'amarante': 'Porto', 'penafiel': 'Porto', 'paredes': 'Porto', 'felgueiras': 'Porto', 'trofa': 'Porto',
+    'guimaraes': 'Braga', 'barcelos': 'Braga', 'vila nova de famalicao': 'Braga', 'famalicao': 'Braga',
+    'vizela': 'Braga', 'esposende': 'Braga', 'fafe': 'Braga',
+    'ponte de lima': 'Viana do Castelo', 'caminha': 'Viana do Castelo',
+    'chaves': 'Vila Real', 'lamego': 'Viseu', 'mirandela': 'Bragança',
+    'covilha': 'Castelo Branco', 'fundao': 'Castelo Branco', 'figueira da foz': 'Coimbra',
+    'ovar': 'Aveiro', 'espinho': 'Aveiro', 'santa maria da feira': 'Aveiro', 'agueda': 'Aveiro', 'ilhavo': 'Aveiro',
+    'marinha grande': 'Leiria', 'pombal': 'Leiria', 'caldas da rainha': 'Leiria', 'alcobaca': 'Leiria',
+    'peniche': 'Leiria', 'obidos': 'Leiria',
+    'tomar': 'Santarém', 'abrantes': 'Santarém', 'entroncamento': 'Santarém',
+    'portimao': 'Faro', 'lagos': 'Faro', 'loule': 'Faro', 'olhao': 'Faro', 'tavira': 'Faro',
+    'funchal': 'Madeira', 'ponta delgada': 'Açores', 'angra do heroismo': 'Açores'
+  };
+  DISTRITOS_PT.forEach(function (d) { CIUDADES_PT[normalizar(d)] = d; });
+
+  function zonaDePortugal(ciudad) {
+    var texto = normalizar(ciudad);
+    if (!texto) return null;
+    // "Cidade (Distrito)": vale lo de dentro del paréntesis o lo de fuera.
+    var m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(texto);
+    var trozos = m ? [m[2], m[1]] : [texto];
+    for (var i = 0; i < trozos.length; i++) {
+      if (CIUDADES_PT[trozos[i]]) return { comunidad: CIUDADES_PT[trozos[i]], provincia: null };
+    }
+    return null;
+  }
+
   // { comunidad, provincia } de un texto de ciudad, o null si no se reconoce.
-  // provincia es null cuando solo se sabe la comunidad.
-  function zonaDe(ciudad) {
+  // provincia es null cuando solo se sabe la comunidad. pais: 'es' (o nada) o 'pt'.
+  function zonaDe(ciudad, pais) {
+    if (pais === 'pt') return zonaDePortugal(ciudad);
     var texto = normalizar(ciudad);
     if (!texto) return null;
     var m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(texto);

@@ -23,12 +23,19 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <!-- Pantalla de arranque: logo y lema -->
+  <!-- Pantalla de arranque: logo y lema (en el idioma del país elegido).
+       La primera vez, en lugar del lema, el selector de país (lo pinta app.js). -->
   <div id="arranque" class="arranque" role="button" tabindex="0" aria-label="Entrar en Backline">
     <img class="arranque-logo" src="logo.svg" alt="Backline">
-    <p class="arranque-lema">El backstage de tus grupos favoritos</p>
-    <p class="arranque-pista">Toca para entrar</p>
+    <p id="arranque-lema" class="arranque-lema">El backstage de tus grupos favoritos</p>
+    <button id="arranque-cerrar" class="arranque-cerrar" type="button" aria-label="Cerrar" hidden>×</button>
+    <div id="arranque-paises" class="arranque-paises" hidden>
+      <div id="arranque-botones" class="arranque-botones"></div>
+    </div>
+    <p id="arranque-pista" class="arranque-pista">Toca para entrar</p>
   </div>
+  <!-- País elegido: pone el lema en su idioma antes de que se vea -->
+  <script src="paises.js"></script>
 
   <!-- Pantalla de bienvenida: solo aparece la primera vez que entras -->
   <div id="bienvenida" class="bienvenida" hidden>
@@ -64,6 +71,13 @@
     <a href="#/explorar" class="logo" aria-label="Backline, ir a Explorar">
       <img src="logo.svg" alt="Backline">
     </a>
+    <!-- País en el que estás: al tocarlo se vuelve a elegir (solo si hay más de uno) -->
+    <button id="pais-boton" class="pais-boton" type="button" hidden>
+      <span id="pais-codigo"></span>
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </header>
 
   <main id="app">

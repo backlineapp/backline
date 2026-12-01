@@ -44,12 +44,12 @@
     logo.alt = 'Backline';
     logo.className = 'sobre-logo';
     cabecera.appendChild(logo);
-    cabecera.appendChild(crear('p', 'sobre-lema', 'El backstage de tus grupos favoritos'));
+    cabecera.appendChild(crear('p', 'sobre-lema', window.Pais && Pais.actual() ? Pais.actual().lema : 'El backstage de tus grupos favoritos'));
     contenedor.appendChild(cabecera);
 
     var historia = seccion(contenedor, 'Por qué nace');
-    historia.appendChild(crear('p', null, 'Soy Ignacio Bernaola, crítico en DPRP.net y asiduo de esta escena, en sala y en disco. Seguir a los grupos que me interesan me obligaba a ir de web en web, y más de una vez supe de un concierto cuando ya había pasado.'));
-    historia.appendChild(crear('p', null, 'Backline nace de ahí: reunir la actividad de la escena independiente en un único lugar, directo y sin ruido. Lo que el grupo publica, tú lo ves. Nada más.'));
+    historia.appendChild(crear('p', null, 'Backline nace dentro de la propia escena, de la mano de un crítico de DPRP.net y asiduo de estos grupos, en sala y en disco. Seguirlos obligaba a ir de web en web, y más de una vez un concierto se descubría cuando ya había pasado.'));
+    historia.appendChild(crear('p', null, 'De ahí la idea: reunir la actividad de la escena independiente en un único lugar, directo y sin ruido. Lo que el grupo publica, tú lo ves. Nada más.'));
 
     var como = seccion(contenedor, 'Cómo funciona');
     var ul = crear('ul', 'sobre-lista');
