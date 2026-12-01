@@ -68,8 +68,10 @@
     return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   }
 
+  // Vale «España» y su nombre en el idioma de la app («Espanha»).
   function esEspana(pais) {
-    return !pais || normalizar(pais) === 'espana';
+    var n = normalizar(pais);
+    return !pais || n === 'espana' || n === normalizar(T('España'));
   }
 
   // País de la versión de la app que se está usando ('es' o 'pt').
@@ -80,6 +82,9 @@
   function esDeCasa(pais) {
     return PAIS_APP === 'pt' ? normalizar(pais) === 'portugal' : esEspana(pais);
   }
+
+  // País que se propone al publicar un concierto: el de esta versión de la app.
+  function paisPorDefecto() { return PAIS_APP === 'pt' ? 'Portugal' : ESPANA; }
 
   // Nombre del país en el idioma de la app ("España" -> "Espanha").
   function nombrePais(pais) {
@@ -92,7 +97,8 @@
     texto = String(texto || '').trim().replace(/\s+/g, ' ');
     if (esEspana(texto)) return ESPANA;
     var n = normalizar(texto);
-    for (var i = 0; i < PAISES.length; i++) if (normalizar(PAISES[i]) === n) return PAISES[i];
+    // También en el idioma de la app («Alemanha» -> "Alemania"): se guarda en español.
+    for (var i = 0; i < PAISES.length; i++) if (normalizar(PAISES[i]) === n || normalizar(T(PAISES[i])) === n) return PAISES[i];
     return texto.charAt(0).toUpperCase() + texto.slice(1);
   }
 
@@ -653,6 +659,9 @@
     zonaDe: zonaDe,
     esEspana: esEspana,
     paisCanonico: paisCanonico,
+    paisPorDefecto: paisPorDefecto,
+    nombrePais: nombrePais,
+    esDeCasa: esDeCasa,
     paisDe: paisDe,
     provinciaDe: provinciaDe,
     fechaCorta: fechaCorta,
