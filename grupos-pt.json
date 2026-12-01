@@ -1,7 +1,7 @@
 {
  "pais": "pt",
- "total": 16,
- "actualizado": "2026-11-30",
+ "total": 18,
+ "actualizado": "2026-12-01",
  "grupos": [
   {
    "id": "men-eater",
@@ -993,6 +993,75 @@
      "tipo": "disco",
      "enlace": "https://indignu.bandcamp.com/album/fetus-in-fetu",
      "portada": "https://f4.bcbits.com/img/a1798474718_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "awaiting-the-vultures",
+   "nombre": "Awaiting the Vultures",
+   "estilos": "Post-metal",
+   "ciudad": "Évora",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://awaitingthevultures.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5ugvSQWDZIIdLdLk4XJQtl",
+   "apple_music": "https://music.apple.com/pt/artist/awaiting-the-vultures/1467312951",
+   "youtube": "https://www.youtube.com/@AwaitingtheVultures",
+   "web": "",
+   "discografia": "Circle (2024), Awaiting The Vultures (2014)",
+   "portada": "https://f4.bcbits.com/img/a4131747746_16.jpg",
+   "discos": [
+    {
+     "titulo": "Circle",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://awaitingthevultures.bandcamp.com/album/circle-2",
+     "portada": "https://f4.bcbits.com/img/a4131747746_16.jpg"
+    },
+    {
+     "titulo": "Awaiting The Vultures",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://awaitingthevultures.bandcamp.com/album/awaiting-the-vultures",
+     "portada": "https://f4.bcbits.com/img/a1174566186_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "zero-massive",
+   "nombre": "ZERO MASSIVE",
+   "estilos": "Metal progresivo instrumental",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Web",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/5lIsQnJJr8ZXyJCMa0HhTX",
+   "apple_music": "https://music.apple.com/pt/artist/zero-massive/1727577842",
+   "youtube": "https://www.youtube.com/@ZEROMASSIVE",
+   "web": "https://zeromassive.com",
+   "discografia": "ZERO MASSIVE (2024)",
+   "portada": "https://i.scdn.co/image/ab67616d0000b2730fb234050d260cb934136e6e",
+   "discos": [
+    {
+     "titulo": "ZERO MASSIVE",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/4OVnNnc1Y1W3jvtxAVIG8V",
+     "portada": "https://i.scdn.co/image/ab67616d0000b2730fb234050d260cb934136e6e"
+    },
+    {
+     "titulo": "8 Stones",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/4jqjo86f3y0wl2Fcb4Cigr",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273e0d81d6d64b9cefbd2536e4b"
+    },
+    {
+     "titulo": "Ocean Inverted",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/6XenMI1d3IzGwX8fmYYADm",
+     "portada": "https://i.scdn.co/image/ab67616d0000b2730870299cab6734bca2a409c6"
     }
    ]
   }
