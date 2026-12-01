@@ -1,6 +1,6 @@
 {
  "pais": "pt",
- "total": 18,
+ "total": 25,
  "actualizado": "2026-12-01",
  "grupos": [
   {
@@ -1062,6 +1062,370 @@
      "tipo": "single",
      "enlace": "https://open.spotify.com/album/6XenMI1d3IzGwX8fmYYADm",
      "portada": "https://i.scdn.co/image/ab67616d0000b2730870299cab6734bca2a409c6"
+    }
+   ]
+  },
+  {
+   "id": "then-they-flew",
+   "nombre": "Then They Flew",
+   "estilos": "Post-rock",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://thentheyflew.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0gatKtnZM9k8c6TzmaWh2r",
+   "apple_music": "https://music.apple.com/pt/artist/then-they-flew/1085441133",
+   "youtube": "",
+   "web": "",
+   "discografia": "On the Shortness of Life (2023), Stable as the Earth Stops Spinning (2015)",
+   "portada": "https://f4.bcbits.com/img/a0446948240_16.jpg",
+   "discos": [
+    {
+     "titulo": "On the Shortness of Life",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://thentheyflew.bandcamp.com/album/on-the-shortness-of-life",
+     "portada": "https://f4.bcbits.com/img/a0446948240_16.jpg"
+    },
+    {
+     "titulo": "Stable as the Earth Stops Spinning",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://thentheyflew.bandcamp.com/album/stable-as-the-earth-stops-spinning",
+     "portada": "https://f4.bcbits.com/img/a1672687596_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "solar-corona",
+   "nombre": "Solar Corona",
+   "estilos": "Stoner / Heavy psych / Kraut instrumental",
+   "ciudad": "Barcelos",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://solarcorona.bandcamp.com",
+   "spotify": "",
+   "apple_music": "https://music.apple.com/pt/artist/solar-corona/896776318",
+   "youtube": "https://www.youtube.com/@solarcorona383",
+   "web": "",
+   "discografia": "Live at Cafe Oto (2023), Pace (2022), Saint-Jean-de-Luz (2019), Specimen Days (2016), Outerspace (2014), Innerspace (2013)",
+   "portada": "https://f4.bcbits.com/img/a1403926350_16.jpg",
+   "discos": [
+    {
+     "titulo": "Live at Cafe Oto",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://solarcorona.bandcamp.com/album/live-at-cafe-oto",
+     "portada": "https://f4.bcbits.com/img/a1403926350_16.jpg"
+    },
+    {
+     "titulo": "Pace",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://solarcorona.bandcamp.com/album/pace-2",
+     "portada": "https://f4.bcbits.com/img/a3996903286_16.jpg"
+    },
+    {
+     "titulo": "Saint-Jean-de-Luz",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://solarcorona.bandcamp.com/album/saint-jean-de-luz",
+     "portada": "https://f4.bcbits.com/img/a1306351813_16.jpg"
+    },
+    {
+     "titulo": "Specimen Days",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://solarcorona.bandcamp.com/album/specimen-days",
+     "portada": "https://f4.bcbits.com/img/a3740449003_16.jpg"
+    },
+    {
+     "titulo": "Outerspace",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://solarcorona.bandcamp.com/album/outerspace",
+     "portada": "https://f4.bcbits.com/img/a1415365685_16.jpg"
+    },
+    {
+     "titulo": "Innerspace",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://solarcorona.bandcamp.com/album/innerspace",
+     "portada": "https://f4.bcbits.com/img/a2891696092_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "process-of-guilt",
+   "nombre": "Process of Guilt",
+   "estilos": "Doom / Post-metal / Industrial",
+   "ciudad": "Évora",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://processofguilt.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7tAai5GxkoVSijsKTyZkxz",
+   "apple_music": "https://music.apple.com/pt/artist/process-of-guilt/667084123",
+   "youtube": "https://www.youtube.com/@ProcessofGuilt",
+   "web": "https://processofguilt.com",
+   "discografia": "SLAVES BENEATH THE SUN (2022), BLACK EARTH (2017), Split with RORCAL (2014), FÆMIN (2012), THECIRCLE (2011), EROSION (2009), Split with CAÏNA (2009), RENOUNCE (2006)",
+   "portada": "https://f4.bcbits.com/img/a2156136459_16.jpg",
+   "discos": [
+    {
+     "titulo": "SLAVES BENEATH THE SUN",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://processofguilt.bandcamp.com/album/slaves-beneath-the-sun",
+     "portada": "https://f4.bcbits.com/img/a2156136459_16.jpg"
+    },
+    {
+     "titulo": "BLACK EARTH",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://processofguilt.bandcamp.com/album/black-earth",
+     "portada": "https://f4.bcbits.com/img/a3219439998_16.jpg"
+    },
+    {
+     "titulo": "Split with RORCAL",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://processofguilt.bandcamp.com/album/split-with-rorcal",
+     "portada": "https://f4.bcbits.com/img/a3193764079_16.jpg"
+    },
+    {
+     "titulo": "FÆMIN",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://processofguilt.bandcamp.com/album/f-min",
+     "portada": "https://f4.bcbits.com/img/a1063724359_16.jpg"
+    },
+    {
+     "titulo": "THECIRCLE",
+     "anio": "2011",
+     "tipo": "disco",
+     "enlace": "https://processofguilt.bandcamp.com/album/thecircle",
+     "portada": "https://f4.bcbits.com/img/a0866377724_16.jpg"
+    },
+    {
+     "titulo": "EROSION",
+     "anio": "2009",
+     "tipo": "disco",
+     "enlace": "https://processofguilt.bandcamp.com/album/erosion",
+     "portada": "https://f4.bcbits.com/img/a2934908793_16.jpg"
+    },
+    {
+     "titulo": "Split with CAÏNA",
+     "anio": "2009",
+     "tipo": "disco",
+     "enlace": "https://processofguilt.bandcamp.com/album/split-with-ca-na",
+     "portada": "https://f4.bcbits.com/img/a0811533045_16.jpg"
+    },
+    {
+     "titulo": "RENOUNCE",
+     "anio": "2006",
+     "tipo": "disco",
+     "enlace": "https://processofguilt.bandcamp.com/album/renounce",
+     "portada": "https://f4.bcbits.com/img/a2936785315_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "redemptus",
+   "nombre": "REDEMPTUS",
+   "estilos": "Sludge / Post-metal / Hardcore",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://redemptus.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/38oIfK4fqymeWjwk6UKbXy",
+   "apple_music": "https://music.apple.com/pt/artist/redemptus/1303567117",
+   "youtube": "https://www.youtube.com/@RedemptusBand",
+   "web": "https://www.redemptusband.com",
+   "discografia": "blackhearted (2021), Every Red Heart Fades to Black (2017), Atlântico Split (2017), We All Die The Same (2015)",
+   "portada": "https://f4.bcbits.com/img/a2023095696_16.jpg",
+   "discos": [
+    {
+     "titulo": "blackhearted",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://redemptus.bandcamp.com/album/blackhearted",
+     "portada": "https://f4.bcbits.com/img/a2023095696_16.jpg"
+    },
+    {
+     "titulo": "Every Red Heart Fades to Black",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://redemptus.bandcamp.com/album/every-red-heart-fades-to-black",
+     "portada": "https://f4.bcbits.com/img/a0750640473_16.jpg"
+    },
+    {
+     "titulo": "Atlântico Split",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://redemptus.bandcamp.com/album/atl-ntico-split",
+     "portada": "https://f4.bcbits.com/img/a2076411094_16.jpg"
+    },
+    {
+     "titulo": "We All Die The Same",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://redemptus.bandcamp.com/album/we-all-die-the-same",
+     "portada": "https://f4.bcbits.com/img/a3923284994_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "pista",
+   "nombre": "PISTA",
+   "estilos": "Math rock / Rock instrumental",
+   "ciudad": "Barreiro",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://pista.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7iQvsy3Mi6Dos5dk1GPfm5",
+   "apple_music": "https://music.apple.com/pt/artist/pista/301214902",
+   "youtube": "https://www.youtube.com/@puxapista",
+   "web": "",
+   "discografia": "Ocreza (2019), Bamboleio (2015), PISTA EP (2013)",
+   "portada": "https://f4.bcbits.com/img/a1977323714_16.jpg",
+   "discos": [
+    {
+     "titulo": "SALTO MARIPOSA",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://pista.bandcamp.com/track/salto-mariposa",
+     "portada": "https://f4.bcbits.com/img/a1977323714_16.jpg"
+    },
+    {
+     "titulo": "Ocreza",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://pista.bandcamp.com/album/ocreza",
+     "portada": "https://f4.bcbits.com/img/a3256217660_16.jpg"
+    },
+    {
+     "titulo": "Bamboleio",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://pista.bandcamp.com/album/bamboleio",
+     "portada": "https://f4.bcbits.com/img/a0046346539_16.jpg"
+    },
+    {
+     "titulo": "PUXA (single)",
+     "anio": "2014",
+     "tipo": "single",
+     "enlace": "https://pista.bandcamp.com/track/puxa-single",
+     "portada": "https://f4.bcbits.com/img/a3925716652_16.jpg"
+    },
+    {
+     "titulo": "PISTA EP",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://pista.bandcamp.com/album/pista-ep",
+     "portada": "https://f4.bcbits.com/img/a1585613521_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "the-allstar-project",
+   "nombre": "The Allstar Project",
+   "estilos": "Post-rock",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/4oYswqX8kQ0QALpqoQQ0Wk",
+   "apple_music": "https://music.apple.com/pt/artist/the-allstar-project/282579104",
+   "youtube": "https://www.youtube.com/@TheAllstarProject",
+   "web": "",
+   "discografia": "Into the Ivory Tower (2011)",
+   "portada": "https://i.scdn.co/image/ab67616d0000b2736fe9750c3bbb387905376ec3",
+   "discos": [
+    {
+     "titulo": "Momentum",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/5ldQVYsuHLL3VbvJpXDgpU",
+     "portada": "https://i.scdn.co/image/ab67616d0000b2736fe9750c3bbb387905376ec3"
+    },
+    {
+     "titulo": "Into the Ivory Tower",
+     "anio": "2011",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/5xaNxIwk5y5ODHTadAUw7c",
+     "portada": "https://i.scdn.co/image/ab67616d0000b2731bc898974a76e145e14789f6"
+    }
+   ]
+  },
+  {
+   "id": "keep-razors-sharp",
+   "nombre": "Keep Razors Sharp",
+   "estilos": "Rock psicodélico",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/1nZ6yQihpYG4j0PwNJQhxz",
+   "apple_music": "https://music.apple.com/pt/artist/keep-razors-sharp/929947391",
+   "youtube": "https://www.youtube.com/@keeprazorssharp",
+   "web": "",
+   "discografia": "Overcome (2018), Keep Razors Sharp (2014)",
+   "portada": "https://i.scdn.co/image/ab67616d0000b2739e0c1859da3e7f92fa9ff816",
+   "discos": [
+    {
+     "titulo": "Shine a Light",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/0Jwv3yRtYPRcpgPp4zrtBE",
+     "portada": "https://i.scdn.co/image/ab67616d0000b2739e0c1859da3e7f92fa9ff816"
+    },
+    {
+     "titulo": "Summer Nights (feat. Calcutá)",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/5YshSHeskfiqtqmimRHBMf",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273132d875f00d9f442db9e6e3f"
+    },
+    {
+     "titulo": "Overcome",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/0hi7i81K7V6HOnsgWLGtBA",
+     "portada": "https://i.scdn.co/image/ab67616d0000b2738d094748dad80e68d3d33a7e"
+    },
+    {
+     "titulo": "Always and Forever",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/1cpHk0YJf03Mo6dMfefbhO",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273143a503d56b49e05fc46e94b"
+    },
+    {
+     "titulo": "Keep Razors Sharp",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/4zjgofwcbCzRXeb9rBiXPP",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273a29c456cdb1b3fb0fbb1584d"
+    },
+    {
+     "titulo": "9th",
+     "anio": "2014",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/2jsOaakyr48yf6UjXUr7ch",
+     "portada": "https://i.scdn.co/image/ab67616d0000b2732d3a83437866162069c1eb1c"
+    },
+    {
+     "titulo": "By the Sea",
+     "anio": "2014",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/5sjCOJWLG2ay4jTjHLh9mj",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273c98c87038ae96a34cc2a131e"
+    },
+    {
+     "titulo": "I See Your Face",
+     "anio": "2014",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/0yjwVF2O4uoSUo8nBLZ8Sj",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273ddcf34bcee72891cf113bf39"
     }
    ]
   }
