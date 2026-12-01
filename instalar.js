@@ -162,6 +162,9 @@
     '<path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
   // Lista de pasos numerados, cada uno con su dibujito.
+  // Solo se traducen los trozos con letras (no '.', '···' ni '⋮').
+  function traducir(trozo) { return /[a-záéíóúñ]/i.test(trozo) ? T(trozo) : trozo; }
+
   function pasos(lista) {
     var ol = crear('ol', 'instalar-pasos');
     lista.forEach(function (p) {
@@ -171,7 +174,7 @@
       li.appendChild(icono);
       var texto = crear('span', 'instalar-paso-texto');
       p.texto.forEach(function (trozo) {
-        texto.appendChild(trozo.fuerte ? crear('strong', null, trozo.fuerte) : document.createTextNode(trozo));
+        texto.appendChild(trozo.fuerte ? crear('strong', null, traducir(trozo.fuerte)) : document.createTextNode(traducir(trozo)));
       });
       li.appendChild(texto);
       ol.appendChild(li);
@@ -183,11 +186,11 @@
   function copiarEnlace(caja, navegador) {
     var mensaje = crear('p', 'instalar-mensaje');
     mensaje.setAttribute('role', 'status');
-    var b = boton('Copiar enlace', 'boton', function () {
+    var b = boton(T('Copiar enlace'), 'boton', function () {
       copiar(enlaceApp()).then(function () {
-        mensaje.textContent = 'Enlace copiado. Abre ' + navegador + ', pégalo en la barra de direcciones y vuelve a ver este recuadro.';
+        mensaje.textContent = T('Enlace copiado. Abre {navegador}, pégalo en la barra de direcciones y vuelve a ver este recuadro.', { navegador: navegador });
       }, function () {
-        mensaje.textContent = 'No se ha podido copiar. Escribe esta dirección en ' + navegador + ': ' + enlaceApp();
+        mensaje.textContent = T('No se ha podido copiar. Escribe esta dirección en {navegador}:', { navegador: navegador }) + ' ' + enlaceApp();
       });
     });
     caja.appendChild(b);
@@ -221,14 +224,14 @@
   // ---------- Contenido según dónde se abra ----------
 
   function contenidoInstalada(caja) {
-    caja.appendChild(crear('p', 'instalar-texto', 'Backline ya está en tu pantalla de inicio. Ábrela desde su icono para usarla como una app más.'));
+    caja.appendChild(crear('p', 'instalar-texto', T('Backline ya está en tu pantalla de inicio. Ábrela desde su icono para usarla como una app más.')));
   }
 
   function contenidoOtraApp(caja) {
     var iphone = esIphone();
     var navegador = iphone ? 'Safari' : 'Chrome';
     caja.appendChild(crear('p', 'instalar-texto',
-      'Estás viendo Backline dentro de otra app (WhatsApp, Instagram, Telegram…). Desde aquí no se puede instalar: hay que abrirla en ' + navegador + '.'));
+      T('Estás viendo Backline dentro de otra app (WhatsApp, Instagram, Telegram…). Desde aquí no se puede instalar: hay que abrirla en {navegador}.', { navegador: navegador })));
     caja.appendChild(pasos(iphone ? [
       { icono: ICONO_MENU, texto: ['Toca el menú de esta pantalla (', { fuerte: '···' }, ' o el icono de compartir) y elige ', { fuerte: 'Abrir en Safari' }, '.'] },
       { icono: ICONO_LISTO, texto: ['Si no aparece, copia el enlace con el botón de abajo y pégalo en Safari.'] }
@@ -240,19 +243,19 @@
   }
 
   function contenidoIphone(caja) {
-    caja.appendChild(crear('p', 'instalar-texto', 'Tendrás Backline en tu pantalla de inicio, como una app más. Son tres toques:'));
+    caja.appendChild(crear('p', 'instalar-texto', T('Tendrás Backline en tu pantalla de inicio, como una app más. Son tres toques:')));
     caja.appendChild(pasos([
       { icono: ICONO_COMPARTIR, texto: ['Toca el botón ', { fuerte: 'Compartir' }, '. Si no lo ves, toca antes ', { fuerte: '···' }, '.'] },
       { icono: ICONO_ANADIR, texto: ['Desliza hacia abajo y elige ', { fuerte: 'Añadir a pantalla de inicio' }, '.'] },
       { icono: ICONO_LISTO, texto: ['Pulsa ', { fuerte: 'Añadir' }, '. Ya puedes abrir Backline desde su icono.'] }
     ]));
-    caja.appendChild(crear('p', 'instalar-nota', 'Si no aparece «Añadir a pantalla de inicio», abre esta página en Safari.'));
+    caja.appendChild(crear('p', 'instalar-nota', T('Si no aparece «Añadir a pantalla de inicio», abre esta página en Safari.')));
   }
 
   function contenidoAndroid(caja) {
-    caja.appendChild(crear('p', 'instalar-texto', 'Tendrás Backline en tu pantalla de inicio, como una app más: se abre a pantalla completa y sin barras del navegador.'));
+    caja.appendChild(crear('p', 'instalar-texto', T('Tendrás Backline en tu pantalla de inicio, como una app más: se abre a pantalla completa y sin barras del navegador.')));
     if (ofertaChrome) {
-      caja.appendChild(boton('Instalar Backline', 'boton', instalarConChrome));
+      caja.appendChild(boton(T('Instalar Backline'), 'boton', instalarConChrome));
       return;
     }
     if (esSamsung()) {
@@ -274,18 +277,18 @@
         { icono: ICONO_LISTO, texto: ['Confirma con ', { fuerte: 'Instalar' }, '.'] }
       ]));
     } else {
-      caja.appendChild(crear('p', 'instalar-texto', 'Busca en el menú del navegador la opción Instalar o Añadir a pantalla de inicio.'));
+      caja.appendChild(crear('p', 'instalar-texto', T('Busca en el menú del navegador la opción Instalar o Añadir a pantalla de inicio.')));
     }
   }
 
   function contenidoOrdenador(caja) {
     if (ofertaChrome) {
-      caja.appendChild(crear('p', 'instalar-texto', 'Backline está pensada para el móvil, pero también puedes instalarla en este ordenador.'));
-      caja.appendChild(boton('Instalar Backline', 'boton', instalarConChrome));
+      caja.appendChild(crear('p', 'instalar-texto', T('Backline está pensada para el móvil, pero también puedes instalarla en este ordenador.')));
+      caja.appendChild(boton(T('Instalar Backline'), 'boton', instalarConChrome));
       return;
     }
-    caja.appendChild(crear('p', 'instalar-texto', 'Backline está pensada para el móvil. Abre este enlace en tu móvil y desde allí podrás instalarla.'));
-    copiarEnlace(caja, 'el navegador del móvil');
+    caja.appendChild(crear('p', 'instalar-texto', T('Backline está pensada para el móvil. Abre este enlace en tu móvil y desde allí podrás instalarla.')));
+    copiarEnlace(caja, T('el navegador del móvil'));
   }
 
   function instalarConChrome() {
@@ -332,7 +335,7 @@
     hoja.tabIndex = -1;
 
     var cerrarX = boton('×', 'instalar-cerrar', cerrar);
-    cerrarX.setAttribute('aria-label', 'Cerrar');
+    cerrarX.setAttribute('aria-label', T('Cerrar'));
     hoja.appendChild(cerrarX);
 
     var cabecera = crear('div', 'instalar-cabecera');
@@ -342,13 +345,13 @@
     icono.width = 56;
     icono.height = 56;
     cabecera.appendChild(icono);
-    var titulo = crear('h2', 'instalar-titulo', 'Instala Backline en tu móvil');
+    var titulo = crear('h2', 'instalar-titulo', T('Instala Backline en tu móvil'));
     titulo.id = 'instalar-titulo';
     cabecera.appendChild(titulo);
     hoja.appendChild(cabecera);
 
     hoja.appendChild(crear('div', 'instalar-cuerpo'));
-    hoja.appendChild(boton('Ahora no', 'boton-texto instalar-ahora-no', cerrar));
+    hoja.appendChild(boton(T('Ahora no'), 'boton-texto instalar-ahora-no', cerrar));
 
     fondo.appendChild(hoja);
     document.body.appendChild(fondo);

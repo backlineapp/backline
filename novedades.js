@@ -26,7 +26,7 @@
     { nombre: 'YouTube', patron: /(^|\.)(youtube\.com|youtu\.be)$/ }
   ];
 
-  var TIPOS = { disco: 'Disco', single: 'Single', video: 'Vídeo', noticia: 'Noticia' };
+  var TIPOS = { disco: T('Disco'), single: T('Single'), video: T('Vídeo'), noticia: T('Noticia') };
 
   var ayuda = null;
 
@@ -117,11 +117,16 @@
   function formatoDia(dia, opciones) {
     var p = dia.split('-');
     opciones.timeZone = 'UTC';
-    return new Intl.DateTimeFormat('es-ES', opciones).format(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)));
+    return new Intl.DateTimeFormat(T.idioma === 'es' ? 'es-ES' : T.idioma, opciones).format(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)));
   }
 
   // "19 oct 2026"
   function diaCorto(dia) {
+    // En portugués, Intl da «24/10/2026»: se arma a mano («24 out 2026»).
+    if (T.idioma !== 'es') {
+      return formatoDia(dia, { day: 'numeric' }) + ' ' + formatoDia(dia, { month: 'short' }).replace(/\./g, '') + ' ' +
+        formatoDia(dia, { year: 'numeric' });
+    }
     return formatoDia(dia, { day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '').replace(/ de /g, ' ');
   }
 
@@ -146,7 +151,7 @@
   function resumen(pub) {
     var dia = diaDe(pub);
     if (!dia) return nombreTipo(pub);
-    if (pub.tipo === 'disco' && dia > hoy()) return nombreTipo(pub) + ' · sale el ' + diaCorto(dia);
+    if (pub.tipo === 'disco' && dia > hoy()) return nombreTipo(pub) + ' · ' + T('sale el {fecha}', { fecha: diaCorto(dia) });
     return nombreTipo(pub) + ' · ' + diaCorto(dia);
   }
 
@@ -189,7 +194,7 @@
       var marco = crear('div', 'novedad-video');
       // Sin miniatura (Vimeo, o si no carga): tarjeta con el título.
       var sinMiniatura = function () {
-        return tarjetaTexto('novedad-vimeo', v && v.servicio === 'Vimeo' ? 'Vimeo' : 'Vídeo', pub.titulo);
+        return tarjetaTexto('novedad-vimeo', v && v.servicio === 'Vimeo' ? 'Vimeo' : T('Vídeo'), pub.titulo);
       };
       marco.appendChild(url ? img(url, 'portada', '', sinMiniatura)
         : v && v.miniatura ? img(v.miniatura, 'portada', '', sinMiniatura)
@@ -200,7 +205,7 @@
       return marco;
     }
     if (pub.tipo === 'noticia') {
-      var sinImagen = function () { return tarjetaTexto('novedad-noticia', 'Noticia', pub.texto || pub.titulo); };
+      var sinImagen = function () { return tarjetaTexto('novedad-noticia', T('Noticia'), pub.texto || pub.titulo); };
       return url ? img(url, 'portada', '', sinImagen) : sinImagen();
     }
     return url ? img(url, 'portada', '', nota) : nota();
@@ -225,7 +230,7 @@
     var marco = crear(conGrupo ? 'a' : 'div', 'lanzamiento-portada');
     if (conGrupo) {
       marco.href = href;
-      marco.setAttribute('aria-label', nombreTipo(pub) + ': ' + pub.titulo + ', de ' + grupo.nombre);
+      marco.setAttribute('aria-label', nombreTipo(pub) + ': ' + T('{titulo}, de {grupo}', { titulo: pub.titulo, grupo: grupo.nombre }));
     }
     marco.appendChild(portada(pub));
     caja.appendChild(marco);
@@ -247,7 +252,7 @@
     var lista = pubs.filter(function (p) { return p.tipo === 'video' || p.tipo === 'noticia'; })
       .sort(function (a, b) { return claveOrden(b) < claveOrden(a) ? -1 : claveOrden(b) > claveOrden(a) ? 1 : 0; });
     if (!lista.length) return;
-    contenedor.appendChild(crear('h2', null, 'Novedades · ' + lista.length));
+    contenedor.appendChild(crear('h2', null, T('Novedades') + ' · ' + lista.length));
     var rejilla = crear('ul', 'rejilla');
     lista.forEach(function (p) {
       var t = tarjeta(p, false);
@@ -283,7 +288,7 @@
 
   function imagenGrande(url, alt, cuadrada) {
     var marco = ayuda.enlaceExterno(url, 'cartel-grande' + (cuadrada ? ' portada-grande' : ''));
-    marco.setAttribute('aria-label', 'Ver la imagen a tamaño completo');
+    marco.setAttribute('aria-label', T('Ver la imagen a tamaño completo'));
     var i = document.createElement('img');
     i.src = url;
     i.alt = alt;
@@ -296,14 +301,14 @@
     var mio = ++turno;
     contenedor.textContent = '';
     contenedor.className = 'detalle-novedad';
-    contenedor.appendChild(crear('p', 'vacio', 'Cargando…'));
+    contenedor.appendChild(crear('p', 'vacio', T('Cargando…')));
 
     Nube.novedad(id).then(function (pub) {
       if (mio !== turno) return;
       contenedor.textContent = '';
       var grupo = pub && ayuda.grupoPorId(pub.grupo_id);
       if (!pub || !grupo) {
-        contenedor.appendChild(crear('p', 'aviso', 'Esto ya no está publicado.'));
+        contenedor.appendChild(crear('p', 'aviso', T('Esto ya no está publicado.')));
         return;
       }
       contenedor.className = 'detalle-novedad ' + grupo._acento;
@@ -312,7 +317,7 @@
       var url = Nube.urlCartel(pub.cartel);
       var video = pub.tipo === 'video' ? datosVideo(pub.enlace) : null;
       if (video) contenedor.appendChild(reproductor(video, pub.titulo));
-      else if (url) contenedor.appendChild(imagenGrande(url, pub.tipo === 'disco' ? 'Portada de ' + pub.titulo : '', pub.tipo === 'disco'));
+      else if (url) contenedor.appendChild(imagenGrande(url, pub.tipo === 'disco' ? T('Portada de {titulo}', { titulo: pub.titulo }) : '', pub.tipo === 'disco'));
 
       var cabecera = ayuda.crear('div', 'concierto-cabecera');
       cabecera.appendChild(crear('p', 'novedad-tipo', resumen(pub)));
@@ -329,12 +334,12 @@
         var boton = ayuda.enlaceExterno(video ? video.enlace : pub.enlace, 'boton boton-ancho');
         if (pub.tipo === 'disco') {
           var servicio = servicioMusica(pub.enlace);
-          boton.textContent = (servicio ? 'Escuchar en ' + servicio : 'Escuchar en su web') + ' ↗';
+          boton.textContent = (servicio ? T('Escuchar en {servicio}', { servicio: servicio }) : T('Escuchar en su web')) + ' ↗';
         } else if (video) {
-          boton.textContent = 'Ver en ' + video.servicio + ' ↗';
+          boton.textContent = T('Ver en {servicio}', { servicio: video.servicio }) + ' ↗';
           boton.className = 'boton-secundario';
         } else {
-          boton.textContent = 'Abrir enlace ↗';
+          boton.textContent = T('Abrir enlace') + ' ↗';
         }
         acciones.appendChild(boton);
         if (pub.tipo === 'noticia') acciones.appendChild(crear('p', 'campo-nota novedad-sitio', sitio(pub.enlace)));
@@ -344,7 +349,7 @@
     }, function () {
       if (mio !== turno) return;
       contenedor.textContent = '';
-      contenedor.appendChild(crear('p', 'aviso', 'No se ha podido cargar. Revisa la conexión y vuelve a intentarlo.'));
+      contenedor.appendChild(crear('p', 'aviso', T('No se ha podido cargar. Revisa la conexión y vuelve a intentarlo.')));
     });
   }
 

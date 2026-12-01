@@ -72,6 +72,20 @@
     return !pais || normalizar(pais) === 'espana';
   }
 
+  // País de la versión de la app que se está usando ('es' o 'pt').
+  var PAIS_APP = window.Pais && Pais.actual() ? Pais.actual().codigo : 'es';
+
+  // ¿Es un concierto en el país de esta versión de la app? (los de casa no
+  // llevan el país detrás ni la aclaración de la hora).
+  function esDeCasa(pais) {
+    return PAIS_APP === 'pt' ? normalizar(pais) === 'portugal' : esEspana(pais);
+  }
+
+  // Nombre del país en el idioma de la app ("España" -> "Espanha").
+  function nombrePais(pais) {
+    return esEspana(pais) ? T('España') : T(pais);
+  }
+
   // País tal como se guarda: con la forma de la lista si coincide
   // ("portugal" -> "Portugal") y, si no, con la primera letra en mayúscula.
   function paisCanonico(texto) {
@@ -110,11 +124,16 @@
 
   function formato(fecha, opciones) {
     opciones.timeZone = 'UTC';
-    return new Intl.DateTimeFormat('es-ES', opciones).format(dia(fecha));
+    return new Intl.DateTimeFormat(T.idioma === 'es' ? 'es-ES' : T.idioma, opciones).format(dia(fecha));
   }
 
   // "sáb 24 oct"
   function fechaCorta(fecha) {
+    // En portugués, Intl da «sábado 24/10»: se arma a mano («sáb 24 out»).
+    if (T.idioma !== 'es') {
+      return formato(fecha, { weekday: 'short' }).slice(0, 3) + ' ' + formato(fecha, { day: 'numeric' }) + ' ' +
+        formato(fecha, { month: 'short' }).replace(/\./g, '');
+    }
     return formato(fecha, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '').replace(',', '');
   }
 
@@ -191,14 +210,20 @@
   // "Castellón" o, fuera de España, "Lisboa (Portugal)".
   function ciudadConPais(f) {
     var pais = paisDe(f);
-    return esEspana(pais) ? f.ciudad : f.ciudad + ' (' + pais + ')';
+    return esDeCasa(pais) ? f.ciudad : f.ciudad + ' (' + nombrePais(pais) + ')';
   }
 
   // Aclaración de la hora cuando no es la de Madrid: "(hora de Portugal)".
   function notaHora(f) {
-    if (f.zona === CANARIAS) return ' (hora de Canarias)';
     var pais = paisDe(f);
-    if (!esEspana(pais) && f.zona && f.zona !== PENINSULA) return ' (hora de ' + pais + ')';
+    if (PAIS_APP === 'pt') {
+      // En Portugal la hora de casa es la de Lisboa.
+      if (f.zona === CANARIAS) return ' ' + T('(hora de Canarias)');
+      if (!esDeCasa(pais) && f.zona && f.zona !== 'Europe/Lisbon') return ' ' + T('(hora de {pais})', { pais: nombrePais(pais) });
+      return '';
+    }
+    if (f.zona === CANARIAS) return ' ' + T('(hora de Canarias)');
+    if (!esEspana(pais) && f.zona && f.zona !== PENINSULA) return ' ' + T('(hora de {pais})', { pais: nombrePais(pais) });
     return '';
   }
 
@@ -228,10 +253,10 @@
     }
     var descripcion = [
       pub.tipo === 'gira' && pub.titulo ? pub.titulo : '',
-      f.precio ? 'Precio: ' + f.precio : '',
-      f.entradas ? 'Entradas: ' + f.entradas : ''
+      f.precio ? T('Precio') + ': ' + f.precio : '',
+      f.entradas ? T('Entradas') + ': ' + f.entradas : ''
     ].filter(Boolean).join('\n');
-    lineas.push('SUMMARY:' + textoIcs(grupo.nombre + ' en ' + f.sala));
+    lineas.push('SUMMARY:' + textoIcs(T('{grupo} en {sala}', { grupo: grupo.nombre, sala: f.sala })));
     lineas.push('LOCATION:' + textoIcs(lugar(f)));
     if (descripcion) lineas.push('DESCRIPTION:' + textoIcs(descripcion));
     if (f.entradas) lineas.push('URL:' + f.entradas);
@@ -340,10 +365,10 @@
 
     var marco = ayuda.crear('a', 'lanzamiento-portada');
     marco.href = href;
-    marco.setAttribute('aria-label', (gira ? 'Gira' : 'Concierto') + ': ' + titulo + ', de ' + grupo.nombre);
+    marco.setAttribute('aria-label', (gira ? T('Gira') : T('Concierto')) + ': ' + T('{titulo}, de {grupo}', { titulo: titulo, grupo: grupo.nombre }));
     var sinCartel = function () {
       var caja = ayuda.crear('div', 'portada novedad-tarjeta');
-      caja.appendChild(ayuda.crear('span', 'novedad-tarjeta-marca', gira ? 'Gira' : 'Concierto'));
+      caja.appendChild(ayuda.crear('span', 'novedad-tarjeta-marca', gira ? T('Gira') : T('Concierto')));
       caja.appendChild(ayuda.crear('span', 'novedad-tarjeta-texto', f.sala + ' · ' + f.ciudad));
       caja.setAttribute('aria-hidden', 'true');
       return caja;
@@ -371,8 +396,8 @@
     li.appendChild(g);
     // "Concierto · sáb 24 oct" o "Gira · 5 fechas · desde sáb 24 oct"
     li.appendChild(ayuda.crear('div', 'lanzamiento-anio', cuantas > 1
-      ? (gira ? 'Gira' : 'Conciertos') + ' · ' + cuantas + ' fechas · desde ' + fechaCorta(f.fecha)
-      : (gira ? 'Gira' : 'Concierto') + ' · ' + fechaCorta(f.fecha)));
+      ? (gira ? T('Gira') : T('Conciertos')) + ' · ' + T('{n} fechas · desde {fecha}', { n: cuantas, fecha: fechaCorta(f.fecha) })
+      : (gira ? T('Gira') : T('Concierto')) + ' · ' + fechaCorta(f.fecha)));
     return li;
   }
 
@@ -409,7 +434,7 @@
   // La elección se recuerda en el móvil.
 
   var CLAVE_FILTRO = 'backline-conciertos';
-  var TODO_LUGAR = 'Cualquier lugar';
+  var TODO_LUGAR = T('Cualquier lugar');
   var filtro = leerFiltro();
 
   function leerFiltro() {
@@ -424,6 +449,7 @@
 
   // Comunidad y provincia de un concierto (null si es fuera de España).
   function zonaDeFecha(f) {
+    if (PAIS_APP === 'pt') return esDeCasa(paisDe(f)) ? Zonas.zonaDe(f.ciudad, 'pt') : null;
     return esEspana(paisDe(f)) ? Zonas.zonaDeProvincia(provinciaDe(f)) : null;
   }
 
@@ -431,8 +457,8 @@
     var fila = ayuda.crear('div', 'controles-conciertos');
     var botones = ayuda.crear('div', 'filtros filtros-conciertos');
     botones.setAttribute('role', 'group');
-    botones.setAttribute('aria-label', 'Conciertos de mis grupos o de todos los grupos de Backline');
-    [{ valor: 'mios', texto: 'Mis grupos' }, { valor: 'todos', texto: 'Todos' }].forEach(function (op) {
+    botones.setAttribute('aria-label', T('Conciertos de mis grupos o de todos los grupos de Backline'));
+    [{ valor: 'mios', texto: T('Mis grupos') }, { valor: 'todos', texto: T.c('grupos', 'Todos') }].forEach(function (op) {
       var b = ayuda.crear('button', 'filtro', op.texto);
       b.type = 'button';
       b.setAttribute('aria-pressed', String(filtro.quien === op.valor));
@@ -445,12 +471,12 @@
       botones.appendChild(b);
     });
     fila.appendChild(botones);
-    var zona = Zonas.crearBoton('Filtrar conciertos por zona', TODO_LUGAR, function (valor) {
+    var zona = Zonas.crearBoton(T('Filtrar conciertos por zona'), TODO_LUGAR, function (valor) {
       filtro.zona = valor;
       guardarFiltro();
       alCambiar();
     });
-    Zonas.opcionesTodas(zona.select, TODO_LUGAR);
+    Zonas.opcionesTodas(zona.select, TODO_LUGAR, PAIS_APP);
     if (!zona.select.querySelector('option[value="' + filtro.zona.replace(/"/g, '') + '"]')) filtro.zona = '';
     zona.marcar(filtro.zona);
     fila.appendChild(zona.nodo);
@@ -464,7 +490,7 @@
     contenedor.appendChild(controles(repintar));
     var lista = ayuda.crear('div', 'conciertos-lista');
     contenedor.appendChild(lista);
-    var verTodos = { texto: 'Ver los conciertos de todos los grupos', alPulsar: function () {
+    var verTodos = { texto: T('Ver los conciertos de todos los grupos'), alPulsar: function () {
       filtro.quien = 'todos';
       guardarFiltro();
       repintar();
@@ -474,13 +500,13 @@
 
     if (ids && !ids.length) {
       lista.appendChild(cajaMensaje(
-        'Aquí verás los conciertos de tus grupos',
-        'Sigue a tus grupos favoritos y te diremos cuándo y dónde tocan.',
-        { texto: 'Ir a Explorar', href: '#/explorar' }, verTodos));
+        T('Aquí verás los conciertos de tus grupos'),
+        T('Sigue a tus grupos favoritos y te diremos cuándo y dónde tocan.'),
+        { texto: T('Ir a Explorar'), href: '#/explorar' }, verTodos));
       return;
     }
 
-    lista.appendChild(ayuda.crear('p', 'vacio', 'Cargando conciertos…'));
+    lista.appendChild(ayuda.crear('p', 'vacio', T('Cargando conciertos…')));
     Nube.proximasFechas(ids).then(function (fechas) {
       if (mio !== turno) return;
       lista.textContent = '';
@@ -490,17 +516,17 @@
       if (!fechas.length) {
         if (ids) {
           lista.appendChild(cajaMensaje(
-            'De momento no hay fechas',
+            T('De momento no hay fechas'),
             donde
-              ? 'Tus grupos no tienen conciertos anunciados en ' + donde + '.'
-              : 'Tus grupos no tienen conciertos anunciados. En cuanto publiquen uno, aparecerá aquí.',
-            donde ? verTodos : { texto: 'Descubrir más grupos', href: '#/explorar' },
+              ? T('Tus grupos no tienen conciertos anunciados en {zona}.', { zona: donde })
+              : T('Tus grupos no tienen conciertos anunciados. En cuanto publiquen uno, aparecerá aquí.'),
+            donde ? verTodos : { texto: T('Descubrir más grupos'), href: '#/explorar' },
             donde ? null : verTodos));
         } else {
           lista.appendChild(cajaMensaje(
-            'De momento no hay fechas',
-            (donde ? 'Ningún grupo de Backline tiene conciertos anunciados en ' + donde + '.' : 'Ningún grupo de Backline tiene conciertos anunciados.') +
-              ' En cuanto publiquen uno, aparecerá aquí.'));
+            T('De momento no hay fechas'),
+            (donde ? T('Ningún grupo de Backline tiene conciertos anunciados en {zona}.', { zona: donde }) : T('Ningún grupo de Backline tiene conciertos anunciados.')) +
+              ' ' + T('En cuanto publiquen uno, aparecerá aquí.')));
         }
         return;
       }
@@ -508,7 +534,7 @@
     }, function () {
       if (mio !== turno) return;
       lista.textContent = '';
-      lista.appendChild(ayuda.crear('p', 'aviso', 'No se han podido cargar los conciertos. Revisa la conexión y vuelve a intentarlo.'));
+      lista.appendChild(ayuda.crear('p', 'aviso', T('No se han podido cargar los conciertos. Revisa la conexión y vuelve a intentarlo.')));
     });
   }
 
@@ -520,7 +546,7 @@
     contenedor.textContent = '';
     Nube.proximasFechas([grupo.id]).then(function (fechas) {
       if (mio !== turno || !fechas.length) return;
-      contenedor.appendChild(ayuda.crear('h2', null, 'Próximos conciertos · ' + fechas.length));
+      contenedor.appendChild(ayuda.crear('h2', null, T('Próximos conciertos') + ' · ' + fechas.length));
       var ul = ayuda.crear('ul', 'lista');
       fechas.forEach(function (f) {
         var fila = filaConcierto(f, false);
@@ -542,14 +568,14 @@
     var mio = ++turno;
     contenedor.textContent = '';
     contenedor.className = 'detalle-concierto';
-    contenedor.appendChild(ayuda.crear('p', 'vacio', 'Cargando concierto…'));
+    contenedor.appendChild(ayuda.crear('p', 'vacio', T('Cargando concierto…')));
 
     Nube.fecha(id).then(function (f) {
       if (mio !== turno) return;
       contenedor.textContent = '';
       var grupo = f && ayuda.grupoPorId(f.publicacion.grupo_id);
       if (!f || !grupo) {
-        contenedor.appendChild(ayuda.crear('p', 'aviso', 'Este concierto ya no está publicado.'));
+        contenedor.appendChild(ayuda.crear('p', 'aviso', T('Este concierto ya no está publicado.')));
         return;
       }
       contenedor.className = 'detalle-concierto ' + grupo._acento;
@@ -558,10 +584,10 @@
       var url = Nube.urlCartel(f.publicacion.cartel);
       if (url) {
         var marco = ayuda.enlaceExterno(url, 'cartel-grande');
-        marco.setAttribute('aria-label', 'Ver el cartel a tamaño completo');
+        marco.setAttribute('aria-label', T('Ver el cartel a tamaño completo'));
         var img = document.createElement('img');
         img.src = url;
-        img.alt = 'Cartel del concierto de ' + grupo.nombre;
+        img.alt = T('Cartel del concierto de {grupo}', { grupo: grupo.nombre });
         img.decoding = 'async';
         marco.appendChild(img);
         contenedor.appendChild(marco);
@@ -580,32 +606,32 @@
 
       var datos = ayuda.crear('dl', 'datos-concierto');
       var textoFecha = fechaLarga(f.fecha);
-      dato(datos, 'Fecha', textoFecha.charAt(0).toUpperCase() + textoFecha.slice(1));
-      dato(datos, 'Hora', f.hora ? hora(f.hora) + notaHora(f) : 'Por confirmar');
-      dato(datos, 'Sala', f.sala);
-      dato(datos, 'Dirección', f.direccion);
+      dato(datos, T('Fecha'), textoFecha.charAt(0).toUpperCase() + textoFecha.slice(1));
+      dato(datos, T('Hora'), f.hora ? hora(f.hora) + notaHora(f) : T('Por confirmar'));
+      dato(datos, T('Sala'), f.sala);
+      dato(datos, T('Dirección'), f.direccion);
       var provincia = provinciaDe(f);
-      dato(datos, 'Ciudad', provincia && provincia !== f.ciudad ? f.ciudad + ' (' + provincia + ')' : ciudadConPais(f));
-      dato(datos, 'Precio', f.precio);
+      dato(datos, T('Ciudad'), provincia && provincia !== f.ciudad ? f.ciudad + ' (' + provincia + ')' : ciudadConPais(f));
+      dato(datos, T('Precio'), f.precio);
       contenedor.appendChild(datos);
 
       var acciones = ayuda.crear('div', 'acciones');
       if (f.entradas && ayuda.urlPermitida(f.entradas)) {
         var entradas = ayuda.enlaceExterno(f.entradas, 'boton boton-ancho');
-        entradas.textContent = 'Comprar entradas ↗';
+        entradas.textContent = T('Comprar entradas') + ' ↗';
         acciones.appendChild(entradas);
       }
       var mapa = ayuda.enlaceExterno(urlMapa(f), 'boton-secundario');
-      mapa.textContent = 'Cómo llegar';
+      mapa.textContent = T('Cómo llegar');
       acciones.appendChild(mapa);
-      var calendario = ayuda.crear('button', 'boton-secundario', 'Añadir al calendario');
+      var calendario = ayuda.crear('button', 'boton-secundario', T('Añadir al calendario'));
       calendario.type = 'button';
       calendario.addEventListener('click', function () { descargarIcs(f, grupo); });
       acciones.appendChild(calendario);
-      var compartir = ayuda.crear('button', 'boton-secundario', 'Compartir');
+      var compartir = ayuda.crear('button', 'boton-secundario', T('Compartir'));
       compartir.type = 'button';
       compartir.addEventListener('click', function () {
-        ayuda.compartir(grupo.nombre + ' en ' + f.sala,
+        ayuda.compartir(T('{grupo} en {sala}', { grupo: grupo.nombre, sala: f.sala }),
           grupo.nombre + ' · ' + fechaCorta(f.fecha) + ' · ' + f.sala + ', ' + ciudadConPais(f),
           '#/concierto/' + encodeURIComponent(f.id));
       });
@@ -615,7 +641,7 @@
     }, function () {
       if (mio !== turno) return;
       contenedor.textContent = '';
-      contenedor.appendChild(ayuda.crear('p', 'aviso', 'No se ha podido cargar el concierto. Revisa la conexión y vuelve a intentarlo.'));
+      contenedor.appendChild(ayuda.crear('p', 'aviso', T('No se ha podido cargar el concierto. Revisa la conexión y vuelve a intentarlo.')));
     });
   }
 

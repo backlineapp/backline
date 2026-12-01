@@ -48,7 +48,7 @@
   var avisos = [];
 
   function sinConexion() {
-    return Promise.reject(new Error('No se ha podido conectar. Revisa la conexión.'));
+    return Promise.reject(new Error(T('No se ha podido conectar. Revisa la conexión.')));
   }
 
   // Convierte los errores de Supabase en mensajes para personas.
@@ -59,16 +59,16 @@
     if (error && error.code === 'P0001') return texto;
     // Reglas de supabase/6-novedades.sql (la app ya lo avisa antes de enviar).
     if (error && error.code === '23514') {
-      return /sin_redes/.test(t) ? 'Backline no admite enlaces a redes sociales.'
-        : 'Revisa los datos: falta algo obligatorio o algún texto es demasiado largo.';
+      return /sin_redes/.test(t) ? T('Backline no admite enlaces a redes sociales.')
+        : T('Revisa los datos: falta algo obligatorio o algún texto es demasiado largo.');
     }
-    if (error && error.code === '23505') return 'Ya tienes una solicitud pendiente como esta. Espera a que la revisemos.';
-    if (/expired|invalid|otp|token/.test(t)) return 'El código no es correcto o ha caducado. Pide uno nuevo.';
-    if (/rate limit|too many|seconds/.test(t)) return 'Has pedido varios códigos seguidos. Espera unos minutos y vuelve a probar.';
-    if (/email/.test(t) && /valid/.test(t)) return 'Revisa el correo: no parece válido.';
-    if (/row-level security|permission|0 rows|no\) rows|not allowed|unauthorized|jwt/.test(t)) return 'No tienes permiso para hacer esto.';
-    if (/fetch|network|failed to/.test(t)) return 'No se ha podido conectar. Revisa la conexión.';
-    return 'Algo ha fallado (' + texto + ').';
+    if (error && error.code === '23505') return T('Ya tienes una solicitud pendiente como esta. Espera a que la revisemos.');
+    if (/expired|invalid|otp|token/.test(t)) return T('El código no es correcto o ha caducado. Pide uno nuevo.');
+    if (/rate limit|too many|seconds/.test(t)) return T('Has pedido varios códigos seguidos. Espera unos minutos y vuelve a probar.');
+    if (/email/.test(t) && /valid/.test(t)) return T('Revisa el correo: no parece válido.');
+    if (/row-level security|permission|0 rows|no\) rows|not allowed|unauthorized|jwt/.test(t)) return T('No tienes permiso para hacer esto.');
+    if (/fetch|network|failed to/.test(t)) return T('No se ha podido conectar. Revisa la conexión.');
+    return T('Algo ha fallado ({error}).', { error: texto });
   }
 
   function comprobar(respuesta) {
@@ -360,7 +360,7 @@
     return cliente.from('publicaciones').delete().eq('id', pub.id).select('id')
       .then(comprobar)
       .then(function (filas) {
-        if (!filas || !filas.length) throw new Error('No tienes permiso para hacer esto.');
+        if (!filas || !filas.length) throw new Error(T('No tienes permiso para hacer esto.'));
         return borrarCartel(pub.cartel);
       });
   }
@@ -456,7 +456,7 @@
       .select('usuario')
       .then(comprobar)
       .then(function (filas) {
-        if (!filas || !filas.length) throw new Error('No tienes permiso para hacer esto.');
+        if (!filas || !filas.length) throw new Error(T('No tienes permiso para hacer esto.'));
       });
   }
 
@@ -489,7 +489,7 @@
       .select('id')
       .then(comprobar)
       .then(function (filas) {
-        if (!filas || !filas.length) throw new Error('No tienes permiso para hacer esto.');
+        if (!filas || !filas.length) throw new Error(T('No tienes permiso para hacer esto.'));
       });
   }
 
@@ -525,7 +525,7 @@
   function claveAvisos() {
     if (!cliente) return sinConexion();
     return cliente.rpc('avisos_clave_publica').then(comprobar).then(function (clave) {
-      if (!clave) throw new Error('Los avisos aún no están preparados.');
+      if (!clave) throw new Error(T('Los avisos aún no están preparados.'));
       return clave;
     });
   }
