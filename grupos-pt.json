@@ -1,6 +1,6 @@
 {
  "pais": "pt",
- "total": 25,
+ "total": 41,
  "actualizado": "2026-12-01",
  "grupos": [
   {
@@ -1426,6 +1426,656 @@
      "tipo": "single",
      "enlace": "https://open.spotify.com/album/0yjwVF2O4uoSUo8nBLZ8Sj",
      "portada": "https://i.scdn.co/image/ab67616d0000b273ddcf34bcee72891cf113bf39"
+    }
+   ]
+  },
+  {
+   "id": "verbian",
+   "nombre": "VERBIAN",
+   "estilos": "Post-progresivo instrumental / Rock / Metal",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://verbian.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5HItlzeZhKIpIRRwd8cTO6",
+   "apple_music": "https://music.apple.com/pt/artist/verbian/1466105670",
+   "youtube": "https://www.youtube.com/@verbianband4561",
+   "web": "",
+   "discografia": "CASARDER (2025), IRRUPÇÃO (2021), JAEZ (2019)",
+   "portada": "https://f4.bcbits.com/img/a1439386725_16.jpg",
+   "discos": [
+    {
+     "titulo": "CASARDER",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://verbian.bandcamp.com/album/casarder",
+     "portada": "https://f4.bcbits.com/img/a1439386725_16.jpg"
+    },
+    {
+     "titulo": "IRRUPÇÃO",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://verbian.bandcamp.com/album/irrup-o",
+     "portada": "https://f4.bcbits.com/img/a4034963809_16.jpg"
+    },
+    {
+     "titulo": "JAEZ",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://verbian.bandcamp.com/album/jaez",
+     "portada": "https://f4.bcbits.com/img/a2598140880_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "radiant-thought",
+   "nombre": "Radiant Thought",
+   "estilos": "Rock progresivo / Metal progresivo",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://radiantthought.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/3WTZJKxlQBztfNqbMqQBIe",
+   "apple_music": "https://music.apple.com/pt/artist/radiant-thought/1834666983",
+   "youtube": "https://www.youtube.com/@radiantthoughtofficial8850",
+   "web": "",
+   "discografia": "Transcendence (2025)",
+   "portada": "https://f4.bcbits.com/img/a0397461074_16.jpg",
+   "discos": [
+    {
+     "titulo": "Transcendence",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://radiantthought.bandcamp.com/album/transcendence",
+     "portada": "https://f4.bcbits.com/img/a0397461074_16.jpg"
+    },
+    {
+     "titulo": "The Aftermath (Single)",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://radiantthought.bandcamp.com/track/the-aftermath-single",
+     "portada": "https://f4.bcbits.com/img/a3408716820_16.jpg"
+    },
+    {
+     "titulo": "Radiance (Single)",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://radiantthought.bandcamp.com/track/radiance-single",
+     "portada": "https://f4.bcbits.com/img/a3768738455_16.jpg"
+    },
+    {
+     "titulo": "Transcending (Single)",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://radiantthought.bandcamp.com/track/transcending-single",
+     "portada": "https://f4.bcbits.com/img/a2242905829_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "orangotango",
+   "nombre": "ORANGOTANGO",
+   "estilos": "Rock progresivo / Psicodelia / Stoner",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://orangotango.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/1nridTcXbXzvCSOORq0eCz",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "Empyrean (2026), Kerintji - Sumatra Vol.II (2021), Sumatra (2018)",
+   "portada": "https://f4.bcbits.com/img/a2358326830_16.jpg",
+   "discos": [
+    {
+     "titulo": "Empyrean",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://orangotango.bandcamp.com/album/empyrean",
+     "portada": "https://f4.bcbits.com/img/a2358326830_16.jpg"
+    },
+    {
+     "titulo": "Kerintji - Sumatra Vol.II",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://orangotango.bandcamp.com/album/kerintji-sumatra-vol-ii",
+     "portada": "https://f4.bcbits.com/img/a0495055850_16.jpg"
+    },
+    {
+     "titulo": "Sumatra",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://orangotango.bandcamp.com/album/sumatra",
+     "portada": "https://f4.bcbits.com/img/a1647273625_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "artnat",
+   "nombre": "ARTNAT",
+   "estilos": "Rock progresivo",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://artnat.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/4ArjjMROomULpxK27EvsS7",
+   "apple_music": "https://music.apple.com/pt/artist/artnat/1553601754",
+   "youtube": "https://www.youtube.com/@artnatartrock9567",
+   "web": "",
+   "discografia": "ARTNAT TWO (2025), The Mirror Effect (2021)",
+   "portada": "https://f4.bcbits.com/img/a2552950075_16.jpg",
+   "discos": [
+    {
+     "titulo": "Mistérios e Maravilhas / Mysteries & Wonders",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://artnat.bandcamp.com/track/mist-rios-e-maravilhas-mysteries-wonders",
+     "portada": "https://f4.bcbits.com/img/a2552950075_16.jpg"
+    },
+    {
+     "titulo": "ARTNAT TWO",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://artnat.bandcamp.com/album/artnat-two",
+     "portada": "https://f4.bcbits.com/img/a0209391223_16.jpg"
+    },
+    {
+     "titulo": "The Mirror Effect",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://artnat.bandcamp.com/album/the-mirror-effect",
+     "portada": "https://f4.bcbits.com/img/a2357759508_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "elderstag",
+   "nombre": "Elderstag",
+   "estilos": "Heavy metal / Stoner / Progresivo",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://elderstag.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0Bh5KHjy2YfBbOTOXV1UZo",
+   "apple_music": "https://music.apple.com/pt/artist/elderstag/1789352091",
+   "youtube": "https://www.youtube.com/@Elderstag",
+   "web": "",
+   "discografia": "Elderstag (2025)",
+   "portada": "https://f4.bcbits.com/img/a2274512740_16.jpg",
+   "discos": [
+    {
+     "titulo": "Elderstag",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://elderstag.bandcamp.com/album/elderstag",
+     "portada": "https://f4.bcbits.com/img/a2274512740_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "apotheus",
+   "nombre": "Apotheus",
+   "estilos": "Metal progresivo melódico",
+   "ciudad": "Paços de Ferreira",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://apotheus.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5a0LCnLC3U4CFpS794sqVv",
+   "apple_music": "https://music.apple.com/pt/artist/apotheus/592631877",
+   "youtube": "https://www.youtube.com/@apotheus",
+   "web": "https://apotheus.net",
+   "discografia": "The Complex Permutation (2026), Ergo Atlas (2023), Ergo Atlas (Audiobook) (2023), The Far Star Mission (Audiobook) (2020), The Far Star (2019), When Hope And Despair Collide (2013), Revival (2012)",
+   "portada": "https://f4.bcbits.com/img/a4018426405_16.jpg",
+   "discos": [
+    {
+     "titulo": "The Complex Permutation",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://apotheus.bandcamp.com/album/the-complex-permutation",
+     "portada": "https://f4.bcbits.com/img/a4018426405_16.jpg"
+    },
+    {
+     "titulo": "Ergo Atlas",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://apotheus.bandcamp.com/album/ergo-atlas",
+     "portada": "https://f4.bcbits.com/img/a3597640197_16.jpg"
+    },
+    {
+     "titulo": "Ergo Atlas (Audiobook)",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://apotheus.bandcamp.com/album/ergo-atlas-audiobook",
+     "portada": "https://f4.bcbits.com/img/a3042619878_16.jpg"
+    },
+    {
+     "titulo": "The Far Star Mission (Audiobook)",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://apotheus.bandcamp.com/album/the-far-star-mission-audiobook",
+     "portada": "https://f4.bcbits.com/img/a0184653271_16.jpg"
+    },
+    {
+     "titulo": "The Far Star",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://apotheus.bandcamp.com/album/the-far-star",
+     "portada": "https://f4.bcbits.com/img/a2062645973_16.jpg"
+    },
+    {
+     "titulo": "When Hope And Despair Collide",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://apotheus.bandcamp.com/album/when-hope-and-despair-collide",
+     "portada": "https://f4.bcbits.com/img/a3177363755_16.jpg"
+    },
+    {
+     "titulo": "Revival",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://apotheus.bandcamp.com/album/revival",
+     "portada": "https://f4.bcbits.com/img/a3590723061_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "bosque",
+   "nombre": "Bosque",
+   "estilos": "Funeral doom",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://bosquedoom.bandcamp.com",
+   "spotify": "",
+   "apple_music": "https://music.apple.com/pt/artist/bosque/287643136",
+   "youtube": "",
+   "web": "",
+   "discografia": "Defuntos / Bosque split (2020), Cleansing (2019), Beyond (2016), Nowhere (2013), Stalactites (split with Lord of the Abyss) (2011), Salvation (2010), Passage (2009), Veneration (split with Lotus Circle) (2009), Erasure (2009), Under the Capricorn Sky (split with Senthil) (2006), Dead Nature (2005)",
+   "portada": "https://f4.bcbits.com/img/a1744296663_16.jpg",
+   "discos": [
+    {
+     "titulo": "Defuntos / Bosque split",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/defuntos-bosque-split",
+     "portada": "https://f4.bcbits.com/img/a1744296663_16.jpg"
+    },
+    {
+     "titulo": "Cleansing",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/cleansing",
+     "portada": "https://f4.bcbits.com/img/a2095315582_16.jpg"
+    },
+    {
+     "titulo": "Beyond",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/beyond",
+     "portada": "https://f4.bcbits.com/img/a1111669910_16.jpg"
+    },
+    {
+     "titulo": "Nowhere",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/nowhere",
+     "portada": "https://f4.bcbits.com/img/a1454631299_16.jpg"
+    },
+    {
+     "titulo": "Stalactites (split with Lord of the Abyss)",
+     "anio": "2011",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/stalactites-split-with-lord-of-the-abyss",
+     "portada": "https://f4.bcbits.com/img/a0144000755_16.jpg"
+    },
+    {
+     "titulo": "Salvation",
+     "anio": "2010",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/salvation",
+     "portada": "https://f4.bcbits.com/img/a4181715112_16.jpg"
+    },
+    {
+     "titulo": "Passage",
+     "anio": "2009",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/passage",
+     "portada": "https://f4.bcbits.com/img/a3891327121_16.jpg"
+    },
+    {
+     "titulo": "Veneration (split with Lotus Circle)",
+     "anio": "2009",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/veneration-split-with-lotus-circle",
+     "portada": "https://f4.bcbits.com/img/a4110211685_16.jpg"
+    },
+    {
+     "titulo": "Erasure",
+     "anio": "2009",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/erasure",
+     "portada": "https://f4.bcbits.com/img/a4154536648_16.jpg"
+    },
+    {
+     "titulo": "Under the Capricorn Sky (split with Senthil)",
+     "anio": "2006",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/under-the-capricorn-sky-split-with-senthil",
+     "portada": "https://f4.bcbits.com/img/a2367411467_16.jpg"
+    },
+    {
+     "titulo": "Dead Nature",
+     "anio": "2005",
+     "tipo": "disco",
+     "enlace": "https://bosquedoom.bandcamp.com/album/dead-nature",
+     "portada": "https://f4.bcbits.com/img/a2123368056_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "juseph",
+   "nombre": "JUSEPH",
+   "estilos": "Post-rock / Post-metal",
+   "ciudad": "Vale de Cambra",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://juseph.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7vQVtlsTukTFCInKzmi1zd",
+   "apple_music": "https://music.apple.com/pt/artist/juseph/1694600550",
+   "youtube": "",
+   "web": "",
+   "discografia": "Óreida (2019), Novae (2013)",
+   "portada": "https://f4.bcbits.com/img/a3161190380_16.jpg",
+   "discos": [
+    {
+     "titulo": "Óreida",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://juseph.bandcamp.com/album/reida",
+     "portada": "https://f4.bcbits.com/img/a3161190380_16.jpg"
+    },
+    {
+     "titulo": "Novae",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://juseph.bandcamp.com/album/novae",
+     "portada": "https://f4.bcbits.com/img/a4007790062_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "imploding-stars",
+   "nombre": "Imploding Stars",
+   "estilos": "Post-rock / Ambient instrumental",
+   "ciudad": "Braga",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://implodingstars.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/62660Pa9BRagg24Nckh0ZW",
+   "apple_music": "https://music.apple.com/pt/artist/imploding-stars/946147767",
+   "youtube": "https://www.youtube.com/@TheImplodingStars",
+   "web": "",
+   "discografia": "Riverine ao vivo no Porta 253 (2019), Riverine (2018), Mizar & Alcor - From Earth to the Universe (2016), A Mountain & a Tree (2014)",
+   "portada": "https://f4.bcbits.com/img/a1815792048_16.jpg",
+   "discos": [
+    {
+     "titulo": "Riverine ao vivo no Porta 253",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://implodingstars.bandcamp.com/album/riverine-ao-vivo-no-porta-253",
+     "portada": "https://f4.bcbits.com/img/a1815792048_16.jpg"
+    },
+    {
+     "titulo": "Riverine",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://implodingstars.bandcamp.com/album/riverine",
+     "portada": "https://f4.bcbits.com/img/a1106333532_16.jpg"
+    },
+    {
+     "titulo": "Mizar & Alcor - From Earth to the Universe",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://implodingstars.bandcamp.com/album/mizar-alcor-from-earth-to-the-universe",
+     "portada": "https://f4.bcbits.com/img/a2976256462_16.jpg"
+    },
+    {
+     "titulo": "A Mountain & a Tree",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://implodingstars.bandcamp.com/album/a-mountain-a-tree",
+     "portada": "https://f4.bcbits.com/img/a4232198772_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "before-and-after-science",
+   "nombre": "Before and After Science",
+   "estilos": "Post-rock / Post-metal instrumental",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://beforeandafterscience.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/4TpD7iHOOMeuqTLMWFRKux",
+   "apple_music": "https://music.apple.com/pt/artist/before-and-after-science/1266790025",
+   "youtube": "https://www.youtube.com/user/BeforeAAfterScience",
+   "web": "",
+   "discografia": "Relics & Cycles (2017), Vital Signs Of A Fallen World (2013)",
+   "portada": "https://f4.bcbits.com/img/a2409912978_16.jpg",
+   "discos": [
+    {
+     "titulo": "Relics & Cycles",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://beforeandafterscience.bandcamp.com/album/relics-cycles",
+     "portada": "https://f4.bcbits.com/img/a2409912978_16.jpg"
+    },
+    {
+     "titulo": "Vital Signs Of A Fallen World",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://beforeandafterscience.bandcamp.com/album/vital-signs-of-a-fallen-world",
+     "portada": "https://f4.bcbits.com/img/a4225035594_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "riding-panico",
+   "nombre": "Riding Pânico",
+   "estilos": "Post-rock instrumental",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://ridingpanico.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/57bYaS23K4EWgE7i1BGTRl",
+   "apple_music": "https://music.apple.com/pt/artist/riding-p%C3%A2nico/1558787088",
+   "youtube": "https://www.youtube.com/@ridingpanicorocks",
+   "web": "",
+   "discografia": "Rabo de Cavalo (2017)",
+   "portada": "https://f4.bcbits.com/img/a1311905634_16.jpg",
+   "discos": [
+    {
+     "titulo": "Rabo de Cavalo",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://ridingpanico.bandcamp.com/album/rabo-de-cavalo",
+     "portada": "https://f4.bcbits.com/img/a1311905634_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "painted-black",
+   "nombre": "Painted Black",
+   "estilos": "Doom metal",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://paintedblack.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7j0M5jmmoMktQ3Qyl8NBEn",
+   "apple_music": "https://music.apple.com/pt/artist/painted-black/446826784",
+   "youtube": "",
+   "web": "",
+   "discografia": "Raging Light (2017), Quarto Vazio (2014), Cold Comfort (2010)",
+   "portada": "https://f4.bcbits.com/img/a0455186003_16.jpg",
+   "discos": [
+    {
+     "titulo": "Raging Light",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://paintedblack.bandcamp.com/album/raging-light",
+     "portada": "https://f4.bcbits.com/img/a0455186003_16.jpg"
+    },
+    {
+     "titulo": "Quarto Vazio",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://paintedblack.bandcamp.com/album/quarto-vazio",
+     "portada": "https://f4.bcbits.com/img/a3349335525_16.jpg"
+    },
+    {
+     "titulo": "Cold Comfort",
+     "anio": "2010",
+     "tipo": "disco",
+     "enlace": "https://paintedblack.bandcamp.com/album/cold-comfort",
+     "portada": "https://f4.bcbits.com/img/a1168521554_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "sulfur-giant",
+   "nombre": "Sulfur Giant",
+   "estilos": "Stoner / Psych blues",
+   "ciudad": "Viana do Castelo",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://sulfurgiant.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5BRpanfwVkYrRe8nMZXJ1m",
+   "apple_music": "https://music.apple.com/pt/artist/sulfur-giant/1203907418",
+   "youtube": "https://www.youtube.com/@sulfurgiant",
+   "web": "http://www.sulfurgiant.com",
+   "discografia": "Beyond the Hollow Mountain (2016), Towards the light (2014)",
+   "portada": "https://f4.bcbits.com/img/a2186749735_16.jpg",
+   "discos": [
+    {
+     "titulo": "Beyond the Hollow Mountain",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://sulfurgiant.bandcamp.com/album/beyond-the-hollow-mountain",
+     "portada": "https://f4.bcbits.com/img/a2186749735_16.jpg"
+    },
+    {
+     "titulo": "Towards the light",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://sulfurgiant.bandcamp.com/album/towards-the-light",
+     "portada": "https://f4.bcbits.com/img/a1541917257_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "okkur",
+   "nombre": "Okkur",
+   "estilos": "Post-rock",
+   "ciudad": "Barcelos",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/08rueeOrhj9dED1l9cMwYF",
+   "apple_music": "https://music.apple.com/pt/artist/okkur/896776358",
+   "youtube": "https://www.youtube.com/@Okkurmusic",
+   "web": "",
+   "discografia": "Whispering Mountain (2020)",
+   "portada": "https://i.scdn.co/image/ab67616d0000b273b3b35f97b3e8ea364a5f9d2f",
+   "discos": [
+    {
+     "titulo": "Whispering Mountain",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/2fmrOq5rr5HhnyZRgxY0yb",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273b3b35f97b3e8ea364a5f9d2f"
+    },
+    {
+     "titulo": "Sparkles Of White Light",
+     "anio": "2020",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/6zWCNFclbBBisAFmKzHv9w",
+     "portada": "https://i.scdn.co/image/ab67616d0000b2731d1d719433905a32351a817c"
+    }
+   ]
+  },
+  {
+   "id": "catacombe",
+   "nombre": "Catacombe",
+   "estilos": "Post-rock",
+   "ciudad": "Vale de Cambra",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/0q2QIvplNdFvaOyW6TtSYu",
+   "apple_music": "https://music.apple.com/pt/artist/catacombe/288075931",
+   "youtube": "",
+   "web": "",
+   "discografia": "Scintilla (2019), Quidam (2014), Kinetic (2010), Memoirs (2012 Special Edition) (2008)",
+   "portada": "https://i.scdn.co/image/ab67616d0000b273a2bcccc15563cec29ecbe9d7",
+   "discos": [
+    {
+     "titulo": "Scintilla",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/4k6B4VH65Zf2o7z7G4ZSDt",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273a2bcccc15563cec29ecbe9d7"
+    },
+    {
+     "titulo": "Carrossel",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/2YEHQgV6muzwb4skYzHJuq",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273ca9263ad8172b59db920b46e"
+    },
+    {
+     "titulo": "Quidam",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/4VtNMnQqWLEUVInThWz3nC",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273329b078b6322e82ffbe723e8"
+    },
+    {
+     "titulo": "Kinetic",
+     "anio": "2010",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/2DuUu70Wye2HkyqeuC3zDH",
+     "portada": "https://i.scdn.co/image/ab67616d0000b27399fccb666f60b4c4877b46f6"
+    },
+    {
+     "titulo": "Memoirs (2012 Special Edition)",
+     "anio": "2008",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/5KkrNeEo9VuGejDdmLKli1",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273e079b7eae196dec24983f22d"
+    }
+   ]
+  },
+  {
+   "id": "torga-ostera",
+   "nombre": "Torga Ostera",
+   "estilos": "Rock progresivo / Space rock",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/66nxrvK8KbgWNFY4PmOxkE",
+   "apple_music": "https://music.apple.com/pt/artist/torga-ostera/1146514212",
+   "youtube": "",
+   "web": "",
+   "discografia": "Queda Ascendente (2012)",
+   "portada": "https://i.scdn.co/image/ab67616d0000b273109e02a7ea8788a2ab08b56b",
+   "discos": [
+    {
+     "titulo": "Queda Ascendente",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/2siY3VupVJUFvS5gvo4GJt",
+     "portada": "https://i.scdn.co/image/ab67616d0000b273109e02a7ea8788a2ab08b56b"
     }
    ]
   }
