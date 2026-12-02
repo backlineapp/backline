@@ -1,4 +1,4 @@
-# Revisa cada día el Bandcamp de todos los grupos.
+# Revisa cada día el Bandcamp de todos los grupos (España y Portugal).
 # Si hay discos nuevos, los guarda directamente (sin petición que aceptar),
 # después de comprobar que solo se han AÑADIDO discos. Si algo no cuadra, no
 # guarda nada y la ejecución sale en rojo (GitHub manda un correo).
@@ -34,21 +34,25 @@ jobs:
           python-version: '3.12'
 
       - name: Leer Bandcamp
-        env:
-          DISCOS_NUEVOS: ${{ runner.temp }}/discos-nuevos.json
         run: |
-          cp grupos.json "$RUNNER_TEMP/grupos-antes.json"
-          python3 actualizar-bandcamp.py
+          for f in grupos.json grupos-pt.json; do
+            cp "$f" "$RUNNER_TEMP/antes-$f"
+            echo "::group::$f"
+            GRUPOS_ARCHIVO="$f" DISCOS_NUEVOS="$RUNNER_TEMP/nuevos-$f" python3 actualizar-bandcamp.py
+            echo "::endgroup::"
+          done
 
       - name: Comprobar cambios
         id: cambios
         run: |
-          if git diff --quiet grupos.json; then
+          if git diff --quiet grupos.json grupos-pt.json; then
             echo "hay=no" >> "$GITHUB_OUTPUT"
             echo "Sin discos nuevos hoy."
           else
             echo "hay=si" >> "$GITHUB_OUTPUT"
-            python3 discos-nuevos.py comprobar "$RUNNER_TEMP/grupos-antes.json" grupos.json
+            for f in grupos.json grupos-pt.json; do
+              git diff --quiet "$f" || python3 discos-nuevos.py comprobar "$RUNNER_TEMP/antes-$f" "$f"
+            done
           fi
 
       - name: Guardar en la web
@@ -58,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add grupos.json
+          git add grupos.json grupos-pt.json
           git commit -m "Discos nuevos desde Bandcamp ($(date +%d/%m/%Y))"
           # Si mientras tanto se ha aceptado otro cambio, se pone encima.
           for i in 1 2 3; do
@@ -73,4 +77,11 @@ jobs:
         if: steps.cambios.outputs.hay == 'si'
         env:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: python3 discos-nuevos.py publicar "$RUNNER_TEMP/discos-nuevos.json"
+        run: |
+          fallo=0
+          for f in grupos.json grupos-pt.json; do
+            if [ -f "$RUNNER_TEMP/nuevos-$f" ]; then
+              python3 discos-nuevos.py publicar "$RUNNER_TEMP/nuevos-$f" || fallo=1
+            fi
+          done
+          exit $fallo

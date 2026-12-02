@@ -1,0 +1,6 @@
+/* Textos das autorizações do iPhone, em português de Portugal. */
+"NSCalendarsWriteOnlyAccessUsageDescription" = "Para adicionar ao teu calendário os concertos que escolheres.";
+"NSCalendarsFullAccessUsageDescription" = "Para adicionar ao teu calendário os concertos que escolheres.";
+"NSCalendarsUsageDescription" = "Para adicionar ao teu calendário os concertos que escolheres.";
+"NSRemindersFullAccessUsageDescription" = "O Backline não usa os teus lembretes.";
+"NSRemindersUsageDescription" = "O Backline não usa os teus lembretes.";
