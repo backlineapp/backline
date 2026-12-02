@@ -19,6 +19,7 @@
     { nombre: 'Math rock', patron: /math/ },
     { nombre: 'Stoner', patron: /stoner|desert rock/ },
     { nombre: 'Grunge', patron: /grunge/ },
+    { nombre: 'Alternativo', patron: /alternativ/ },
     { nombre: T('Psicodelia'), patron: /psicodel|psicadel|psych|kraut|space rock|acid/ },
     { nombre: 'Shoegaze', patron: /shoegaze|blackgaze|dream pop/ },
     { nombre: 'Doom', patron: /doom/ },
