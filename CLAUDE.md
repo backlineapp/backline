@@ -8,7 +8,7 @@ Este archivo recoge la idea y las reglas del proyecto. Debe leerse y respetarse 
 
 ## Qué es Backline
 
-- App para seguir a los grupos de la **escena underground de rock y metal de cada país**: post-rock, prog, post-metal, math rock, stoner, shoegaze, doom, sludge y heavy. Empezó en España; Portugal es el segundo país.
+- App para seguir a los grupos de la **escena underground de rock y metal de cada país**: post-rock, prog, post-metal, math rock, stoner, shoegaze, doom, sludge, heavy, grunge y rock alternativo. No hay que cerrarse a géneros: lo que importa es que sea underground. Empezó en España; Portugal es el segundo país.
 - **Lema:** "El backstage de tus grupos favoritos" (en portugués: "O backstage das tuas bandas favoritas").
 - **Cada país, por separado y en su idioma mayoritario**, con la misma información, procedimientos, imágenes y métodos que España. Logo común; al abrir la app por primera vez se elige país con un pase de backstage.
 - **Idea madre:** reunir en un solo sitio todo lo que publican tus grupos favoritos (discos, vídeos, conciertos, noticias), sin mirar sus redes una por una ni suscribirse a newsletters. **Lo que el grupo publica, el fan lo ve. Nada más.**

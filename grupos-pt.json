@@ -1,7 +1,7 @@
 {
  "pais": "pt",
- "total": 41,
- "actualizado": "2026-12-01",
+ "total": 48,
+ "actualizado": "2026-12-02",
  "grupos": [
   {
    "id": "men-eater",
@@ -2076,6 +2076,433 @@
      "tipo": "disco",
      "enlace": "https://open.spotify.com/album/2siY3VupVJUFvS5gvo4GJt",
      "portada": "https://i.scdn.co/image/ab67616d0000b273109e02a7ea8788a2ab08b56b"
+    }
+   ]
+  },
+  {
+   "id": "daymoon",
+   "nombre": "Daymoon",
+   "estilos": "Rock progressivo / Art rock",
+   "ciudad": "Sintra",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://daymoon.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/4Q2xbvaSszEwTzT9zrqUbQ",
+   "apple_music": "https://music.apple.com/pt/artist/daymoon/448767518",
+   "youtube": "https://www.youtube.com/@daymoon-band",
+   "web": "",
+   "discografia": "WEDNESDAY (2026), EROSION (physical sold out) (2022), CRUZ QUEBRADA (2016), FABRIC OF SPACE (physical sold out) (2013), ALL TOMORROWS (physical sold out) (2011)",
+   "portada": "https://f4.bcbits.com/img/a1920736913_16.jpg",
+   "discos": [
+    {
+     "titulo": "WEDNESDAY",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://daymoon.bandcamp.com/album/wednesday",
+     "portada": "https://f4.bcbits.com/img/a1920736913_16.jpg"
+    },
+    {
+     "titulo": "EROSION (physical sold out)",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://daymoon.bandcamp.com/album/erosion-physical-sold-out",
+     "portada": "https://f4.bcbits.com/img/a2497032305_16.jpg"
+    },
+    {
+     "titulo": "CRUZ QUEBRADA",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://daymoon.bandcamp.com/album/cruz-quebrada",
+     "portada": "https://f4.bcbits.com/img/a2718289280_16.jpg"
+    },
+    {
+     "titulo": "FABRIC OF SPACE (physical sold out)",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://daymoon.bandcamp.com/album/fabric-of-space-physical-sold-out",
+     "portada": "https://f4.bcbits.com/img/a0663627276_16.jpg"
+    },
+    {
+     "titulo": "ALL TOMORROWS (physical sold out)",
+     "anio": "2011",
+     "tipo": "disco",
+     "enlace": "https://daymoon.bandcamp.com/album/all-tomorrows-physical-sold-out",
+     "portada": "https://f4.bcbits.com/img/a2281725264_16.jpg"
+    },
+    {
+     "titulo": "SORRY - alternative version",
+     "anio": "2011",
+     "tipo": "single",
+     "enlace": "https://daymoon.bandcamp.com/track/sorry-alternative-version",
+     "portada": "https://f4.bcbits.com/img/a2952537063_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "kandia",
+   "nombre": "Kandia",
+   "estilos": "Metal alternativo / Rock gótico",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://kandiaofficial.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/096Toz6N161MGGP9Z54QQ1",
+   "apple_music": "https://music.apple.com/pt/artist/kandia/296537111",
+   "youtube": "https://www.youtube.com/@kandiaofficial",
+   "web": "",
+   "discografia": "Quaternary (2022)",
+   "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/55/51/ed/5551edbe-51d6-96cf-da5d-b087bc97e9cb/196292545302.jpg/600x600bb.jpg",
+   "discos": [
+    {
+     "titulo": "Quaternary",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/quaternary/1590036472",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/55/51/ed/5551edbe-51d6-96cf-da5d-b087bc97e9cb/196292545302.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "The Flood",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/pt/album/the-flood-single/1584234601",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/4f/f4/d8/4ff4d8a5-61c8-56b5-bd22-1c91963d1462/196292397963.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Clarity",
+     "anio": "2017",
+     "tipo": "single",
+     "enlace": "https://kandiaofficial.bandcamp.com/track/clarity",
+     "portada": "https://f4.bcbits.com/img/a2000156263_16.jpg"
+    },
+    {
+     "titulo": "Alone",
+     "anio": "2017",
+     "tipo": "single",
+     "enlace": "https://kandiaofficial.bandcamp.com/track/alone",
+     "portada": "https://f4.bcbits.com/img/a4064485161_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "nombre": "Reduce",
+   "estilos": "Metal alternativo / Grunge",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://reduce.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/6xoiZutmUnc46CefBzOdlr",
+   "apple_music": "https://music.apple.com/pt/artist/reduce/1558547290",
+   "youtube": "https://www.youtube.com/@reduceband",
+   "web": "",
+   "discografia": "Nobody Wins (2023)",
+   "portada": "https://f4.bcbits.com/img/a2158140182_16.jpg",
+   "discos": [
+    {
+     "titulo": "Nobody Wins",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://reduce.bandcamp.com/album/nobody-wins",
+     "portada": "https://f4.bcbits.com/img/a2158140182_16.jpg"
+    },
+    {
+     "titulo": "Killing Me",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://reduce.bandcamp.com/track/killing-me",
+     "portada": "https://f4.bcbits.com/img/a0033817536_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "bbb-hairdryer",
+   "nombre": "bbb hairdryer",
+   "estilos": "Grunge / Rock alternativo / Queercore",
+   "ciudad": "Caldas da Rainha",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://bbbhairdryer.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7l2K3EaV4kWJOoD7CK6Man",
+   "apple_music": "https://music.apple.com/pt/artist/bbb-hairdryer/1650391227",
+   "youtube": "https://www.youtube.com/channel/UCqbG8OuSvhWPYolN-pyjImQ",
+   "web": "",
+   "discografia": "A Single Mother / A Single Woman / An Only Child (2024), Kingdom Hearts II Final Mix: pretty generic radio pop with a few fucks and edgelord lyrics (2022), do you ever think if they're looking at you? (2018), sharks and wolves and everybody else (2018), re-reminder (2018), college starts tomorrow (2018), there was carnival music outside my building and i wasn't dancing (2018)",
+   "portada": "https://f4.bcbits.com/img/a1869432151_16.jpg",
+   "discos": [
+    {
+     "titulo": "A Single Mother / A Single Woman / An Only Child",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://bbbhairdryer.bandcamp.com/album/a-single-mother-a-single-woman-an-only-child",
+     "portada": "https://f4.bcbits.com/img/a1869432151_16.jpg"
+    },
+    {
+     "titulo": "Pulsing Meat",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/pulsing-meat-2",
+     "portada": "https://f4.bcbits.com/img/a1784643746_16.jpg"
+    },
+    {
+     "titulo": "P.O.V. I’m Lying To You - \"I Don't Wanna Be Phoebe Bridgers Anymore\"",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/p-o-v-i-m-lying-to-you-i-dont-wanna-be-phoebe-bridgers-anymore",
+     "portada": "https://f4.bcbits.com/img/a4208560460_16.jpg"
+    },
+    {
+     "titulo": "Kingdom Hearts II Final Mix: pretty generic radio pop with a few fucks and edgelord lyrics",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://bbbhairdryer.bandcamp.com/album/kingdom-hearts-ii-final-mix-pretty-generic-radio-pop-with-a-few-fucks-and-edgelord-lyrics",
+     "portada": "https://f4.bcbits.com/img/a3309918154_16.jpg"
+    },
+    {
+     "titulo": "you should see whats going on",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/you-should-see-whats-going-on",
+     "portada": "https://f4.bcbits.com/img/a2563354075_16.jpg"
+    },
+    {
+     "titulo": "do you ever think if they're looking at you?",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://bbbhairdryer.bandcamp.com/album/do-you-ever-think-if-theyre-looking-at-you",
+     "portada": "https://f4.bcbits.com/img/a1670670711_16.jpg"
+    },
+    {
+     "titulo": "sharks and wolves and everybody else",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://bbbhairdryer.bandcamp.com/album/sharks-and-wolves-and-everybody-else",
+     "portada": "https://f4.bcbits.com/img/a2172068177_16.jpg"
+    },
+    {
+     "titulo": "re-reminder",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://bbbhairdryer.bandcamp.com/album/re-reminder",
+     "portada": "https://f4.bcbits.com/img/a4263249543_16.jpg"
+    },
+    {
+     "titulo": "college starts tomorrow",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://bbbhairdryer.bandcamp.com/album/college-starts-tomorrow",
+     "portada": "https://f4.bcbits.com/img/a3053196408_16.jpg"
+    },
+    {
+     "titulo": "there was carnival music outside my building and i wasn't dancing",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://bbbhairdryer.bandcamp.com/album/there-was-carnival-music-outside-my-building-and-i-wasnt-dancing",
+     "portada": "https://f4.bcbits.com/img/a0956859277_16.jpg"
+    },
+    {
+     "titulo": "Legs 2",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/legs-2",
+     "portada": "https://f4.bcbits.com/img/a2487341098_16.jpg"
+    },
+    {
+     "titulo": "more guitar shit",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/more-guitar-shit",
+     "portada": "https://f4.bcbits.com/img/a0162313547_16.jpg"
+    },
+    {
+     "titulo": "I wish I could play the piano",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/i-wish-i-could-play-the-piano",
+     "portada": "https://f4.bcbits.com/img/a2856164922_16.jpg"
+    },
+    {
+     "titulo": "She was singing while I was smoking in the balcony",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/she-was-singing-while-i-was-smoking-in-the-balcony",
+     "portada": "https://f4.bcbits.com/img/a4182055454_16.jpg"
+    },
+    {
+     "titulo": "Stop Smoking",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/stop-smoking",
+     "portada": "https://f4.bcbits.com/img/a2263209240_16.jpg"
+    },
+    {
+     "titulo": "got hit by a train",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/got-hit-by-a-train",
+     "portada": "https://f4.bcbits.com/img/a1690154591_16.jpg"
+    },
+    {
+     "titulo": "Legs",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/legs",
+     "portada": "https://f4.bcbits.com/img/a4165213626_16.jpg"
+    },
+    {
+     "titulo": "Moon River Benedita",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://bbbhairdryer.bandcamp.com/track/moon-river-benedita",
+     "portada": "https://f4.bcbits.com/img/a2956829943_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "the-mouldy-cave-society",
+   "nombre": "The Mouldy Cave Society",
+   "estilos": "Rock alternativo / Hard rock / Blues rock",
+   "ciudad": "Braga",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://themouldycavesociety.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/2CaUDzc0DjYcvoDSyJzOEl",
+   "apple_music": "https://music.apple.com/pt/artist/the-mouldy-cave-society/1612533053",
+   "youtube": "https://www.youtube.com/@themouldycavesociety",
+   "web": "",
+   "discografia": "Jake, The Snake (2026), Stop Marching (2022)",
+   "portada": "https://f4.bcbits.com/img/a3699842798_16.jpg",
+   "discos": [
+    {
+     "titulo": "Jake, The Snake",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://themouldycavesociety.bandcamp.com/track/jake-the-snake",
+     "portada": "https://f4.bcbits.com/img/a3699842798_16.jpg"
+    },
+    {
+     "titulo": "Stop Marching",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://themouldycavesociety.bandcamp.com/track/stop-marching",
+     "portada": "https://f4.bcbits.com/img/a0119154282_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "hourswill",
+   "nombre": "Hourswill",
+   "estilos": "Metal progressivo",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/2inY4YHmRylXYfBQMGlhAj",
+   "apple_music": "https://music.apple.com/pt/artist/hourswill/929646914",
+   "youtube": "https://www.youtube.com/@Hourswill",
+   "web": "",
+   "discografia": "Ensemble (2026), Dawn of the Same Flesh (2019), Harm Full Embrace (2017), Inevitable (2014)",
+   "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/a6/9d/a3a69d46-4d06-11db-5908-08c3dc6ff25d/cover.jpg/600x600bb.jpg",
+   "discos": [
+    {
+     "titulo": "Ensemble",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/ensemble/1888119492",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/a6/9d/a3a69d46-4d06-11db-5908-08c3dc6ff25d/cover.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Depressione anaclitica",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/pt/album/depressione-anaclitica-single/1888126797",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2e/7c/7c/2e7c7cc4-179e-0ebe-20e3-3da707c8f299/cover.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Unheilvoll",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/pt/album/unheilvoll-single/1886090902",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/d3/45/d0d3456e-8571-c986-1283-24e820f8549f/cover.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Afterhours",
+     "anio": "2020",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/pt/album/afterhours-ep/1527280654",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/48/23/0b/48230bfc-1a00-46c6-a95d-8c75ab855036/cover.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Dawn of the Same Flesh",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/dawn-of-the-same-flesh/1485577645",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/48/bb/ac/48bbaced-f3af-a0ae-084c-95806a4b2147/cover.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Harm Full Embrace",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/harm-full-embrace/1279814578",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a6/ba/13/a6ba1367-9601-dc2f-cce6-8e0c603a705d/cover.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Inevitable",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/inevitable/929646908",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/eb/ec/45/ebec458a-4550-a8d7-0de8-58b10628ae6e/cover.jpg/600x600bb.jpg"
+    }
+   ]
+  },
+  {
+   "id": "disaffected",
+   "nombre": "Disaffected",
+   "estilos": "Metal progressivo / Death metal",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/0U8qM9TfCWf5LLixjriW6F",
+   "apple_music": "https://music.apple.com/pt/artist/disaffected/1807149266",
+   "youtube": "https://www.youtube.com/@disaffected_official",
+   "web": "",
+   "discografia": "Spiritual Humanized Technology (2025), The Trinity Threshold (2018), Vast (Deluxe Edition) (2015), Rebirth (2012), Social Necrosis (2009)",
+   "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/32/1a/b6321ace-f720-ce89-1a00-eff5e1518eb7/199999480815.png/600x600bb.jpg",
+   "discos": [
+    {
+     "titulo": "Spiritual Humanized Technology",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/spiritual-humanized-technology/1854031065",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/32/1a/b6321ace-f720-ce89-1a00-eff5e1518eb7/199999480815.png/600x600bb.jpg"
+    },
+    {
+     "titulo": "The Trinity Threshold",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/the-trinity-threshold/1369609371",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/5e/c8/8c/5ec88cba-e3c2-b1a5-1373-93f9245cccaa/3d44fc53-ecb4-45fb-a33e-6c9471bb03bd.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Vast (Deluxe Edition)",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/vast-deluxe-edition/1371774243",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/72/6a/dd/726adde6-c041-91e1-31b2-3e344bdf7ab1/75a93842-809e-4b0d-a61e-4511b10f1b78.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Rebirth",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/rebirth/1222106961",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/49/c7/0f/49c70f34-1ca6-7bbb-4da3-52592536bf3e/cover.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Social Necrosis",
+     "anio": "2009",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/social-necrosis/306767861",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music/da/ae/14/mzi.zdewgznq.jpg/600x600bb.jpg"
     }
    ]
   }
