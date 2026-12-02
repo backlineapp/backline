@@ -1,6 +1,6 @@
 {
  "pais": "pt",
- "total": 48,
+ "total": 59,
  "actualizado": "2026-12-02",
  "grupos": [
   {
@@ -2139,51 +2139,6 @@
    ]
   },
   {
-   "id": "kandia",
-   "nombre": "Kandia",
-   "estilos": "Metal alternativo / Rock gótico",
-   "ciudad": "Porto",
-   "estado": "Activo",
-   "enlace_principal": "Bandcamp",
-   "bandcamp": "https://kandiaofficial.bandcamp.com",
-   "spotify": "https://open.spotify.com/artist/096Toz6N161MGGP9Z54QQ1",
-   "apple_music": "https://music.apple.com/pt/artist/kandia/296537111",
-   "youtube": "https://www.youtube.com/@kandiaofficial",
-   "web": "",
-   "discografia": "Quaternary (2022)",
-   "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/55/51/ed/5551edbe-51d6-96cf-da5d-b087bc97e9cb/196292545302.jpg/600x600bb.jpg",
-   "discos": [
-    {
-     "titulo": "Quaternary",
-     "anio": "2022",
-     "tipo": "disco",
-     "enlace": "https://music.apple.com/pt/album/quaternary/1590036472",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/55/51/ed/5551edbe-51d6-96cf-da5d-b087bc97e9cb/196292545302.jpg/600x600bb.jpg"
-    },
-    {
-     "titulo": "The Flood",
-     "anio": "2021",
-     "tipo": "single",
-     "enlace": "https://music.apple.com/pt/album/the-flood-single/1584234601",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/4f/f4/d8/4ff4d8a5-61c8-56b5-bd22-1c91963d1462/196292397963.jpg/600x600bb.jpg"
-    },
-    {
-     "titulo": "Clarity",
-     "anio": "2017",
-     "tipo": "single",
-     "enlace": "https://kandiaofficial.bandcamp.com/track/clarity",
-     "portada": "https://f4.bcbits.com/img/a2000156263_16.jpg"
-    },
-    {
-     "titulo": "Alone",
-     "anio": "2017",
-     "tipo": "single",
-     "enlace": "https://kandiaofficial.bandcamp.com/track/alone",
-     "portada": "https://f4.bcbits.com/img/a4064485161_16.jpg"
-    }
-   ]
-  },
-  {
    "id": "reduce",
    "nombre": "Reduce",
    "estilos": "Metal alternativo / Grunge",
@@ -2503,6 +2458,518 @@
      "tipo": "disco",
      "enlace": "https://music.apple.com/pt/album/social-necrosis/306767861",
      "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music/da/ae/14/mzi.zdewgznq.jpg/600x600bb.jpg"
+    }
+   ]
+  },
+  {
+   "id": "thrownness",
+   "nombre": "Thrownness",
+   "estilos": "Sludge / Post-metal",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://thrownnessofficial.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/3GUKr1jfkX6uk31ubod8z4",
+   "apple_music": "https://music.apple.com/pt/artist/thrownness/1739759889",
+   "youtube": "https://www.youtube.com/@Thrownness.official",
+   "web": "",
+   "discografia": "Marrow Part II: A Fire Through The Ether (2026), Marrow (2024)",
+   "portada": "https://f4.bcbits.com/img/a0880726012_16.jpg",
+   "discos": [
+    {
+     "titulo": "Marrow Part II: A Fire Through The Ether",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://thrownnessofficial.bandcamp.com/album/marrow-part-ii-a-fire-through-the-ether",
+     "portada": "https://f4.bcbits.com/img/a0880726012_16.jpg"
+    },
+    {
+     "titulo": "Coil Wielder (single)",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://thrownnessofficial.bandcamp.com/track/coil-wielder-single",
+     "portada": "https://f4.bcbits.com/img/a2703291671_16.jpg"
+    },
+    {
+     "titulo": "Marrow",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://thrownnessofficial.bandcamp.com/album/marrow",
+     "portada": "https://f4.bcbits.com/img/a1231665291_16.jpg"
+    },
+    {
+     "titulo": "Mirror's Infer (Single)",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://thrownnessofficial.bandcamp.com/track/mirrors-infer-single",
+     "portada": "https://f4.bcbits.com/img/a3528024575_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "soul-of-anubis",
+   "nombre": "Soul of Anubis",
+   "estilos": "Sludge / Doom / Post-metal",
+   "ciudad": "Oliveira de Azeméis",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://soulofanubisband.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5CF7PqiWeyW51SgzXEKW9u",
+   "apple_music": "https://music.apple.com/pt/artist/soul-of-anubis/1474629897",
+   "youtube": "https://www.youtube.com/@soulofanubisband3458",
+   "web": "",
+   "discografia": "Ritual (2026), The Last Journey (2025)",
+   "portada": "https://f4.bcbits.com/img/a1785796864_16.jpg",
+   "discos": [
+    {
+     "titulo": "Ritual",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://soulofanubisband.bandcamp.com/album/ritual",
+     "portada": "https://f4.bcbits.com/img/a1785796864_16.jpg"
+    },
+    {
+     "titulo": "The Last Journey",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://soulofanubisband.bandcamp.com/album/the-last-journey",
+     "portada": "https://f4.bcbits.com/img/a0256430347_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "music-in-low-frequencies",
+   "nombre": "Music In Low Frequencies",
+   "estilos": "Post-metal / Doom / Sludge",
+   "ciudad": "Braga",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://musicinlowfrequencies.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/3gNUlIbJLveDPhV2ucb41s",
+   "apple_music": "https://music.apple.com/pt/artist/music-in-low-frequencies/1689735594",
+   "youtube": "https://www.youtube.com/channel/UCYmB7ltxveVT2nYspENyd7g",
+   "web": "",
+   "discografia": "Catharsis (2023), Mão Morta Live Tribute (M.I.L.F. ft Hunted Scriptum) (2017), Sowing the Seed (2014)",
+   "portada": "https://f4.bcbits.com/img/a0455866924_16.jpg",
+   "discos": [
+    {
+     "titulo": "Coma White (Marilyn Manson Cover)",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://musicinlowfrequencies.bandcamp.com/track/coma-white-marilyn-manson-cover-2",
+     "portada": "https://f4.bcbits.com/img/a0455866924_16.jpg"
+    },
+    {
+     "titulo": "Catharsis",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://musicinlowfrequencies.bandcamp.com/album/catharsis",
+     "portada": "https://f4.bcbits.com/img/a1202849165_16.jpg"
+    },
+    {
+     "titulo": "Mão Morta Live Tribute (M.I.L.F. ft Hunted Scriptum)",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://musicinlowfrequencies.bandcamp.com/album/m-o-morta-live-tribute-m-i-l-f-ft-hunted-scriptum",
+     "portada": "https://f4.bcbits.com/img/a4068111381_16.jpg"
+    },
+    {
+     "titulo": "Sowing the Seed",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://musicinlowfrequencies.bandcamp.com/album/sowing-the-seed",
+     "portada": "https://f4.bcbits.com/img/a1667602508_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "buzarate",
+   "nombre": "BUZARATE",
+   "estilos": "Sludge / Doom / Hardcore",
+   "ciudad": "Cartaxo",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://buzarate.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5aRlOyBHzG45j5zoURz5nU",
+   "apple_music": "https://music.apple.com/pt/artist/buzarate/1854573137",
+   "youtube": "https://www.youtube.com/@guerrilla.buzarate",
+   "web": "",
+   "discografia": "GRAVITAS (2025)",
+   "portada": "https://f4.bcbits.com/img/a2040387440_16.jpg",
+   "discos": [
+    {
+     "titulo": "GRAVITAS",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://buzarate.bandcamp.com/album/gravitas",
+     "portada": "https://f4.bcbits.com/img/a2040387440_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "lord-of-confusion",
+   "nombre": "Lord of Confusion",
+   "estilos": "Doom metal / Psicadelismo",
+   "ciudad": "Leiria",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://lordofconfusion.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0QzwJYX9mbarqXPgtWX8uC",
+   "apple_music": "https://music.apple.com/pt/artist/lord-of-confusion/1468373455",
+   "youtube": "https://www.youtube.com/@lordofconfusion4743",
+   "web": "",
+   "discografia": "The Weight Of Life (2026), Evil Mystery (2022), Witchmantia (Live At Teatro Capitólio) (2020), Burnin' Valley (2019)",
+   "portada": "https://f4.bcbits.com/img/a2877653998_16.jpg",
+   "discos": [
+    {
+     "titulo": "The Weight Of Life",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://lordofconfusion.bandcamp.com/album/the-weight-of-life",
+     "portada": "https://f4.bcbits.com/img/a2877653998_16.jpg"
+    },
+    {
+     "titulo": "Evil Mystery",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://lordofconfusion.bandcamp.com/album/evil-mystery",
+     "portada": "https://f4.bcbits.com/img/a0331885806_16.jpg"
+    },
+    {
+     "titulo": "Witchmantia (Live At Teatro Capitólio)",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://lordofconfusion.bandcamp.com/album/witchmantia-live-at-teatro-capit-lio",
+     "portada": "https://f4.bcbits.com/img/a1017275924_16.jpg"
+    },
+    {
+     "titulo": "Burnin' Valley",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://lordofconfusion.bandcamp.com/album/burnin-valley",
+     "portada": "https://f4.bcbits.com/img/a1381515797_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "stones-of-babylon",
+   "nombre": "Stones of Babylon",
+   "estilos": "Stoner / Doom instrumental",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://stonesofbabylon.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5u8SPrPF3l59v0u2RWuOEh",
+   "apple_music": "https://music.apple.com/pt/artist/stones-of-babylon/1434863355",
+   "youtube": "https://www.youtube.com/channel/UC7pLI09ixATP86_dQgObxxA",
+   "web": "",
+   "discografia": "Ishtar Gate (2022), Scratching Doom (2020), Hanging Gardens (2019), In Portuguese We Say Padrada (2018)",
+   "portada": "https://f4.bcbits.com/img/a0116421540_16.jpg",
+   "discos": [
+    {
+     "titulo": "Ishtar Gate",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://stonesofbabylon.bandcamp.com/album/ishtar-gate",
+     "portada": "https://f4.bcbits.com/img/a0116421540_16.jpg"
+    },
+    {
+     "titulo": "Pazuzu",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://stonesofbabylon.bandcamp.com/track/pazuzu-2",
+     "portada": "https://f4.bcbits.com/img/a0389382748_16.jpg"
+    },
+    {
+     "titulo": "Scratching Doom",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://stonesofbabylon.bandcamp.com/album/scratching-doom",
+     "portada": "https://f4.bcbits.com/img/a2544881175_16.jpg"
+    },
+    {
+     "titulo": "Hanging Gardens",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://stonesofbabylon.bandcamp.com/album/hanging-gardens",
+     "portada": "https://f4.bcbits.com/img/a0552533561_16.jpg"
+    },
+    {
+     "titulo": "In Portuguese We Say Padrada",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://stonesofbabylon.bandcamp.com/album/in-portuguese-we-say-padrada",
+     "portada": "https://f4.bcbits.com/img/a2720875154_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "spin-the-skull",
+   "nombre": "Spin the Skull",
+   "estilos": "Heavy psych / Doom / Punk",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://spintheskull.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/4r86l2R2qVyg8qqHXlYu22",
+   "apple_music": "https://music.apple.com/pt/artist/spin-the-skull/1821928266",
+   "youtube": "",
+   "web": "",
+   "discografia": "Spin the Skull (2025)",
+   "portada": "https://f4.bcbits.com/img/a0445678945_16.jpg",
+   "discos": [
+    {
+     "titulo": "Spin the Skull",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://spintheskull.bandcamp.com/album/spin-the-skull",
+     "portada": "https://f4.bcbits.com/img/a0445678945_16.jpg"
+    },
+    {
+     "titulo": "Circle",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://spintheskull.bandcamp.com/track/circle",
+     "portada": "https://f4.bcbits.com/img/a1104276651_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "lord-sin",
+   "nombre": "Lord Sin",
+   "estilos": "Doom / Rock psicadélico",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://lordsinofficial.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/1yFFaqJOvUqOZwRU1DouEy",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "Confessions (2024), Living Sin (2024), Portrait of the Devil (2020)",
+   "portada": "https://f4.bcbits.com/img/a1962432424_16.jpg",
+   "discos": [
+    {
+     "titulo": "Confessions",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://lordsinofficial.bandcamp.com/album/confessions-2",
+     "portada": "https://f4.bcbits.com/img/a1962432424_16.jpg"
+    },
+    {
+     "titulo": "Living Sin",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://lordsinofficial.bandcamp.com/album/living-sin",
+     "portada": "https://f4.bcbits.com/img/a3577831534_16.jpg"
+    },
+    {
+     "titulo": "Portrait of the Devil",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://lordsinofficial.bandcamp.com/album/portrait-of-the-devil",
+     "portada": "https://f4.bcbits.com/img/a3378504112_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "fere",
+   "nombre": "FERE",
+   "estilos": "Post-rock / Doom instrumental",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://fere.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "Visceral (2021), Montedor (2018)",
+   "portada": "https://f4.bcbits.com/img/a2382257782_16.jpg",
+   "discos": [
+    {
+     "titulo": "Visceral",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://fere.bandcamp.com/album/visceral",
+     "portada": "https://f4.bcbits.com/img/a2382257782_16.jpg"
+    },
+    {
+     "titulo": "Montedor",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://fere.bandcamp.com/album/montedor",
+     "portada": "https://f4.bcbits.com/img/a2282642601_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "katabatic",
+   "nombre": "Katabatic",
+   "estilos": "Post-rock / Psicadelismo instrumental",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://katabatic.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "https://www.youtube.com/@KATABATICband",
+   "web": "",
+   "discografia": "Weighs Like a Nightmare on the Brains of the Living (2014), Heavy Water (2012)",
+   "portada": "https://f4.bcbits.com/img/a2402584274_16.jpg",
+   "discos": [
+    {
+     "titulo": "Weighs Like a Nightmare on the Brains of the Living",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://katabatic.bandcamp.com/album/weighs-like-a-nightmare-on-the-brains-of-the-living",
+     "portada": "https://f4.bcbits.com/img/a2402584274_16.jpg"
+    },
+    {
+     "titulo": "Heavy Water",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://katabatic.bandcamp.com/album/heavy-water",
+     "portada": "https://f4.bcbits.com/img/a3059413712_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "first-breath-after-coma",
+   "nombre": "First Breath After Coma",
+   "estilos": "Post-rock / Indie",
+   "ciudad": "Leiria",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://fbac.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0h6a6g2SHlGGabD0gEHIht",
+   "apple_music": "https://music.apple.com/pt/artist/first-breath-after-coma/657071536",
+   "youtube": "",
+   "web": "",
+   "discografia": "A Residência (2026), Covilhã industrial, pitoresca e seus arredores (2021), First Breath After Coma + Noiserv (2020), First Breath After Coma + Banda de Música de Mateus (2020), NU (2019), HEAVY (2018), Drifter (2016), The Misadventures Of Anthony Knivet (2013)",
+   "portada": "https://f4.bcbits.com/img/a1053895381_16.jpg",
+   "discos": [
+    {
+     "titulo": "A Residência",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://fbac.bandcamp.com/album/a-resid-ncia",
+     "portada": "https://f4.bcbits.com/img/a1053895381_16.jpg"
+    },
+    {
+     "titulo": "Covilhã industrial, pitoresca e seus arredores",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://fbac.bandcamp.com/album/covilh-industrial-pitoresca-e-seus-arredores",
+     "portada": "https://f4.bcbits.com/img/a2686631534_16.jpg"
+    },
+    {
+     "titulo": "First Breath After Coma + Noiserv",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://fbac.bandcamp.com/album/first-breath-after-coma-noiserv",
+     "portada": "https://f4.bcbits.com/img/a0295808151_16.jpg"
+    },
+    {
+     "titulo": "First Breath After Coma + Banda de Música de Mateus",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://fbac.bandcamp.com/album/first-breath-after-coma-banda-de-m-sica-de-mateus",
+     "portada": "https://f4.bcbits.com/img/a2669359859_16.jpg"
+    },
+    {
+     "titulo": "NU",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://fbac.bandcamp.com/album/nu-2",
+     "portada": "https://f4.bcbits.com/img/a2918623481_16.jpg"
+    },
+    {
+     "titulo": "Change",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://fbac.bandcamp.com/track/change",
+     "portada": "https://f4.bcbits.com/img/a3823241876_16.jpg"
+    },
+    {
+     "titulo": "HEAVY",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://fbac.bandcamp.com/album/heavy",
+     "portada": "https://f4.bcbits.com/img/a3439773433_16.jpg"
+    },
+    {
+     "titulo": "Drifter",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://fbac.bandcamp.com/album/drifter",
+     "portada": "https://f4.bcbits.com/img/a3724532302_16.jpg"
+    },
+    {
+     "titulo": "The Misadventures Of Anthony Knivet",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://fbac.bandcamp.com/album/the-misadventures-of-anthony-knivet",
+     "portada": "https://f4.bcbits.com/img/a3073104404_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "fjords",
+   "nombre": "Fjords",
+   "estilos": "Stoner / Doom / Prog",
+   "ciudad": "Coimbra",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/0nVHpcMws5QQMJV0KxUtZC",
+   "apple_music": "https://music.apple.com/pt/artist/fjords/1506465724",
+   "youtube": "",
+   "web": "",
+   "discografia": "Gehenna (2026), Live Na Loja (2020), Fjords (2020)",
+   "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/cd/12/decd1230-a461-1ff9-9841-b59f759f1c5e/artwork.jpg/600x600bb.jpg",
+   "discos": [
+    {
+     "titulo": "Gehenna",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/gehenna/1869951562",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/cd/12/decd1230-a461-1ff9-9841-b59f759f1c5e/artwork.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Purgatorio",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/pt/album/purgatorio-single/1852507853",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/85/89/52/858952db-9b2f-212e-f86c-90e6d3447f21/artwork.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Dagon",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/pt/album/dagon-single/1663999166",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/af/8b/55/af8b5592-6692-5f1a-fa55-c598cc1ffc19/artwork.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Dunes",
+     "anio": "2020",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/pt/album/dunes-single/1539978552",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/5e/a4/b8/5ea4b838-69dc-52e4-3159-a2f23df9eb35/artwork.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Live Na Loja",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/live-na-loja-live-na-loja-ep/1512822539",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/5b/ad/0d/5bad0d8c-132d-fdc2-683e-dcd774e17a5e/artwork.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Fjords",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/pt/album/fjords-ep/1506469099",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/66/ae/6c/66ae6c72-6a7e-f5ba-2e2e-e400dccbacd7/artwork.jpg/600x600bb.jpg"
     }
    ]
   }
