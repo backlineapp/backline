@@ -907,28 +907,28 @@
     var familias = FAMILIAS.map(function (f) { return f.nombre; }).filter(function (n) { return cuantos[n] > 0; })
       .sort(function (a, b) { return a.localeCompare(b, 'es', { sensitivity: 'base' }); });
     if (est.familia && familias.indexOf(est.familia) === -1) est.familia = null;
-    var selE = nuevoSelector('Filtrar por estilo');
-    var o = crear('option', null, 'Todos los estilos (' + cfg.grupos.length + ')'); o.value = ''; selE.appendChild(o);
+    var selE = nuevoSelector(T('Filtrar por estilo'));
+    var o = crear('option', null, T('Todos los estilos') + ' (' + cfg.grupos.length + ')'); o.value = ''; selE.appendChild(o);
     familias.forEach(function (n) {
       var op = crear('option', null, n + ' (' + cuantos[n] + ')'); op.value = n; selE.appendChild(op);
     });
     selE.value = est.familia || '';
     selE.addEventListener('change', function () { est.familia = selE.value || null; cfg.alCambiar('familia'); });
-    contenedor.appendChild(crearDesplegable('estilo', est.familia || 'Estilo', !!est.familia, selE));
+    contenedor.appendChild(crearDesplegable('estilo', est.familia || T('Estilo'), !!est.familia, selE));
 
     // Zona
-    var selZ = nuevoSelector('Filtrar por zona');
+    var selZ = nuevoSelector(T('Filtrar por zona'));
     rellenarZonas(selZ, cfg.grupos, pais.todo);
     // Una zona que ya no tiene grupos se olvida.
     if (est.zona && !selZ.querySelector('option[value="' + est.zona.replace(/"/g, '') + '"]')) est.zona = '';
     selZ.value = est.zona;
     selZ.addEventListener('change', function () { est.zona = selZ.value; cfg.alCambiar('zona'); });
-    contenedor.appendChild(crearDesplegable('zona', est.zona ? est.zona.slice(2) : 'Zona', !!est.zona, selZ));
+    contenedor.appendChild(crearDesplegable('zona', est.zona ? est.zona.slice(2) : T('Zona'), !!est.zona, selZ));
 
     // Orden («Con conciertos» solo cuando ya hay datos)
     var ordenes = cfg.ordenes.filter(function (op) { return op.valor !== 'conciertos' || conciertosListos; });
     if (!ordenes.some(function (op) { return op.valor === est.orden; })) est.orden = 'az';
-    var selO = nuevoSelector('Ordenar la lista');
+    var selO = nuevoSelector(T('Ordenar la lista'));
     ordenes.forEach(function (op) {
       var oo = crear('option', null, op.nombre); oo.value = op.valor; selO.appendChild(oo);
     });
@@ -1153,9 +1153,9 @@
       var cuenta = Nube.cuenta();
       var hay = grupos.some(function (g) { return Seguidos.sigo(g.id); });
       if (cuenta || !hay) return;
-      caja.appendChild(crear('p', 'guardar-lista-titulo', 'Guarda tu lista'));
-      caja.appendChild(crear('p', 'guardar-lista-texto', 'Si cambias de móvil o reinstalas la app, recuperarás los grupos que sigues entrando con tu correo. Es opcional.'));
-      var a = crear('a', 'boton-texto', 'Entrar con mi correo');
+      caja.appendChild(crear('p', 'guardar-lista-titulo', T('Guarda tu lista')));
+      caja.appendChild(crear('p', 'guardar-lista-texto', T('Si cambias de móvil o reinstalas la app, recuperarás los grupos que sigues entrando con tu correo. Es opcional.')));
+      var a = crear('a', 'boton-texto', T('Entrar con mi correo'));
       a.href = '#/acceso';
       caja.appendChild(a);
       caja.hidden = false;
@@ -1225,14 +1225,14 @@
     }).filter(Boolean);
     caja.hidden = !ocultos.length;
     if (!ocultos.length) return;
-    caja.appendChild(crear('p', 'etiqueta-seccion', 'Grupos ocultos · ' + ocultos.length));
+    caja.appendChild(crear('p', 'etiqueta-seccion', T('Grupos ocultos') + ' · ' + ocultos.length));
     var ul = crear('ul', 'ocultos-lista');
     ocultos.forEach(function (g) {
       var li = crear('li');
       var a = crear('a', null, g.nombre);
       a.href = '#/grupo/' + encodeURIComponent(g.id);
       li.appendChild(a);
-      var b = crear('button', 'boton-texto', 'Mostrar');
+      var b = crear('button', 'boton-texto', T('Mostrar'));
       b.type = 'button';
       b.addEventListener('click', function () { Seguidos.mostrar(g.id); pintarMisGrupos(); });
       li.appendChild(b);
@@ -1277,8 +1277,8 @@
     // ocultado, en su lugar se explica y se puede volver a mostrar.
     if (Seguidos.oculto(grupo.id)) {
       var aviso = crear('div', 'oculto-aviso');
-      aviso.appendChild(crear('p', null, 'Has ocultado este grupo: no aparece en Explorar ni te llegan sus novedades.'));
-      var mostrarDeNuevo = crear('button', 'boton-texto', 'Mostrar de nuevo');
+      aviso.appendChild(crear('p', null, T('Has ocultado este grupo: no aparece en Explorar ni te llegan sus novedades.')));
+      var mostrarDeNuevo = crear('button', 'boton-texto', T('Mostrar de nuevo'));
       mostrarDeNuevo.type = 'button';
       mostrarDeNuevo.addEventListener('click', function () {
         Seguidos.mostrar(grupo.id);
@@ -1390,14 +1390,14 @@
 
   // «Ocultar este grupo»: pide confirmación con un segundo toque.
   function botonOcultar(grupo, despues) {
-    var b = crear('button', 'enlace-ocultar', 'Ocultar este grupo');
+    var b = crear('button', 'enlace-ocultar', T('Ocultar este grupo'));
     b.type = 'button';
     var listo = false;
     b.addEventListener('click', function () {
       if (!listo) {
         listo = true;
-        b.textContent = 'Toca otra vez para ocultar a ' + grupo.nombre;
-        setTimeout(function () { listo = false; b.textContent = 'Ocultar este grupo'; }, 5000);
+        b.textContent = T('Toca otra vez para ocultar a {grupo}', { grupo: grupo.nombre });
+        setTimeout(function () { listo = false; b.textContent = T('Ocultar este grupo'); }, 5000);
         return;
       }
       Seguidos.ocultar(grupo.id);

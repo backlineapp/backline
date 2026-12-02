@@ -148,8 +148,8 @@
   function crearCanal() {
     return pluginNativo().createChannel({
       id: 'avisos',
-      name: 'Novedades de tus grupos',
-      description: 'Conciertos, discos, vídeos y noticias de los grupos que sigues',
+      name: T('Novedades de tus grupos'),
+      description: T('Conciertos, discos, vídeos y noticias de los grupos que sigues'),
       importance: 3,
       visibility: 1,
       lightColor: '#E8A13A',
@@ -163,7 +163,7 @@
     return new Promise(function (resolver, rechazar) {
       var limite = setTimeout(function () {
         esperandoToken = null;
-        rechazar(new Error('No se han podido activar los avisos. Comprueba la conexión y vuelve a intentarlo.'));
+        rechazar(new Error(T('No se han podido activar los avisos. Comprueba la conexión y vuelve a intentarlo.')));
       }, 20000);
       var espera = {
         resolver: function (v) { clearTimeout(limite); resolver(v); },
@@ -172,7 +172,7 @@
       esperandoToken = espera;
       pluginNativo().register().catch(function () {
         if (esperandoToken === espera) esperandoToken = null;
-        espera.rechazar(new Error('No se han podido activar los avisos.'));
+        espera.rechazar(new Error(T('No se han podido activar los avisos.')));
       });
     });
   }
@@ -225,7 +225,7 @@
       if (!esperandoToken) return;
       var e = esperandoToken;
       esperandoToken = null;
-      e.rechazar(new Error('No se han podido activar los avisos.'));
+      e.rechazar(new Error(T('No se han podido activar los avisos.')));
     });
     // Al tocar un aviso (con la app cerrada o en segundo plano).
     P.addListener('pushNotificationActionPerformed', function (a) {

@@ -283,7 +283,7 @@
       else {
         var revision = correoPendiente === CUENTA_REVISION;
         explicacion.textContent = revision
-          ? 'Cuenta de revisión: escribe la contraseña.'
+          ? T('Cuenta de revisión: escribe la contraseña.')
           : T('Te hemos enviado un código a {correo}. Escríbelo aquí (mira también en correo no deseado).', { correo: correoPendiente });
         modoClave(revision);
         codigo.value = '';
@@ -296,8 +296,8 @@
     function modoClave(si) {
       codigo.type = si ? 'password' : 'text';
       codigo.autocomplete = si ? 'current-password' : 'one-time-code';
-      codigo.placeholder = si ? 'Contraseña' : '······';
-      codigo.setAttribute('aria-label', si ? 'Contraseña' : 'Código de 6 cifras');
+      codigo.placeholder = si ? T('Contraseña') : '······';
+      codigo.setAttribute('aria-label', si ? T('Contraseña') : T('Código de 6 cifras'));
       if (si) {
         codigo.removeAttribute('inputmode');
         codigo.removeAttribute('pattern');
@@ -343,7 +343,7 @@
       var revision = correoPendiente === CUENTA_REVISION;
       var valor = revision ? codigo.value : codigo.value.replace(/\D/g, '');
       if (revision ? !valor : valor.length !== 6) {
-        mensaje(aviso, revision ? 'Escribe la contraseña.' : T('El código tiene 6 cifras.'), 'error');
+        mensaje(aviso, revision ? T('Escribe la contraseña.') : T('El código tiene 6 cifras.'), 'error');
         return;
       }
       entrar.disabled = true;
@@ -535,18 +535,18 @@
         var vistaFoto = crear('div', 'cartel-vista foto-perfil-vista');
         var archivoFoto = entrada('file', null, { accept: 'image/*' });
         var elegirFoto = crear('label', 'boton-secundario elegir-cartel');
-        elegirFoto.appendChild(document.createTextNode('Elegir foto'));
+        elegirFoto.appendChild(document.createTextNode(T('Elegir foto')));
         elegirFoto.appendChild(archivoFoto);
-        var btnFoto = boton('Guardar foto de perfil', 'boton-secundario boton-ancho');
+        var btnFoto = boton(T('Guardar foto de perfil'), 'boton-secundario boton-ancho');
         btnFoto.disabled = true;
         btnFoto.hidden = true;
 
-        var etiquetaFoto = mios.length === 1 ? 'Foto de perfil' : 'Foto de perfil de ' + g.nombre;
+        var etiquetaFoto = mios.length === 1 ? T('Foto de perfil') : T('Foto de perfil de {grupo}', { grupo: g.nombre });
         var cajaFoto = crear('div', 'campo');
         cajaFoto.appendChild(crear('span', 'campo-etiqueta', etiquetaFoto));
         cajaFoto.appendChild(vistaFoto);
         cajaFoto.appendChild(elegirFoto);
-        cajaFoto.appendChild(crear('span', 'campo-nota', 'Se reducirá a 1200 px y se usará como imagen del grupo en toda la app.'));
+        cajaFoto.appendChild(crear('span', 'campo-nota', T('Se reducirá a 1200 px y se usará como imagen del grupo en toda la app.')));
         cajaFoto.appendChild(avisoFoto);
         cajaFoto.appendChild(btnFoto);
         contenedor.appendChild(cajaFoto);
@@ -555,15 +555,15 @@
         function verFoto(src) {
           vistaFoto.textContent = '';
           if (!src) {
-            vistaFoto.appendChild(crear('span', 'cartel-vacio', 'Sin foto de perfil'));
-            elegirFoto.firstChild.textContent = 'Elegir foto';
+            vistaFoto.appendChild(crear('span', 'cartel-vacio', T('Sin foto de perfil')));
+            elegirFoto.firstChild.textContent = T('Elegir foto');
             return;
           }
           var img = document.createElement('img');
           img.src = src;
-          img.alt = 'Foto de perfil';
+          img.alt = T('Foto de perfil');
           vistaFoto.appendChild(img);
-          elegirFoto.firstChild.textContent = 'Cambiar foto';
+          elegirFoto.firstChild.textContent = T('Cambiar foto');
         }
 
         // Cargar foto actual desde Supabase (si la tiene)
@@ -577,11 +577,11 @@
         archivoFoto.addEventListener('change', function () {
           var f = archivoFoto.files && archivoFoto.files[0];
           if (!f) return;
-          mensaje(avisoFoto, 'Preparando imagen…');
+          mensaje(avisoFoto, T('Preparando imagen…'));
           reducirImagen(f).then(function (r) {
             fotoNueva = r.blob;
             verFoto(URL.createObjectURL(r.blob));
-            mensaje(avisoFoto, 'Lista: ' + r.ancho + ' × ' + r.alto + ' px, ' + Math.round(r.blob.size / 1024) + ' KB.', 'ok');
+            mensaje(avisoFoto, T('Lista:') + ' ' + r.ancho + ' × ' + r.alto + ' px, ' + Math.round(r.blob.size / 1024) + ' KB.', 'ok');
             btnFoto.disabled = false;
             btnFoto.hidden = false;
           }, function (e) {
@@ -594,13 +594,13 @@
         btnFoto.addEventListener('click', function () {
           if (!fotoNueva) return;
           btnFoto.disabled = true;
-          mensaje(avisoFoto, 'Subiendo foto…');
+          mensaje(avisoFoto, T('Subiendo foto…'));
           Nube.guardarFotoPerfil(g.id, fotoNueva).then(function (url) {
             fotoNueva = null;
             archivoFoto.value = '';
             btnFoto.hidden = true;
             verFoto(url);
-            mensaje(avisoFoto, 'Foto de perfil guardada.', 'ok');
+            mensaje(avisoFoto, T('Foto de perfil guardada.'), 'ok');
           }, function (err) {
             btnFoto.disabled = false;
             mensaje(avisoFoto, err.message, 'error');
@@ -613,13 +613,13 @@
     if (!cuenta.admin) {
       mios.forEach(function (g) {
         var MAX_CIUDAD = 120;
-        var inputCiudad = entrada('text', '', { maxlength: String(MAX_CIUDAD), autocomplete: 'off', placeholder: g.ciudad || 'Ej.: Bilbao, Madrid, Euskadi…' });
+        var inputCiudad = entrada('text', '', { maxlength: String(MAX_CIUDAD), autocomplete: 'off', placeholder: g.ciudad || T('Ej.: Bilbao, Madrid, Euskadi…') });
         var avisoCiudad = crear('p', 'mensaje'); avisoCiudad.hidden = true;
-        var btnCiudad = boton('Guardar localización', 'boton-secundario boton-ancho');
+        var btnCiudad = boton(T('Guardar localización'), 'boton-secundario boton-ancho');
         btnCiudad.disabled = true;
 
-        var etiquetaCiudad = mios.length === 1 ? 'Localización' : 'Localización de ' + g.nombre;
-        var campoCiudad = campo(etiquetaCiudad, inputCiudad, 'Si habéis cambiado de ciudad o queréis poner otra cosa (comarca, comunidad…), cambiadlo aquí.');
+        var etiquetaCiudad = mios.length === 1 ? T('Localización') : T('Localización de {grupo}', { grupo: g.nombre });
+        var campoCiudad = campo(etiquetaCiudad, inputCiudad, T('Si habéis cambiado de ciudad o queréis poner otra cosa (comarca, comunidad…), cambiadlo aquí.'));
         campoCiudad.appendChild(avisoCiudad);
         campoCiudad.appendChild(btnCiudad);
         contenedor.appendChild(campoCiudad);
@@ -632,23 +632,23 @@
         Nube.leerCiudad(g.id).then(function (texto) {
           ciudadOriginal = texto || '';
           inputCiudad.value = ciudadOriginal;
-          inputCiudad.placeholder = ciudadOriginal || g.ciudad || 'Ej.: Bilbao, Madrid, Euskadi…';
+          inputCiudad.placeholder = ciudadOriginal || g.ciudad || T('Ej.: Bilbao, Madrid, Euskadi…');
           btnCiudad.disabled = true;
         }, function () { /* sin conexión */ });
 
         btnCiudad.addEventListener('click', function () {
           var valor = inputCiudad.value.trim();
           if (valor.length > MAX_CIUDAD) {
-            mensaje(avisoCiudad, 'Demasiado largo: máximo ' + MAX_CIUDAD + ' caracteres.', 'error');
+            mensaje(avisoCiudad, T('Demasiado largo: máximo {n} caracteres.', { n: MAX_CIUDAD }), 'error');
             return;
           }
           btnCiudad.disabled = true;
-          mensaje(avisoCiudad, 'Guardando…');
+          mensaje(avisoCiudad, T('Guardando…'));
           Nube.guardarCiudad(g.id, valor).then(function () {
             ciudadOriginal = valor;
             inputCiudad.value = valor;
             btnCiudad.disabled = true;
-            mensaje(avisoCiudad, 'Localización guardada.', 'ok');
+            mensaje(avisoCiudad, T('Localización guardada.'), 'ok');
           }, function (err) {
             btnCiudad.disabled = false;
             mensaje(avisoCiudad, err.message, 'error');
@@ -661,13 +661,13 @@
     if (!cuenta.admin) {
       mios.forEach(function (g) {
         var MAX_BIO = 500;
-        var areaBio = areaTexto('', { maxlength: String(MAX_BIO), rows: '4', placeholder: 'Contad algo sobre el grupo: quiénes sois, de dónde venís, qué hacéis…' });
+        var areaBio = areaTexto('', { maxlength: String(MAX_BIO), rows: '4', placeholder: T('Contad algo sobre el grupo: quiénes sois, de dónde venís, qué hacéis…') });
         var contBio = contador(areaBio, MAX_BIO);
         var avisoBio = crear('p', 'mensaje'); avisoBio.hidden = true;
-        var btnBio = boton('Guardar bio', 'boton-secundario boton-ancho');
+        var btnBio = boton(T('Guardar bio'), 'boton-secundario boton-ancho');
         btnBio.disabled = true;
 
-        var etiquetaBio = mios.length === 1 ? 'Sobre vuestro grupo' : 'Sobre ' + g.nombre;
+        var etiquetaBio = mios.length === 1 ? T('Sobre vuestro grupo') : T('Sobre {grupo}', { grupo: g.nombre });
         var campoBio = campo(etiquetaBio, areaBio);
         campoBio.appendChild(contBio);
         campoBio.appendChild(avisoBio);
@@ -691,16 +691,16 @@
         btnBio.addEventListener('click', function () {
           var valor = areaBio.value.trim();
           if (valor.length > MAX_BIO) {
-            mensaje(avisoBio, 'Demasiado largo: máximo ' + MAX_BIO + ' caracteres.', 'error');
+            mensaje(avisoBio, T('Demasiado largo: máximo {n} caracteres.', { n: MAX_BIO }), 'error');
             return;
           }
           btnBio.disabled = true;
-          mensaje(avisoBio, 'Guardando…');
+          mensaje(avisoBio, T('Guardando…'));
           Nube.guardarBio(g.id, valor).then(function () {
             bioOriginal = valor;
             areaBio.value = valor;
             btnBio.disabled = true;
-            mensaje(avisoBio, 'Bio guardada.', 'ok');
+            mensaje(avisoBio, T('Bio guardada.'), 'ok');
           }, function (err) {
             btnBio.disabled = false;
             mensaje(avisoBio, err.message, 'error');

@@ -282,12 +282,12 @@
     if (!cal) { descargarIcs(f, grupo); return; }
     var pub = f.publicacion;
     var opciones = {
-      title: grupo.nombre + ' en ' + f.sala,
+      title: T('{grupo} en {sala}', { grupo: grupo.nombre, sala: f.sala }),
       location: lugar(f),
       description: [
         pub.tipo === 'gira' && pub.titulo ? pub.titulo : '',
-        f.precio ? 'Precio: ' + f.precio : '',
-        f.entradas ? 'Entradas: ' + f.entradas : ''
+        f.precio ? T('Precio') + ': ' + f.precio : '',
+        f.entradas ? T('Entradas') + ': ' + f.entradas : ''
       ].filter(Boolean).join('\n')
     };
     if (f.hora) {
@@ -626,7 +626,7 @@
         return;
       }
       contenedor.className = 'detalle-concierto ' + grupo._acento;
-      alTitular(grupo.nombre + ' en ' + f.sala);
+      alTitular(T('{grupo} en {sala}', { grupo: grupo.nombre, sala: f.sala }));
 
       var url = Nube.urlCartel(f.publicacion.cartel);
       if (url) {
