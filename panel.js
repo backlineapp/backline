@@ -220,7 +220,7 @@
   function enlacePrivacidad() {
     var p = crear('p', 'campo-nota enlace-privacidad');
     var a = crear('a', null, T('Política de privacidad'));
-    a.href = 'privacidad.html';
+    a.href = T('privacidad.html');
     p.appendChild(a);
     return p;
   }
@@ -1712,7 +1712,7 @@
       form.appendChild(etiqueta);
       var verCondiciones = crear('p', 'campo-nota');
       var enlaceCond = crear('a', null, T('Leer las condiciones de uso'));
-      enlaceCond.href = 'condiciones.html';
+      enlaceCond.href = T('condiciones.html');
       verCondiciones.appendChild(enlaceCond);
       form.appendChild(verCondiciones);
       var pedir = crear('button', 'boton boton-ancho', T('Solicitar gestionar esta ficha'));

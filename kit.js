@@ -14,9 +14,11 @@
   var DIRECCION = 'https://backlineapp.github.io/backline/';
 
   // Insignias de la carpeta kit/ (los PNG funcionan en cualquier web).
+  // En portugués, «Segue-nos no Backline» (backline_seguenos_*).
+  var LEMA_INSIGNIA = T.idioma === 'es' ? 'siguenos' : 'seguenos';
   var INSIGNIAS = [
-    { nombre: T('Fondo oscuro'), archivo: 'backline_siguenos_oscuro.png', clase: 'kit-insignia-oscura' },
-    { nombre: T('Fondo claro'), archivo: 'backline_siguenos_claro.png', clase: 'kit-insignia-clara' }
+    { nombre: T('Fondo oscuro'), archivo: 'backline_' + LEMA_INSIGNIA + '_oscuro.png', clase: 'kit-insignia-oscura' },
+    { nombre: T('Fondo claro'), archivo: 'backline_' + LEMA_INSIGNIA + '_claro.png', clase: 'kit-insignia-clara' }
   ];
 
   // Textos para compartir en redes. El enlace del grupo va al final.
