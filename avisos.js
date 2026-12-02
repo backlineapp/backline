@@ -67,7 +67,7 @@
   // El ayudante de la app (sw.js), ya activo. Si no llega en 10 s, error.
   function registro() {
     return new Promise(function (resolver, rechazar) {
-      var t = setTimeout(function () { rechazar(new Error('La app aún se está preparando. Vuelve a intentarlo en un momento.')); }, 10000);
+      var t = setTimeout(function () { rechazar(new Error(T('La app aún se está preparando. Vuelve a intentarlo en un momento.'))); }, 10000);
       navigator.serviceWorker.ready.then(function (r) { clearTimeout(t); resolver(r); }, rechazar);
     });
   }
@@ -351,7 +351,7 @@
   function activar() {
     if (ocupado) return;
     ocupado = true;
-    pintarDeNuevo('Activando avisos…');
+    pintarDeNuevo(T('Activando avisos…'));
     (nativa() ? activarNativo() : activarWeb())
       .then(function (sus) { return Nube.listo.then(function () { return enviarLista(sus, true); }); })
       .then(function () {
@@ -360,8 +360,8 @@
       }, function (e) {
         ocupado = false;
         var texto = e && e.message === 'sin-permiso'
-          ? 'No has dado permiso para los avisos.'
-          : (e && e.message) || 'No se han podido activar los avisos.';
+          ? T('No has dado permiso para los avisos.')
+          : (e && e.message) || T('No se han podido activar los avisos.');
         pintarDeNuevo(texto, true);
       });
   }
@@ -369,7 +369,7 @@
   function desactivar() {
     if (ocupado) return;
     ocupado = true;
-    pintarDeNuevo('Desactivando avisos…');
+    pintarDeNuevo(T('Desactivando avisos…'));
     suscripcionActual()
       .then(function (sus) {
         if (!sus) return;
@@ -384,7 +384,7 @@
         pintarDeNuevo('');
       }, function () {
         ocupado = false;
-        pintarDeNuevo('No se han podido desactivar los avisos. Vuelve a intentarlo.', true);
+        pintarDeNuevo(T('No se han podido desactivar los avisos. Vuelve a intentarlo.'), true);
       });
   }
 
@@ -449,10 +449,10 @@
   }
 
   function instalarPrimero() {
-    var c = caja('Recibe un aviso cuando tus grupos publiquen algo',
-      'En iPhone, los avisos solo llegan si Backline está instalada en la pantalla de inicio. Instálala, ábrela desde su icono y vuelve aquí para activarlos.');
-    c.appendChild(boton('Cómo instalarla', 'boton', function () { Instalar.mostrar(); }));
-    c.appendChild(crear('p', 'avisos-nota', 'Si al abrirla desde el icono no ves tus grupos, síguelos otra vez desde allí.'));
+    var c = caja(T('Recibe un aviso cuando tus grupos publiquen algo'),
+      T('En iPhone, los avisos solo llegan si Backline está instalada en la pantalla de inicio. Instálala, ábrela desde su icono y vuelve aquí para activarlos.'));
+    c.appendChild(boton(T('Cómo instalarla'), 'boton', function () { Instalar.mostrar(); }));
+    c.appendChild(crear('p', 'avisos-nota', T('Si al abrirla desde el icono no ves tus grupos, síguelos otra vez desde allí.')));
     return c;
   }
 
@@ -460,19 +460,19 @@
     contenedor.textContent = '';
     var c;
     if (sus) {
-      c = caja('Avisos activados',
-        'Te avisaremos cuando tus grupos publiquen conciertos, discos, vídeos o noticias. Nunca de noche. Para silenciar un grupo, toca la campanita de su ficha.');
+      c = caja(T('Avisos activados'),
+        T('Te avisaremos cuando tus grupos publiquen conciertos, discos, vídeos o noticias. Nunca de noche. Para silenciar un grupo, toca la campanita de su ficha.'));
       c.classList.add('activos');
-      if (esAdmin()) c.appendChild(crear('p', 'avisos-nota', 'Como administrador, también te avisaremos de cada solicitud nueva para gestionar o retirar una ficha.'));
-      c.appendChild(boton('Desactivar avisos', 'boton-texto', desactivar));
+      if (esAdmin()) c.appendChild(crear('p', 'avisos-nota', T('Como administrador, también te avisaremos de cada solicitud nueva para gestionar o retirar una ficha.')));
+      c.appendChild(boton(T('Desactivar avisos'), 'boton-texto', desactivar));
     } else if (bloqueado) {
-      c = caja('Avisos bloqueados', nativa()
-        ? 'Has bloqueado los avisos de Backline en este móvil. Para recibirlos, permítelos en Ajustes > Aplicaciones > Backline > Notificaciones y vuelve aquí.'
-        : 'Has bloqueado los avisos de Backline en este móvil. Para recibirlos, permítelos en los ajustes del navegador o del móvil y vuelve aquí.');
+      c = caja(T('Avisos bloqueados'), nativa()
+        ? T('Has bloqueado los avisos de Backline en este móvil. Para recibirlos, permítelos en Ajustes > Aplicaciones > Backline > Notificaciones y vuelve aquí.')
+        : T('Has bloqueado los avisos de Backline en este móvil. Para recibirlos, permítelos en los ajustes del navegador o del móvil y vuelve aquí.'));
     } else {
-      c = caja('Recibe un aviso cuando tus grupos publiquen algo',
-        'Conciertos, discos, vídeos y noticias de los grupos que sigues. Como mucho uno al día por grupo, sin cuenta y nunca de noche.');
-      c.appendChild(boton('Activar avisos', 'boton', activar));
+      c = caja(T('Recibe un aviso cuando tus grupos publiquen algo'),
+        T('Conciertos, discos, vídeos y noticias de los grupos que sigues. Como mucho uno al día por grupo, sin cuenta y nunca de noche.'));
+      c.appendChild(boton(T('Activar avisos'), 'boton', activar));
     }
     if (texto) c.appendChild(crear('p', 'avisos-mensaje' + (esError ? ' error' : ''), texto));
     contenedor.appendChild(c);
@@ -525,15 +525,15 @@
       b.hidden = !sigo;
       b.innerHTML = callado ? ICONO_SILENCIO : ICONO;
       b.setAttribute('aria-pressed', String(callado));
-      b.setAttribute('aria-label', callado ? 'Volver a recibir avisos de ' + grupo.nombre : 'Silenciar los avisos de ' + grupo.nombre);
-      b.title = callado ? 'Avisos silenciados' : 'Silenciar avisos';
+      b.setAttribute('aria-label', T(callado ? 'Volver a recibir avisos de {grupo}' : 'Silenciar los avisos de {grupo}', { grupo: grupo.nombre }));
+      b.title = callado ? T('Avisos silenciados') : T('Silenciar avisos');
     }
     b.addEventListener('click', function () {
       var callado = Seguidos.alternarSilencio(grupo.id);
       actualizar();
       avisoBreve(callado
-        ? 'No recibirás avisos de ' + grupo.nombre + '. Lo sigues siguiendo.'
-        : 'Volverás a recibir avisos de ' + grupo.nombre + '.');
+        ? T('No recibirás avisos de {grupo}. Lo sigues siguiendo.', { grupo: grupo.nombre })
+        : T('Volverás a recibir avisos de {grupo}.', { grupo: grupo.nombre }));
     });
     Seguidos.alCambiar(function () { if (b.isConnected) actualizar(); });
     actualizar();

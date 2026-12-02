@@ -23,47 +23,64 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <!-- Pantalla de arranque: logo y lema -->
-  <div id="arranque" class="arranque" role="button" tabindex="0" aria-label="Entrar en Backline">
+  <!-- Pantalla de arranque: logo y lema (en el idioma del país elegido).
+       La primera vez, en lugar del lema, el selector de país (lo pinta app.js). -->
+  <div id="arranque" class="arranque" role="button" tabindex="0" aria-label="Entrar en Backline" data-t-aria>
     <img class="arranque-logo" src="logo.svg" alt="Backline">
-    <p class="arranque-lema">El backstage de tus grupos favoritos</p>
-    <p class="arranque-pista">Toca para entrar</p>
+    <p id="arranque-lema" class="arranque-lema">El backstage de tus grupos favoritos</p>
+    <button id="arranque-cerrar" class="arranque-cerrar" type="button" aria-label="Cerrar" data-t-aria hidden>×</button>
+    <div id="arranque-paises" class="arranque-paises" hidden>
+      <div id="arranque-botones" class="arranque-botones"></div>
+    </div>
+    <p id="arranque-pista" class="arranque-pista" data-t>Toca para entrar</p>
   </div>
+  <!-- País elegido: pone el lema en su idioma antes de que se vea -->
+  <script src="paises.js"></script>
+  <!-- Textos en el idioma del país (España: sin cambios) -->
+  <script src="textos-pt.js"></script>
+  <script src="textos.js"></script>
 
   <!-- Pantalla de bienvenida: solo aparece la primera vez que entras -->
   <div id="bienvenida" class="bienvenida" hidden>
     <div class="bienvenida-contenido">
       <img class="bienvenida-logo" src="logo.svg" alt="Backline">
-      <h1 class="bienvenida-titulo">Bienvenido a Backline</h1>
-      <p class="bienvenida-sub">El backstage de tus grupos favoritos</p>
+      <h1 class="bienvenida-titulo" data-t>Bienvenido a Backline</h1>
+      <p class="bienvenida-sub" data-t>El backstage de tus grupos favoritos</p>
 
       <div class="bienvenida-pasos">
         <div class="bienvenida-paso">
           <span class="bienvenida-icono">🔍</span>
-          <h2>Explora</h2>
-          <p>Descubre más de 300 grupos de la escena underground española.</p>
+          <h2 data-t>Explora</h2>
+          <p data-t>Descubre más de 300 grupos de la escena underground española.</p>
         </div>
         <div class="bienvenida-paso">
           <span class="bienvenida-icono">⚡</span>
-          <h2>Sigue</h2>
-          <p>Sigue a los que te gustan y ten sus novedades en un solo sitio.</p>
+          <h2 data-t>Sigue</h2>
+          <p data-t>Sigue a los que te gustan y ten sus novedades en un solo sitio.</p>
         </div>
         <div class="bienvenida-paso">
           <span class="bienvenida-icono">🎸</span>
-          <h2>Descubre</h2>
-          <p>Discos, vídeos, conciertos y noticias. Sin publicidad, sin algoritmos.</p>
+          <h2 data-t>Descubre</h2>
+          <p data-t>Discos, vídeos, conciertos y noticias. Sin publicidad, sin algoritmos.</p>
         </div>
       </div>
 
-      <button id="bienvenida-entrar" class="boton bienvenida-boton" type="button">Empezar a explorar</button>
-      <p class="bienvenida-nota">Sin cuenta · Sin registro · Gratis</p>
+      <button id="bienvenida-entrar" class="boton bienvenida-boton" type="button" data-t>Empezar a explorar</button>
+      <p class="bienvenida-nota" data-t>Sin cuenta · Sin registro · Gratis</p>
     </div>
   </div>
 
   <header class="cabecera">
-    <a href="#/explorar" class="logo" aria-label="Backline, ir a Explorar">
+    <a href="#/explorar" class="logo" aria-label="Backline, ir a Explorar" data-t-aria>
       <img src="logo.svg" alt="Backline">
     </a>
+    <!-- País en el que estás: al tocarlo se vuelve a elegir (solo si hay más de uno) -->
+    <button id="pais-boton" class="pais-boton" type="button" hidden>
+      <span id="pais-codigo"></span>
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </header>
 
   <main id="app">
@@ -71,29 +88,29 @@
     <section id="pantalla-inicio" class="pantalla" hidden>
       <div class="titular titular-inicio">
         <div>
-          <h1>Inicio</h1>
-          <p>Lo último de los grupos que sigues.</p>
+          <h1 data-t>Inicio</h1>
+          <p data-t>Lo último de los grupos que sigues.</p>
         </div>
         <!-- Atajos discretos: Sobre Backline y, si está activo, apoyar el proyecto -->
         <div class="atajos-inicio">
-          <a href="#/sobre" class="atajo-sobre">Sobre Backline</a>
-          <a href="#/sobre/apoyo" id="atajo-apoyo" class="atajo-apoyo" hidden>Apoyar</a>
+          <a href="#/sobre" class="atajo-sobre" data-t>Sobre Backline</a>
+          <a href="#/sobre/apoyo" id="atajo-apoyo" class="atajo-apoyo" data-t hidden>Apoyar</a>
         </div>
       </div>
       <div id="controles-inicio" class="controles-inicio" hidden>
-        <div id="filtros-inicio" class="filtros filtros-inicio" role="group" aria-label="Qué ver en Inicio"></div>
+        <div id="filtros-inicio" class="filtros filtros-inicio" role="group" aria-label="Qué ver en Inicio" data-t-aria></div>
         <label class="interruptor">
           <input id="solo-grupos" type="checkbox" role="switch">
           <span class="interruptor-boton" aria-hidden="true"></span>
-          <span>Solo lo publicado por los grupos</span>
+          <span data-t>Solo lo publicado por los grupos</span>
         </label>
       </div>
       <ul id="lista-inicio" class="rejilla"></ul>
-      <button id="ver-mas" class="ver-mas" type="button" hidden>Ver más</button>
+      <button id="ver-mas" class="ver-mas" type="button" data-t hidden>Ver más</button>
       <div id="sin-grupos-inicio" class="sin-grupos" hidden>
-        <p class="sin-grupos-titulo">Aquí verás lo último de tus grupos</p>
-        <p class="sin-grupos-texto">Cuando sigas a algún grupo, sus discos, vídeos, noticias y conciertos más recientes aparecerán aquí. Empieza por descubrir la escena.</p>
-        <a href="#/explorar" class="boton">Ir a Explorar</a>
+        <p class="sin-grupos-titulo" data-t>Aquí verás lo último de tus grupos</p>
+        <p class="sin-grupos-texto" data-t>Cuando sigas a algún grupo, sus discos, vídeos, noticias y conciertos más recientes aparecerán aquí. Empieza por descubrir la escena.</p>
+        <a href="#/explorar" class="boton" data-t>Ir a Explorar</a>
       </div>
     </section>
 
@@ -101,14 +118,14 @@
     <section id="pantalla-explorar" class="pantalla" hidden>
       <div class="titular titular-inicio">
         <div>
-          <h1>Explorar</h1>
-          <p>Busca grupos por nombre, estilo o zona.</p>
+          <h1 data-t>Explorar</h1>
+          <p data-t>Busca grupos por nombre, estilo o zona.</p>
         </div>
         <!-- Nota discreta con el número de grupos, arriba a la derecha -->
         <p id="contador" class="contador-titular" aria-live="polite"></p>
       </div>
       <div class="buscador">
-        <input id="buscador" type="search" placeholder="Buscar grupo por nombre" autocomplete="off" aria-label="Buscar grupo por nombre">
+        <input id="buscador" type="search" placeholder="Buscar grupo por nombre" data-t-placeholder autocomplete="off" aria-label="Buscar grupo por nombre" data-t-aria>
       </div>
       <!-- Estilo, zona y orden: tres desplegables iguales (los pinta app.js) -->
       <div id="controles-explorar" class="controles-lista"></div>
@@ -120,52 +137,52 @@
       <!-- Arriba a la derecha: Acceso o, si gestiona algún grupo, Mi panel -->
       <div class="titular titular-inicio">
         <div>
-          <h1>Mis grupos</h1>
-          <p id="contador-mis-grupos" aria-live="polite">Los grupos que sigues.</p>
+          <h1 data-t>Mis grupos</h1>
+          <p id="contador-mis-grupos" aria-live="polite" data-t>Los grupos que sigues.</p>
         </div>
         <div class="atajos-inicio">
-          <a href="#/acceso" id="enlace-acceso" class="atajo-acceso">Acceso</a>
+          <a href="#/acceso" id="enlace-acceso" class="atajo-acceso" data-t>Acceso</a>
         </div>
       </div>
       <!-- Avisos al móvil: activar / desactivar (lo pinta avisos.js) -->
       <div id="avisos-mis-grupos"></div>
       <!-- Buscador por nombre: solo aparece si sigues muchos grupos (app.js) -->
       <div id="caja-buscador-mis-grupos" class="buscador buscador-mios" hidden>
-        <input id="buscador-mis-grupos" type="search" placeholder="Buscar en tus grupos" autocomplete="off" aria-label="Buscar en tus grupos">
+        <input id="buscador-mis-grupos" type="search" placeholder="Buscar en tus grupos" data-t-placeholder autocomplete="off" aria-label="Buscar en tus grupos" data-t-aria>
       </div>
       <!-- Estilo, zona y orden, igual que en Explorar (los pinta app.js) -->
       <div id="controles-mis-grupos" class="controles-lista" hidden></div>
       <ul id="lista-mis-grupos" class="lista"></ul>
       <div id="sin-grupos" class="sin-grupos" hidden>
-        <p class="sin-grupos-titulo">Aún no sigues a ningún grupo</p>
-        <p class="sin-grupos-texto">Explora la escena y pulsa <strong>Seguir</strong> en los grupos que te gusten. Aparecerán aquí.</p>
-        <a href="#/explorar" class="boton">Ir a Explorar</a>
+        <p class="sin-grupos-titulo" data-t>Aún no sigues a ningún grupo</p>
+        <p class="sin-grupos-texto" data-t-html="Explora la escena y pulsa <strong>Seguir</strong> en los grupos que te gusten. Aparecerán aquí.">Explora la escena y pulsa <strong>Seguir</strong> en los grupos que te gusten. Aparecerán aquí.</p>
+        <a href="#/explorar" class="boton" data-t>Ir a Explorar</a>
       </div>
       <!-- Pie discreto: volver a ver cómo instalar la app (lo abre instalar.js) y Sobre Backline.
            El acceso (administrador y grupos que gestionan su ficha) está arriba, junto al título. -->
       <p class="pie-acceso">
-        <span id="pie-instalar"><button type="button" id="enlace-instalar" class="enlace-pie">Instalar la app</button><span class="pie-separador" aria-hidden="true">·</span></span><a href="#/sobre">Sobre Backline</a>
+        <span id="pie-instalar"><button type="button" id="enlace-instalar" class="enlace-pie" data-t>Instalar la app</button><span class="pie-separador" aria-hidden="true">·</span></span><a href="#/sobre" data-t>Sobre Backline</a>
       </p>
     </section>
 
     <!-- Pantalla Conciertos: próximos conciertos de los grupos que sigo -->
     <section id="pantalla-conciertos" class="pantalla" hidden>
       <div class="titular">
-        <h1>Conciertos</h1>
-        <p>Próximas fechas de tus grupos o de toda la escena.</p>
+        <h1 data-t>Conciertos</h1>
+        <p data-t>Próximas fechas de tus grupos o de toda la escena.</p>
       </div>
       <div id="lista-conciertos"></div>
     </section>
 
     <!-- Pantalla de un concierto -->
     <section id="pantalla-concierto" class="pantalla" hidden>
-      <button class="volver" type="button">← Conciertos</button>
+      <button class="volver" type="button" data-t>← Conciertos</button>
       <article id="concierto"></article>
     </section>
 
     <!-- Pantalla de un disco, vídeo o noticia publicado por un grupo -->
     <section id="pantalla-novedad" class="pantalla" hidden>
-      <button class="volver" type="button">← Inicio</button>
+      <button class="volver" type="button" data-t>← Inicio</button>
       <article id="novedad"></article>
     </section>
 
@@ -196,7 +213,7 @@
 
     <!-- Pantalla 3: Ficha de grupo -->
     <section id="pantalla-ficha" class="pantalla" hidden>
-      <button class="volver" type="button">← Explorar</button>
+      <button class="volver" type="button" data-t>← Explorar</button>
       <article id="ficha" class="ficha"></article>
     </section>
 
@@ -204,26 +221,26 @@
   </main>
 
   <!-- Barra de navegación inferior -->
-  <nav class="barra-inferior" aria-label="Secciones">
+  <nav class="barra-inferior" aria-label="Secciones" data-t-aria>
     <a href="#/inicio" id="pestana-inicio" class="pestana">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         <path d="M4 11l8-6.5 8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
       </svg>
-      <span>Inicio</span>
+      <span data-t>Inicio</span>
     </a>
     <a href="#/explorar" id="pestana-explorar" class="pestana">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
         <path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/>
       </svg>
-      <span>Explorar</span>
+      <span data-t>Explorar</span>
     </a>
     <a href="#/conciertos" id="pestana-conciertos" class="pestana">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         <path d="M4 9V6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5V15a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <path d="M14 5.5v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/>
       </svg>
-      <span>Conciertos</span>
+      <span data-t>Conciertos</span>
     </a>
     <a href="#/mis-grupos" id="pestana-mis-grupos" class="pestana">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -231,7 +248,7 @@
         <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
         <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
       </svg>
-      <span>Mis grupos</span>
+      <span data-t>Mis grupos</span>
       <span id="punto-mis-grupos" class="punto punto-pestana" aria-hidden="true" hidden></span>
     </a>
   </nav>

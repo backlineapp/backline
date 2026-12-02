@@ -79,7 +79,7 @@
   // "12 oct 2026, 18:05" (hora de Madrid)
   function fechaHora(iso) {
     if (!iso) return '';
-    return new Intl.DateTimeFormat('es-ES', {
+    return new Intl.DateTimeFormat(T.idioma === 'es' ? 'es-ES' : T.idioma, {
       timeZone: 'Europe/Madrid', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
     }).format(new Date(iso)).replace(/\./g, '');
   }
@@ -114,17 +114,17 @@
     return g ? g.nombre : grupoId;
   }
 
-  var ESTADOS = { pendiente: 'Pendiente', aprobada: 'Aprobada', rechazada: 'Rechazada' };
+  var ESTADOS = { pendiente: T('Pendiente'), aprobada: T('Aprobada'), rechazada: T('Rechazada') };
 
   // Discos, vídeos y noticias (los formularios cortos de pintarFormularioNovedad).
   var NOVEDADES = { disco: true, video: true, noticia: true };
   var ICONOS_TIPO = { disco: '♪', video: '▶', noticia: '✎' };
-  var QUE_ES = { disco: 'el disco', single: 'el single', video: 'el vídeo', noticia: 'la noticia' };
+  
 
   // "Concierto", "Gira", "Disco", "Single", "Vídeo" o "Noticia"
   function nombreTipo(pub) {
-    if (pub.tipo === 'concierto') return 'Concierto';
-    if (pub.tipo === 'gira') return 'Gira';
+    if (pub.tipo === 'concierto') return T('Concierto');
+    if (pub.tipo === 'gira') return T('Gira');
     return Novedades.nombreTipo(pub);
   }
 
@@ -152,14 +152,14 @@
 
   function pintarAcceso(contenedor) {
     contenedor.textContent = '';
-    titular(contenedor, 'Acceso', null);
+    titular(contenedor, T('Acceso'), null);
     var caja = crear('div', 'formulario');
     contenedor.appendChild(caja);
     var aviso = crear('p', 'mensaje');
     aviso.hidden = true;
 
     if (!Nube.disponible) {
-      mensaje(aviso, 'No se ha podido conectar. Revisa la conexión y vuelve a intentarlo.', 'error');
+      mensaje(aviso, T('No se ha podido conectar. Revisa la conexión y vuelve a intentarlo.'), 'error');
       caja.appendChild(aviso);
       return;
     }
@@ -170,31 +170,31 @@
 
       // Ya ha entrado
       if (cuenta) {
-        caja.appendChild(crear('p', 'formulario-texto', 'Has entrado como ' + cuenta.correo + '.'));
-        caja.appendChild(crear('p', 'campo-nota', 'Los grupos que sigues se guardan también en tu cuenta: si cambias de móvil, entra con este correo y los recuperas.'));
+        caja.appendChild(crear('p', 'formulario-texto', T('Has entrado como {correo}.', { correo: cuenta.correo })));
+        caja.appendChild(crear('p', 'campo-nota', T('Los grupos que sigues se guardan también en tu cuenta: si cambias de móvil, entra con este correo y los recuperas.')));
         if (tienePanel(cuenta)) {
-          var irPanel = crear('a', 'boton boton-ancho', 'Ir a mi panel');
+          var irPanel = crear('a', 'boton boton-ancho', T('Ir a mi panel'));
           irPanel.href = '#/panel';
           caja.appendChild(irPanel);
         } else {
-          caja.appendChild(crear('p', 'formulario-texto', 'Si tienes un grupo, entra en su ficha y pulsa «¿Es tu grupo?» para pedir gestionarla. Mientras tanto, puedes seguir usando la app igual que siempre.'));
+          caja.appendChild(crear('p', 'formulario-texto', T('Si tienes un grupo, entra en su ficha y pulsa «¿Es tu grupo?» para pedir gestionarla. Mientras tanto, puedes seguir usando la app igual que siempre.')));
         }
-        caja.appendChild(boton('Salir', 'boton-secundario boton-ancho', function () {
+        caja.appendChild(boton(T('Salir'), 'boton-secundario boton-ancho', function () {
           Nube.salir().then(function () { pintarAcceso(contenedor); });
         }));
         // Borrar la cuenta (lo exigen las tiendas). El administrador no puede.
         if (!cuenta.admin) {
           var borrar = crear('div', 'borrar-cuenta');
-          borrar.appendChild(crear('p', 'campo-nota', 'Al borrar tu cuenta se eliminan tu correo, tus solicitudes y tu acceso a las fichas que gestionas. Lo que hayas publicado se queda en la ficha del grupo. También se borra la copia de tus grupos en la cuenta; en este móvil seguirán guardados.'));
+          borrar.appendChild(crear('p', 'campo-nota', T('Al borrar tu cuenta se eliminan tu correo, tus solicitudes y tu acceso a las fichas que gestionas. Lo que hayas publicado se queda en la ficha del grupo. También se borra la copia de tus grupos en la cuenta; en este móvil seguirán guardados.')));
           var avisoBorrar = crear('p', 'mensaje');
           avisoBorrar.hidden = true;
-          var botonBorrar = boton('Borrar mi cuenta', 'boton-texto peligro', function () {
-            if (!confirm('¿Borrar tu cuenta (' + cuenta.correo + ')? Es inmediato y no se puede deshacer.')) return;
+          var botonBorrar = boton(T('Borrar mi cuenta'), 'boton-texto peligro', function () {
+            if (!confirm(T('¿Borrar tu cuenta ({correo})? Es inmediato y no se puede deshacer.', { correo: cuenta.correo }))) return;
             botonBorrar.disabled = true;
-            mensaje(avisoBorrar, 'Borrando…');
+            mensaje(avisoBorrar, T('Borrando…'));
             Nube.borrarCuenta().then(function () {
               pintarAcceso(contenedor);
-              var hecho = crear('p', 'mensaje ok', 'Tu cuenta se ha borrado.');
+              var hecho = crear('p', 'mensaje ok', T('Tu cuenta se ha borrado.'));
               contenedor.insertBefore(hecho, contenedor.children[1] || null);
             }, function (err) {
               botonBorrar.disabled = false;
@@ -209,7 +209,7 @@
         return;
       }
 
-      caja.appendChild(crear('p', 'formulario-texto', 'Escribe tu correo y te enviaremos un código de 6 cifras para entrar. Sin contraseñas. Con tu cuenta se guarda la lista de grupos que sigues, para que la recuperes si cambias de móvil.'));
+      caja.appendChild(crear('p', 'formulario-texto', T('Escribe tu correo y te enviaremos un código de 6 cifras para entrar. Sin contraseñas. Con tu cuenta se guarda la lista de grupos que sigues, para que la recuperes si cambias de móvil.')));
       formularioAcceso(caja, function (c) {
         if (tienePanel(c)) location.hash = '#/panel';
         else pintarAcceso(contenedor);
@@ -220,8 +220,8 @@
 
   function enlacePrivacidad() {
     var p = crear('p', 'campo-nota enlace-privacidad');
-    var a = crear('a', null, 'Política de privacidad');
-    a.href = 'privacidad.html';
+    var a = crear('a', null, T('Política de privacidad'));
+    a.href = T('privacidad.html');
     p.appendChild(a);
     return p;
   }
@@ -241,9 +241,9 @@
     // Paso 1: correo
     var formCorreo = crear('form', 'formulario-paso');
     formCorreo.noValidate = true;
-    var correo = entrada('email', correoPendiente, { autocomplete: 'email', inputmode: 'email', placeholder: 'tu@correo.com', required: '' });
-    formCorreo.appendChild(campo('Correo', correo));
-    var enviar = crear('button', 'boton boton-ancho', 'Enviar código');
+    var correo = entrada('email', correoPendiente, { autocomplete: 'email', inputmode: 'email', placeholder: T('tu@correo.com'), required: '' });
+    formCorreo.appendChild(campo(T('Correo'), correo));
+    var enviar = crear('button', 'boton boton-ancho', T('Enviar código'));
     enviar.type = 'submit';
     formCorreo.appendChild(enviar);
 
@@ -255,17 +255,17 @@
     formCodigo.appendChild(explicacion);
     var codigo = entrada('text', '', {
       autocomplete: 'one-time-code', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '6',
-      placeholder: '······', 'class': 'codigo', 'aria-label': 'Código de 6 cifras'
+      placeholder: '······', 'class': 'codigo', 'aria-label': T('Código de 6 cifras')
     });
-    formCodigo.appendChild(campo('Código', codigo));
-    var entrar = crear('button', 'boton boton-ancho', 'Entrar');
+    formCodigo.appendChild(campo(T('Código'), codigo));
+    var entrar = crear('button', 'boton boton-ancho', T('Entrar'));
     entrar.type = 'submit';
     formCodigo.appendChild(entrar);
     var otras = crear('div', 'formulario-otras');
-    otras.appendChild(boton('Cambiar de correo', 'boton-texto', function () {
+    otras.appendChild(boton(T('Cambiar de correo'), 'boton-texto', function () {
       mostrarPaso(1);
     }));
-    var otroCodigo = boton('Enviar otro código', 'boton-texto', function () {
+    var otroCodigo = boton(T('Enviar otro código'), 'boton-texto', function () {
       pedirCodigo();
     });
     otras.appendChild(otroCodigo);
@@ -284,7 +284,7 @@
         var revision = correoPendiente === CUENTA_REVISION;
         explicacion.textContent = revision
           ? 'Cuenta de revisión: escribe la contraseña.'
-          : 'Te hemos enviado un código a ' + correoPendiente + '. Escríbelo aquí (mira también en correo no deseado).';
+          : T('Te hemos enviado un código a {correo}. Escríbelo aquí (mira también en correo no deseado).', { correo: correoPendiente });
         modoClave(revision);
         codigo.value = '';
         codigo.focus();
@@ -315,7 +315,7 @@
     function pedirCodigo() {
       var valor = correo.value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) {
-        mensaje(aviso, 'Revisa el correo: no parece válido.', 'error');
+        mensaje(aviso, T('Revisa el correo: no parece válido.'), 'error');
         return;
       }
       if (valor === CUENTA_REVISION) {
@@ -324,7 +324,7 @@
         return;
       }
       enviar.disabled = true;
-      mensaje(aviso, 'Enviando código…');
+      mensaje(aviso, T('Enviando código…'));
       Nube.enviarCodigo(valor).then(function () {
         correoPendiente = valor;
         mostrarPaso(2);
@@ -343,11 +343,11 @@
       var revision = correoPendiente === CUENTA_REVISION;
       var valor = revision ? codigo.value : codigo.value.replace(/\D/g, '');
       if (revision ? !valor : valor.length !== 6) {
-        mensaje(aviso, revision ? 'Escribe la contraseña.' : 'El código tiene 6 cifras.', 'error');
+        mensaje(aviso, revision ? 'Escribe la contraseña.' : T('El código tiene 6 cifras.'), 'error');
         return;
       }
       entrar.disabled = true;
-      mensaje(aviso, 'Comprobando…');
+      mensaje(aviso, T('Comprobando…'));
       (revision ? Nube.entrarConClave(correoPendiente, valor) : Nube.entrar(correoPendiente, valor)).then(function (cuenta) {
         correoPendiente = '';
         alEntrar(cuenta);
@@ -365,22 +365,22 @@
   function pintarPanel(contenedor, partes) {
     contenedor.textContent = '';
     if (!Nube.disponible) {
-      contenedor.appendChild(crear('p', 'aviso', 'No se ha podido conectar. Revisa la conexión y vuelve a intentarlo.'));
+      contenedor.appendChild(crear('p', 'aviso', T('No se ha podido conectar. Revisa la conexión y vuelve a intentarlo.')));
       return;
     }
-    contenedor.appendChild(crear('p', 'vacio', 'Cargando…'));
+    contenedor.appendChild(crear('p', 'vacio', T('Cargando…')));
 
     // Se vuelve a preguntar qué puede hacer la cuenta: así, si el
     // administrador acaba de aprobarla (o de quitarla), se nota al momento.
     Nube.listo.then(Nube.refrescarCuenta).then(function (cuenta) {
       if (!tienePanel(cuenta)) {
         contenedor.textContent = '';
-        titular(contenedor, 'Mi panel', null);
+        titular(contenedor, T('Mi panel'), null);
         var caja = crear('div', 'sin-grupos');
         caja.appendChild(crear('p', 'sin-grupos-texto', cuenta
-          ? 'Esta pantalla es para el administrador y para los grupos que gestionan su ficha. Si tienes un grupo, entra en su ficha y pulsa «¿Es tu grupo?».'
-          : 'Para ver tu panel, primero entra con tu correo.'));
-        var a = crear('a', 'boton', cuenta ? 'Ir a Explorar' : 'Ir a Acceso');
+          ? T('Esta pantalla es para el administrador y para los grupos que gestionan su ficha. Si tienes un grupo, entra en su ficha y pulsa «¿Es tu grupo?».')
+          : T('Para ver tu panel, primero entra con tu correo.')));
+        var a = crear('a', 'boton', cuenta ? T('Ir a Explorar') : T('Ir a Acceso'));
         a.href = cuenta ? '#/explorar' : '#/acceso';
         caja.appendChild(a);
         contenedor.appendChild(caja);
@@ -408,14 +408,14 @@
       } else if (partes[1] === 'editar' && partes[2]) {
         Nube.publicacion(partes[2]).then(function (pub) {
           if (!pub) {
-            avisoPanel = 'Esa publicación ya no existe.';
+            avisoPanel = T('Esa publicación ya no existe.');
             location.hash = '#/panel';
             return;
           }
           if (!permitido(cuenta, pub.grupo_id)) {
             avisoPanel = ayuda.grupoPorId(pub.grupo_id)
-              ? 'Esa publicación es de un grupo que no gestionas.'
-              : 'Ese grupo ya no está en la lista de grupos: no se puede editar.';
+              ? T('Esa publicación es de un grupo que no gestionas.')
+              : T('Ese grupo ya no está en la lista de grupos: no se puede editar.');
             location.hash = '#/panel';
             return;
           }
@@ -451,7 +451,7 @@
   }
 
   function enlacePanel(contenedor) {
-    var a = crear('a', 'volver', '← Mi panel');
+    var a = crear('a', 'volver', T('← Mi panel'));
     a.href = '#/panel';
     contenedor.appendChild(a);
   }
@@ -465,12 +465,12 @@
 
   function pintarLista(contenedor, cuenta) {
     contenedor.textContent = '';
-    titular(contenedor, 'Mi panel', 'Has entrado como ' + cuenta.correo + '.');
+    titular(contenedor, T('Mi panel'), T('Has entrado como {correo}.', { correo: cuenta.correo }));
     var mios = gruposPermitidos(cuenta);
     if (!cuenta.admin) {
       var nombres = mios.map(function (g) { return g.nombre; });
       contenedor.appendChild(crear('p', 'formulario-texto panel-grupos',
-        (nombres.length === 1 ? 'Gestionas la ficha de ' : 'Gestionas las fichas de ') + enumerar(nombres) + '.'));
+        T(nombres.length === 1 ? 'Gestionas la ficha de {grupos}.' : 'Gestionas las fichas de {grupos}.', { grupos: enumerar(nombres) })));
     }
 
     var aviso = avisoGuardado(contenedor);
@@ -710,15 +710,15 @@
     }
 
     // Botón "Publicar" con sus opciones
-    var publicar = boton('Publicar', 'boton boton-ancho');
+    var publicar = boton(T('Publicar'), 'boton boton-ancho');
     var opciones = crear('div', 'opciones-publicar');
     opciones.hidden = true;
     [
-      { texto: 'Concierto', detalle: 'Una fecha con su cartel', href: '#/panel/concierto/nuevo' },
-      { texto: 'Gira', detalle: 'Un cartel y varias fechas', href: '#/panel/gira/nueva' },
-      { texto: 'Disco o single', detalle: 'Portada y dónde escucharlo', href: '#/panel/disco/nuevo' },
-      { texto: 'Vídeo', detalle: 'De YouTube o Vimeo', href: '#/panel/video/nuevo' },
-      { texto: 'Noticia', detalle: 'Un texto corto, con imagen si quieres', href: '#/panel/noticia/nueva' }
+      { texto: T('Concierto'), detalle: T('Una fecha con su cartel'), href: '#/panel/concierto/nuevo' },
+      { texto: T('Gira'), detalle: T('Un cartel y varias fechas'), href: '#/panel/gira/nueva' },
+      { texto: T('Disco o single'), detalle: T('Portada y dónde escucharlo'), href: '#/panel/disco/nuevo' },
+      { texto: T('Vídeo'), detalle: T('De YouTube o Vimeo'), href: '#/panel/video/nuevo' },
+      { texto: T('Noticia'), detalle: T('Un texto corto, con imagen si quieres'), href: '#/panel/noticia/nueva' }
     ].forEach(function (op) {
       var a = crear('a', 'opcion');
       a.href = op.href;
@@ -737,18 +737,18 @@
     // Kit para la web, Bandcamp y redes de cada grupo que gestiona (ver kit.js).
     if (!cuenta.admin) {
       mios.forEach(function (g) {
-        var kit = crear('a', 'boton-secundario boton-kit', mios.length === 1 ? 'Kit para vuestra web' : 'Kit para vuestra web · ' + g.nombre);
+        var kit = crear('a', 'boton-secundario boton-kit', mios.length === 1 ? T('Kit para vuestra web') : T('Kit para vuestra web') + ' · ' + g.nombre);
         kit.href = '#/kit/' + encodeURIComponent(g.id);
         contenedor.appendChild(kit);
       });
     }
 
-    contenedor.appendChild(crear('p', 'etiqueta-seccion', 'Publicado'));
+    contenedor.appendChild(crear('p', 'etiqueta-seccion', T('Publicado')));
     var lista = crear('ul', 'lista');
-    lista.appendChild(crear('li', 'vacio', 'Cargando…'));
+    lista.appendChild(crear('li', 'vacio', T('Cargando…')));
     contenedor.appendChild(lista);
 
-    var salir = boton('Salir', 'boton-texto salir', function () {
+    var salir = boton(T('Salir'), 'boton-texto salir', function () {
       Nube.salir().then(function () { location.hash = '#/acceso'; });
     });
     contenedor.appendChild(salir);
@@ -757,7 +757,7 @@
     Nube.publicaciones(ids).then(function (pubs) {
       lista.textContent = '';
       if (!pubs.length) {
-        lista.appendChild(crear('li', 'vacio', cuenta.admin ? 'Aún no has publicado nada.' : 'Aún no hay nada publicado de tu grupo.'));
+        lista.appendChild(crear('li', 'vacio', cuenta.admin ? T('Aún no has publicado nada.') : T('Aún no hay nada publicado de tu grupo.')));
         return;
       }
       pubs.forEach(function (pub) { lista.appendChild(filaPublicacion(pub, aviso, contenedor, cuenta)); });
@@ -772,13 +772,13 @@
     var fechas = ordenarFechas(pub.fechas);
     var nombre = grupo ? grupo.nombre : pub.grupo_id;
     if (NOVEDADES[pub.tipo]) {
-      return { nombre: nombre, titulo: pub.titulo || 'Sin título', fechas: [] };
+      return { nombre: nombre, titulo: pub.titulo || T('Sin título'), fechas: [] };
     }
     if (pub.tipo === 'gira') {
-      return { nombre: nombre, titulo: pub.titulo || 'Gira sin nombre', fechas: fechas };
+      return { nombre: nombre, titulo: pub.titulo || T('Gira sin nombre'), fechas: fechas };
     }
     var f = fechas[0];
-    return { nombre: nombre, titulo: f ? Conciertos.fechaCorta(f.fecha) + ' · ' + f.sala : 'Sin fecha', fechas: fechas };
+    return { nombre: nombre, titulo: f ? Conciertos.fechaCorta(f.fecha) + ' · ' + f.sala : T('Sin fecha'), fechas: fechas };
   }
 
   function filaPublicacion(pub, aviso, contenedor, cuenta) {
@@ -809,31 +809,35 @@
     var proximas = d.fechas.filter(function (f) { return f.fecha >= hoy(); }).length;
     var estado = NOVEDADES[pub.tipo] ? Novedades.resumen(pub)
       : pub.tipo === 'gira'
-      ? 'Gira · ' + d.fechas.length + (d.fechas.length === 1 ? ' fecha' : ' fechas') + ' · ' + proximas + (proximas === 1 ? ' próxima' : ' próximas')
-      : 'Concierto · ' + (proximas ? 'próximo' : 'ya pasado, no se muestra');
+      ? T('Gira') + ' · ' + (d.fechas.length === 1 ? T('1 fecha') : T('{n} fechas', { n: d.fechas.length })) + ' · ' + (proximas === 1 ? T('1 próxima') : T('{n} próximas', { n: proximas }))
+      : T('Concierto') + ' · ' + (proximas ? T('próximo') : T('ya pasado, no se muestra'));
     // Si el grupo ya no está en grupos.json, lo suyo no se muestra.
-    if (!grupo) estado = nombreTipo(pub) + ' · el grupo ya no está en la lista: no se muestra';
+    if (!grupo) estado = nombreTipo(pub) + ' · ' + T('el grupo ya no está en la lista: no se muestra');
     texto.appendChild(crear('p', 'publicado-estado', estado));
     li.appendChild(texto);
 
     var botones = crear('div', 'publicado-botones');
     if (grupo) {
-      var editar = crear('a', 'boton-secundario boton-pequeno', 'Editar');
+      var editar = crear('a', 'boton-secundario boton-pequeno', T('Editar'));
       editar.href = '#/panel/editar/' + encodeURIComponent(pub.id);
       botones.appendChild(editar);
     }
-    botones.appendChild(boton('Borrar', 'boton-secundario boton-pequeno peligro', function (e) {
-      var que = pub.tipo === 'gira' ? 'la gira «' + (pub.titulo || '') + '» de ' + d.nombre + ' con todas sus fechas'
-        : pub.tipo === 'concierto' ? 'el concierto de ' + d.nombre
-        : QUE_ES[pub.tipo === 'disco' && pub.formato === 'single' ? 'single' : pub.tipo] + ' «' + (pub.titulo || '') + '» de ' + d.nombre;
+    botones.appendChild(boton(T('Borrar'), 'boton-secundario boton-pequeno peligro', function (e) {
+      var datosBorrar = { titulo: pub.titulo || '', grupo: d.nombre };
+      var que = pub.tipo === 'gira' ? T('¿Borrar la gira «{titulo}» de {grupo} con todas sus fechas?', datosBorrar)
+        : pub.tipo === 'concierto' ? T('¿Borrar el concierto de {grupo}?', datosBorrar)
+        : pub.tipo === 'video' ? T('¿Borrar el vídeo «{titulo}» de {grupo}?', datosBorrar)
+        : pub.tipo === 'noticia' ? T('¿Borrar la noticia «{titulo}» de {grupo}?', datosBorrar)
+        : pub.formato === 'single' ? T('¿Borrar el single «{titulo}» de {grupo}?', datosBorrar)
+        : T('¿Borrar el disco «{titulo}» de {grupo}?', datosBorrar);
       var imagen = !pub.cartel ? ''
-        : pub.tipo === 'disco' ? ' También se borrará su portada.'
-        : pub.tipo === 'concierto' || pub.tipo === 'gira' ? ' También se borrará su cartel.'
-        : ' También se borrará su imagen.';
-      if (!confirm('¿Borrar ' + que + '?' + imagen + ' No se puede deshacer.')) return;
+        : pub.tipo === 'disco' ? T(' También se borrará su portada.')
+        : pub.tipo === 'concierto' || pub.tipo === 'gira' ? T(' También se borrará su cartel.')
+        : T(' También se borrará su imagen.');
+      if (!confirm(que + imagen + ' ' + T('No se puede deshacer.'))) return;
       e.currentTarget.disabled = true;
       Nube.borrar(pub).then(function () {
-        avisoPanel = 'Borrado.';
+        avisoPanel = T('Borrado.');
         pintarLista(contenedor, cuenta);
       }, function (err) {
         e.currentTarget.disabled = false;
@@ -865,12 +869,12 @@
         URL.revokeObjectURL(url);
         lienzo.toBlob(function (blob) {
           if (blob) resolver({ blob: blob, ancho: ancho, alto: alto });
-          else rechazar(new Error('No se ha podido preparar la imagen.'));
+          else rechazar(new Error(T('No se ha podido preparar la imagen.')));
         }, 'image/jpeg', CALIDAD_CARTEL);
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        rechazar(new Error('No se ha podido leer la imagen. Prueba con otra foto.'));
+        rechazar(new Error(T('No se ha podido leer la imagen. Prueba con otra foto.')));
       };
       img.src = url;
     });
@@ -894,20 +898,20 @@
       }
       var img = document.createElement('img');
       img.src = src;
-      img.alt = 'Imagen elegida';
+      img.alt = T('Imagen elegida');
       vista.appendChild(img);
     }
     function hay() { return !!nueva || (!!op.ruta && !quitada); }
     ver(Nube.urlCartel(op.ruta));
-    var estado = crear('span', 'campo-nota', op.ruta ? op.notaCambiar : 'Desde la galería del móvil. Se reducirá antes de subirla.');
+    var estado = crear('span', 'campo-nota', op.ruta ? op.notaCambiar : T('Desde la galería del móvil. Se reducirá antes de subirla.'));
     var elegir = crear('label', 'boton-secundario elegir-cartel', op.ruta ? op.cambiar : op.elegir);
     elegir.appendChild(archivo);
-    var quitar = boton('Quitar imagen', 'boton-texto peligro quitar-imagen', function () {
+    var quitar = boton(T('Quitar imagen'), 'boton-texto peligro quitar-imagen', function () {
       nueva = null;
       quitada = true;
       archivo.value = '';
       ver('');
-      estado.textContent = op.ruta ? 'Se quitará al guardar.' : '';
+      estado.textContent = op.ruta ? T('Se quitará al guardar.') : '';
       actualizar();
     });
     function actualizar() {
@@ -917,11 +921,11 @@
     archivo.addEventListener('change', function () {
       var f = archivo.files && archivo.files[0];
       if (!f) return;
-      estado.textContent = 'Preparando imagen…';
+      estado.textContent = T('Preparando imagen…');
       reducirImagen(f).then(function (r) {
         nueva = r.blob;
         ver(URL.createObjectURL(r.blob));
-        estado.textContent = 'Lista: ' + r.ancho + ' × ' + r.alto + ' px, ' + Math.round(r.blob.size / 1024) + ' KB.';
+        estado.textContent = T('Lista: {ancho} × {alto} px, {kb} KB.', { ancho: r.ancho, alto: r.alto, kb: Math.round(r.blob.size / 1024) });
         actualizar();
       }, function (e) {
         nueva = null;
@@ -957,9 +961,13 @@
   function listaPaises() {
     var lista = document.createElement('datalist');
     lista.id = 'lista-paises';
-    [Conciertos.ESPANA].concat(Conciertos.PAISES).forEach(function (p) {
+    // Primero el país de esta versión de la app; los nombres, en su idioma.
+    var lista1 = [Conciertos.ESPANA].concat(Conciertos.PAISES);
+    var casa = Conciertos.paisPorDefecto();
+    lista1 = [casa].concat(lista1.filter(function (p) { return p !== casa; }));
+    lista1.forEach(function (p) {
       var o = document.createElement('option');
-      o.value = p;
+      o.value = Conciertos.nombrePais(p);
       lista.appendChild(o);
     });
     return lista;
@@ -972,35 +980,35 @@
     var fecha = entrada('date', f.fecha, { required: '' });
     var hora = entrada('time', Conciertos.hora(f.hora), { required: '' });
     var ciudad = entrada('text', f.ciudad, { required: '', maxlength: '120', autocomplete: 'off' });
-    var provincia = selector(opcionesProvincias(), Conciertos.provinciaDe(f), 'Elige provincia');
-    var pais = entrada('text', Conciertos.paisDe(f), { required: '', maxlength: '60', autocomplete: 'off', list: 'lista-paises' });
+    var provincia = selector(opcionesProvincias(), Conciertos.provinciaDe(f), T('Elige provincia'));
+    var pais = entrada('text', Conciertos.nombrePais(f.fecha ? Conciertos.paisDe(f) : Conciertos.paisPorDefecto()), { required: '', maxlength: '60', autocomplete: 'off', list: 'lista-paises' });
     var sala = entrada('text', f.sala, { required: '', maxlength: '160', autocomplete: 'off' });
-    var direccion = entrada('text', f.direccion, { maxlength: '160', autocomplete: 'off', placeholder: 'Ej.: Calle Mayor 5' });
-    var precio = entrada('text', f.precio, { maxlength: '80', placeholder: 'Ej.: 12 € anticipada / 15 € taquilla' });
+    var direccion = entrada('text', f.direccion, { maxlength: '160', autocomplete: 'off', placeholder: T('Ej.: Calle Mayor 5') });
+    var precio = entrada('text', f.precio, { maxlength: '80', placeholder: T('Ej.: 12 € anticipada / 15 € taquilla') });
     var entradas = entrada('url', f.entradas, { inputmode: 'url', placeholder: 'https://…' });
 
     var fila = crear('div', 'campos-dos');
-    fila.appendChild(campo('Fecha', fecha));
-    fila.appendChild(campo('Hora', hora, 'Hora del lugar del concierto'));
+    fila.appendChild(campo(T('Fecha'), fecha));
+    fila.appendChild(campo(T('Hora'), hora, T('Hora del lugar del concierto')));
     nodo.appendChild(fila);
     var fila2 = crear('div', 'campos-dos');
-    fila2.appendChild(campo('País', pais));
-    var campoProvincia = campo('Provincia', provincia);
+    fila2.appendChild(campo(T('País'), pais));
+    var campoProvincia = campo(T('Provincia'), provincia);
     fila2.appendChild(campoProvincia);
     nodo.appendChild(fila2);
-    nodo.appendChild(campo('Ciudad', ciudad));
+    nodo.appendChild(campo(T('Ciudad'), ciudad));
     // Fuera de España la provincia no hace falta: se esconde.
     function verProvincia() { campoProvincia.hidden = !Conciertos.esEspana(pais.value); }
     pais.addEventListener('input', verProvincia);
-    pais.addEventListener('focus', function () { if (Conciertos.esEspana(pais.value)) pais.select(); });
+    pais.addEventListener('focus', function () { if (Conciertos.esDeCasa(Conciertos.paisCanonico(pais.value))) pais.select(); });
     verProvincia();
-    nodo.appendChild(campo('Sala', sala));
-    nodo.appendChild(campo('Dirección (opcional)', direccion, 'Ayuda a que el mapa encuentre la sala'));
-    if (conPrecio) nodo.appendChild(campo('Precio (opcional)', precio));
-    nodo.appendChild(campo('Enlace a entradas (opcional)', entradas));
+    nodo.appendChild(campo(T('Sala'), sala));
+    nodo.appendChild(campo(T('Dirección (opcional)'), direccion, T('Ayuda a que el mapa encuentre la sala')));
+    if (conPrecio) nodo.appendChild(campo(T('Precio (opcional)'), precio));
+    nodo.appendChild(campo(T('Enlace a entradas (opcional)'), entradas));
 
     if (alQuitar) {
-      nodo.appendChild(boton('Quitar esta fecha', 'boton-texto peligro', function () { alQuitar(bloque); }));
+      nodo.appendChild(boton(T('Quitar esta fecha'), 'boton-texto peligro', function () { alQuitar(bloque); }));
     }
 
     var bloque = {
@@ -1028,15 +1036,15 @@
   }
 
   function validarFecha(d, n) {
-    var donde = n ? ' (fecha ' + n + ')' : '';
-    if (!d.fecha) return 'Falta el día' + donde + '.';
-    if (!d.hora) return 'Falta la hora' + donde + '.';
-    if (!d.ciudad) return 'Falta la ciudad' + donde + '.';
-    if (!d.pais) return 'Falta el país' + donde + '.';
-    if (d.pais === Conciertos.ESPANA && !d.provincia) return 'Falta la provincia' + donde + '.';
-    if (!d.sala) return 'Falta la sala' + donde + '.';
+    var donde = n ? ' ' + T('(fecha {n})', { n: n }) : '';
+    if (!d.fecha) return T('Falta el día') + donde + '.';
+    if (!d.hora) return T('Falta la hora') + donde + '.';
+    if (!d.ciudad) return T('Falta la ciudad') + donde + '.';
+    if (!d.pais) return T('Falta el país') + donde + '.';
+    if (d.pais === Conciertos.ESPANA && !d.provincia) return T('Falta la provincia') + donde + '.';
+    if (!d.sala) return T('Falta la sala') + donde + '.';
     if (d.entradas && !ayuda.urlPermitida(d.entradas)) {
-      return 'El enlace a entradas' + donde + ' no es válido (debe empezar por https:// y no puede ser de redes sociales).';
+      return T('El enlace a entradas') + donde + ' ' + T('no es válido (debe empezar por https:// y no puede ser de redes sociales).');
     }
     return '';
   }
@@ -1045,7 +1053,7 @@
     contenedor.textContent = '';
     var esGira = pub.tipo === 'gira';
     var editando = !!pub.id;
-    titular(contenedor, (editando ? 'Editar ' : 'Publicar ') + (esGira ? 'gira' : 'concierto'), null);
+    titular(contenedor, esGira ? (editando ? T('Editar gira') : T('Publicar gira')) : (editando ? T('Editar concierto') : T('Publicar concierto')), null);
 
     var form = crear('form', 'formulario');
     form.noValidate = true;
@@ -1053,20 +1061,20 @@
 
     // Si solo gestiona un grupo, ya viene elegido.
     var opciones = opcionesGrupos(cuenta);
-    var grupo = selector(opciones, pub.grupo_id || (opciones.length === 1 ? opciones[0].valor : ''), 'Elige grupo');
-    form.appendChild(campo('Grupo', grupo));
+    var grupo = selector(opciones, pub.grupo_id || (opciones.length === 1 ? opciones[0].valor : ''), T('Elige grupo'));
+    form.appendChild(campo(T('Grupo'), grupo));
 
     var nombreGira = entrada('text', pub.titulo, { maxlength: '200', autocomplete: 'off' });
-    if (esGira) form.appendChild(campo('Nombre de la gira', nombreGira));
+    if (esGira) form.appendChild(campo(T('Nombre de la gira'), nombreGira));
 
     // Cartel
     var cartel = campoImagen({
-      etiqueta: 'Cartel',
+      etiqueta: T('Cartel'),
       ruta: pub.cartel,
-      vacio: 'Sin cartel',
-      elegir: 'Elegir cartel',
-      cambiar: 'Cambiar cartel',
-      notaCambiar: 'Elige otra imagen solo si quieres cambiar el cartel.'
+      vacio: T('Sin cartel'),
+      elegir: T('Elegir cartel'),
+      cambiar: T('Cambiar cartel'),
+      notaCambiar: T('Elige otra imagen solo si quieres cambiar el cartel.')
     });
     form.appendChild(cartel.nodo);
 
@@ -1083,13 +1091,13 @@
           leyenda = document.createElement('legend');
           b.nodo.insertBefore(leyenda, b.nodo.firstChild);
         }
-        leyenda.textContent = 'Fecha ' + (i + 1);
+        leyenda.textContent = T('Fecha {n}', { n: i + 1 });
       });
     }
 
     function quitar(bloque) {
       if (bloques.length === 1) {
-        alert('Una gira necesita al menos una fecha.');
+        alert(T('Una gira necesita al menos una fecha.'));
         return;
       }
       bloques.splice(bloques.indexOf(bloque), 1);
@@ -1110,11 +1118,11 @@
     if (existentes.length) existentes.forEach(anadir);
     else anadir(null);
 
-    if (esGira) form.appendChild(crear('p', 'etiqueta-seccion', 'Fechas'));
+    if (esGira) form.appendChild(crear('p', 'etiqueta-seccion', T('Fechas')));
     form.appendChild(cajaFechas);
     form.appendChild(listaPaises());
     if (esGira) {
-      form.appendChild(boton('+ Añadir fecha', 'boton-secundario boton-ancho', function () {
+      form.appendChild(boton(T('+ Añadir fecha'), 'boton-secundario boton-ancho', function () {
         var b = anadir(null);
         b.nodo.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }));
@@ -1124,29 +1132,29 @@
     aviso.hidden = true;
     form.appendChild(aviso);
 
-    var guardar = crear('button', 'boton boton-ancho', editando ? 'Guardar cambios' : 'Publicar');
+    var guardar = crear('button', 'boton boton-ancho', editando ? T('Guardar cambios') : T('Publicar'));
     guardar.type = 'submit';
     form.appendChild(guardar);
-    var cancelar = crear('a', 'boton-texto cancelar', 'Cancelar');
+    var cancelar = crear('a', 'boton-texto cancelar', T('Cancelar'));
     cancelar.href = '#/panel';
     form.appendChild(cancelar);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!grupo.value) return mensaje(aviso, 'Elige el grupo.', 'error');
-      if (esGira && !nombreGira.value.trim()) return mensaje(aviso, 'Falta el nombre de la gira.', 'error');
-      if (!cartel.tiene()) return mensaje(aviso, 'Falta el cartel.', 'error');
+      if (!grupo.value) return mensaje(aviso, T('Elige el grupo.'), 'error');
+      if (esGira && !nombreGira.value.trim()) return mensaje(aviso, T('Falta el nombre de la gira.'), 'error');
+      if (!cartel.tiene()) return mensaje(aviso, T('Falta el cartel.'), 'error');
       var fechas = bloques.map(function (b) { return b.leer(); });
       for (var i = 0; i < fechas.length; i++) {
         var fallo = validarFecha(fechas[i], esGira ? i + 1 : 0);
         if (fallo) return mensaje(aviso, fallo, 'error');
       }
       if (borradas.length && !confirm(borradas.length === 1
-        ? 'Has quitado 1 fecha de la gira. Se borrará al guardar. ¿Seguir?'
-        : 'Has quitado ' + borradas.length + ' fechas de la gira. Se borrarán al guardar. ¿Seguir?')) return;
+        ? T('Has quitado 1 fecha de la gira. Se borrará al guardar. ¿Seguir?')
+        : T('Has quitado {n} fechas de la gira. Se borrarán al guardar. ¿Seguir?', { n: borradas.length }))) return;
 
       guardar.disabled = true;
-      mensaje(aviso, cartel.nueva() ? 'Subiendo cartel y guardando…' : 'Guardando…');
+      mensaje(aviso, cartel.nueva() ? T('Subiendo cartel y guardando…') : T('Guardando…'));
       Nube.guardar({
         id: pub.id,
         grupo_id: grupo.value,
@@ -1157,7 +1165,7 @@
         fechas: fechas,
         fechasBorradas: borradas
       }).then(function () {
-        avisoPanel = editando ? 'Cambios guardados.' : 'Publicado.';
+        avisoPanel = editando ? T('Cambios guardados.') : T('Publicado.');
         location.hash = '#/panel';
       }, function (err) {
         guardar.disabled = false;
@@ -1186,26 +1194,26 @@
   // tipo: 'disco' (dónde escucharlo), 'video' o 'noticia' (enlace opcional).
   function revisarEnlace(valor, tipo) {
     if (!valor) {
-      return tipo === 'noticia' ? {} : { error: tipo === 'video' ? 'Falta el enlace del vídeo.' : 'Falta el enlace donde escucharlo.' };
+      return tipo === 'noticia' ? {} : { error: tipo === 'video' ? T('Falta el enlace del vídeo.') : T('Falta el enlace donde escucharlo.') };
     }
     var red = ayuda.redSocial(valor);
     if (red) {
-      return { error: 'Backline no enlaza a redes sociales (' + red + '). ' + (tipo === 'video'
-        ? 'Usa el enlace del vídeo en YouTube o Vimeo.'
-        : tipo === 'disco' ? 'Usa Bandcamp, Spotify, Apple Music, YouTube o vuestra web.'
-        : 'Usa el enlace de vuestra web o de donde esté la noticia.') };
+      return { error: T('Backline no enlaza a redes sociales ({red}).', { red: red }) + ' ' + (tipo === 'video'
+        ? T('Usa el enlace del vídeo en YouTube o Vimeo.')
+        : tipo === 'disco' ? T('Usa Bandcamp, Spotify, Apple Music, YouTube o vuestra web.')
+        : T('Usa el enlace de vuestra web o de donde esté la noticia.')) };
     }
     if (!ayuda.urlPermitida(valor) || !/^https?:\/\/[^/?#\s]+\.[^/?#\s]+/i.test(valor)) {
-      return { error: 'El enlace no es válido. Cópialo entero, empezando por https://' };
+      return { error: T('El enlace no es válido. Cópialo entero, empezando por https://') };
     }
     if (tipo === 'video') {
       var v = Novedades.datosVideo(valor);
-      if (!v) return { error: 'Tiene que ser el enlace de un vídeo de YouTube o Vimeo.' };
-      return { ok: v.servicio === 'Vimeo' ? 'Vimeo ✓ Se verá con una tarjeta con el título.' : 'YouTube ✓' };
+      if (!v) return { error: T('Tiene que ser el enlace de un vídeo de YouTube o Vimeo.') };
+      return { ok: v.servicio === 'Vimeo' ? T('Vimeo ✓ Se verá con una tarjeta con el título.') : 'YouTube ✓' };
     }
     if (tipo === 'disco') {
       var servicio = Novedades.servicioMusica(valor);
-      return { ok: servicio ? servicio + ' ✓' : 'Se abrirá vuestra web.' };
+      return { ok: servicio ? servicio + ' ✓' : T('Se abrirá vuestra web.') };
     }
     return { ok: '✓' };
   }
@@ -1216,7 +1224,7 @@
     caja.setAttribute('role', 'radiogroup');
     var nombre = 'formato-' + Date.now();
     var radios = {};
-    [{ v: 'disco', t: 'Disco' }, { v: 'single', t: 'Single' }].forEach(function (op) {
+    [{ v: 'disco', t: T('Disco') }, { v: 'single', t: T('Single') }].forEach(function (op) {
       var etiqueta = crear('label', 'selector-opcion');
       var r = entrada('radio', op.v, { name: nombre });
       r.checked = (valor || 'disco') === op.v;
@@ -1237,38 +1245,40 @@
     contenedor.textContent = '';
     var tipo = pub.tipo;
     var editando = !!pub.id;
-    var nombres = { disco: 'disco o single', video: 'vídeo', noticia: 'noticia' };
-    titular(contenedor, (editando ? 'Editar ' : 'Publicar ') + nombres[tipo], null);
+    var titulos = editando
+      ? { disco: T('Editar disco o single'), video: T('Editar vídeo'), noticia: T('Editar noticia') }
+      : { disco: T('Publicar disco o single'), video: T('Publicar vídeo'), noticia: T('Publicar noticia') };
+    titular(contenedor, titulos[tipo], null);
 
     var form = crear('form', 'formulario');
     form.noValidate = true;
     contenedor.appendChild(form);
 
     var opciones = opcionesGrupos(cuenta);
-    var grupo = selector(opciones, pub.grupo_id || (opciones.length === 1 ? opciones[0].valor : ''), 'Elige grupo');
-    form.appendChild(campo('Grupo', grupo));
+    var grupo = selector(opciones, pub.grupo_id || (opciones.length === 1 ? opciones[0].valor : ''), T('Elige grupo'));
+    form.appendChild(campo(T('Grupo'), grupo));
 
     var titulo = entrada('text', pub.titulo, { maxlength: String(Novedades.MAX_TITULO), autocomplete: 'off', required: '' });
-    form.appendChild(campo('Título', titulo));
+    form.appendChild(campo(T('Título'), titulo));
 
     var formato = null;
     var salida = null;
     if (tipo === 'disco') {
       formato = elegirFormato(pub.formato);
       var cajaFormato = crear('div', 'campo');
-      cajaFormato.appendChild(crear('span', 'campo-etiqueta', '¿Disco o single?'));
+      cajaFormato.appendChild(crear('span', 'campo-etiqueta', T('¿Disco o single?')));
       cajaFormato.appendChild(formato.nodo);
       form.appendChild(cajaFormato);
       salida = entrada('date', pub.salida || hoy(), { required: '' });
-      form.appendChild(campo('Fecha de salida', salida));
+      form.appendChild(campo(T('Fecha de salida'), salida));
     }
 
     var imagen = null;
     if (tipo === 'disco') {
       imagen = campoImagen({
-        etiqueta: 'Portada', ruta: pub.cartel, vacio: 'Sin portada',
-        elegir: 'Elegir portada', cambiar: 'Cambiar portada',
-        notaCambiar: 'Elige otra imagen solo si quieres cambiar la portada.'
+        etiqueta: T('Portada'), ruta: pub.cartel, vacio: T('Sin portada'),
+        elegir: T('Elegir portada'), cambiar: T('Cambiar portada'),
+        notaCambiar: T('Elige otra imagen solo si quieres cambiar la portada.')
       });
       form.appendChild(imagen.nodo);
     }
@@ -1277,28 +1287,28 @@
     var max = tipo === 'noticia' ? Novedades.MAX_TEXTO_NOTICIA : Novedades.MAX_TEXTO_CORTO;
     var texto = areaTexto(pub.texto, {
       maxlength: String(max), rows: tipo === 'noticia' ? '6' : '3',
-      placeholder: tipo === 'noticia' ? 'Cuenta la noticia' : 'Unas líneas, si quieres'
+      placeholder: tipo === 'noticia' ? T('Cuenta la noticia') : T('Unas líneas, si quieres')
     });
-    var cajaTexto = campo(tipo === 'noticia' ? 'Texto' : 'Texto (opcional)', texto);
+    var cajaTexto = campo(tipo === 'noticia' ? T('Texto') : T('Texto (opcional)'), texto);
     cajaTexto.appendChild(contador(texto, max));
 
     if (tipo === 'noticia') {
       form.appendChild(cajaTexto);
       imagen = campoImagen({
-        etiqueta: 'Imagen (opcional)', ruta: pub.cartel, vacio: 'Sin imagen',
-        elegir: 'Elegir imagen', cambiar: 'Cambiar imagen',
-        notaCambiar: 'Puedes cambiarla o quitarla.', opcional: true
+        etiqueta: T('Imagen (opcional)'), ruta: pub.cartel, vacio: T('Sin imagen'),
+        elegir: T('Elegir imagen'), cambiar: T('Cambiar imagen'),
+        notaCambiar: T('Puedes cambiarla o quitarla.'), opcional: true
       });
       form.appendChild(imagen.nodo);
     }
 
     // Enlace, con aviso al momento si no vale (por ejemplo, de una red social).
     var enlace = entrada('url', pub.enlace, { inputmode: 'url', autocomplete: 'off', placeholder: 'https://…' });
-    var etiquetas = { disco: 'Dónde escucharlo', video: 'Enlace de YouTube o Vimeo', noticia: 'Enlace (opcional)' };
+    var etiquetas = { disco: T('Dónde escucharlo'), video: T('Enlace de YouTube o Vimeo'), noticia: T('Enlace (opcional)') };
     var notasEnlace = {
-      disco: 'Bandcamp, Spotify, Apple Music, YouTube o vuestra web.',
-      video: 'Si es de YouTube, la miniatura sale sola.',
-      noticia: 'Vuestra web o donde esté la noticia. Nada de redes sociales.'
+      disco: T('Bandcamp, Spotify, Apple Music, YouTube o vuestra web.'),
+      video: T('Si es de YouTube, la miniatura sale sola.'),
+      noticia: T('Vuestra web o donde esté la noticia. Nada de redes sociales.')
     };
     var cajaEnlace = campo(etiquetas[tipo], enlace);
     var notaEnlace = crear('span', 'campo-nota', notasEnlace[tipo]);
@@ -1327,11 +1337,11 @@
         if (v && v.miniatura) {
           var img = document.createElement('img');
           img.src = v.miniatura;
-          img.alt = 'Miniatura del vídeo';
+          img.alt = T('Miniatura del vídeo');
           img.referrerPolicy = 'no-referrer';
           miniatura.appendChild(img);
         } else if (v) {
-          miniatura.appendChild(crear('span', 'miniatura-vimeo', titulo.value.trim() || 'Vídeo de Vimeo'));
+          miniatura.appendChild(crear('span', 'miniatura-vimeo', titulo.value.trim() || T('Vídeo de Vimeo')));
         }
       }
     }
@@ -1348,10 +1358,10 @@
     aviso.hidden = true;
     form.appendChild(aviso);
 
-    var guardar = crear('button', 'boton boton-ancho', editando ? 'Guardar cambios' : 'Publicar');
+    var guardar = crear('button', 'boton boton-ancho', editando ? T('Guardar cambios') : T('Publicar'));
     guardar.type = 'submit';
     form.appendChild(guardar);
-    var cancelar = crear('a', 'boton-texto cancelar', 'Cancelar');
+    var cancelar = crear('a', 'boton-texto cancelar', T('Cancelar'));
     cancelar.href = '#/panel';
     form.appendChild(cancelar);
 
@@ -1359,12 +1369,12 @@
       e.preventDefault();
       var valor = valorEnlace();
       var t = texto.value.trim();
-      if (!grupo.value) return mensaje(aviso, 'Elige el grupo.', 'error');
-      if (!titulo.value.trim()) return mensaje(aviso, 'Falta el título.', 'error');
-      if (tipo === 'disco' && !salida.value) return mensaje(aviso, 'Falta la fecha de salida.', 'error');
-      if (tipo === 'disco' && !imagen.tiene()) return mensaje(aviso, 'Falta la portada.', 'error');
-      if (tipo === 'noticia' && !t) return mensaje(aviso, 'Falta el texto de la noticia.', 'error');
-      if (t.length > max) return mensaje(aviso, 'El texto es demasiado largo: como mucho, ' + max + ' caracteres.', 'error');
+      if (!grupo.value) return mensaje(aviso, T('Elige el grupo.'), 'error');
+      if (!titulo.value.trim()) return mensaje(aviso, T('Falta el título.'), 'error');
+      if (tipo === 'disco' && !salida.value) return mensaje(aviso, T('Falta la fecha de salida.'), 'error');
+      if (tipo === 'disco' && !imagen.tiene()) return mensaje(aviso, T('Falta la portada.'), 'error');
+      if (tipo === 'noticia' && !t) return mensaje(aviso, T('Falta el texto de la noticia.'), 'error');
+      if (t.length > max) return mensaje(aviso, T('El texto es demasiado largo: como mucho, {max} caracteres.', { max: max }), 'error');
       var r = revisarEnlace(valor, tipo);
       if (r.error) {
         revisarAlEscribir();
@@ -1372,7 +1382,7 @@
       }
 
       guardar.disabled = true;
-      mensaje(aviso, imagen && imagen.nueva() ? 'Subiendo imagen y guardando…' : 'Guardando…');
+      mensaje(aviso, imagen && imagen.nueva() ? T('Subiendo imagen y guardando…') : T('Guardando…'));
       Nube.guardar({
         id: pub.id,
         grupo_id: grupo.value,
@@ -1386,7 +1396,7 @@
         cartelNuevo: imagen ? imagen.nueva() : null,
         quitarCartel: imagen ? imagen.quitada() : false
       }).then(function () {
-        avisoPanel = editando ? 'Cambios guardados.' : 'Publicado.';
+        avisoPanel = editando ? T('Cambios guardados.') : T('Publicado.');
         location.hash = '#/panel';
       }, function (err) {
         guardar.disabled = false;
@@ -1583,13 +1593,13 @@
       // abierta, aunque el panel se vuelva a pintar.
       if (!(cuenta.id in vistoAlEntrar)) vistoAlEntrar[cuenta.id] = leerVisto(cuenta);
       var visto = vistoAlEntrar[cuenta.id];
-      caja.appendChild(crear('p', 'etiqueta-seccion', 'Novedades de Backline'));
+      caja.appendChild(crear('p', 'etiqueta-seccion', T('Novedades de Backline')));
       lista.forEach(function (c) {
         var nuevo = !visto || c.creado > visto;
         var art = crear('article', 'comunicado' + (nuevo ? ' nuevo' : ''));
         var cab = crear('div', 'comunicado-cabecera');
         cab.appendChild(crear('h3', 'comunicado-titulo', c.titulo));
-        if (nuevo) cab.appendChild(crear('span', 'comunicado-nuevo', 'Nuevo'));
+        if (nuevo) cab.appendChild(crear('span', 'comunicado-nuevo', T('Nuevo')));
         art.appendChild(cab);
         art.appendChild(crear('p', 'comunicado-texto', c.texto));
         art.appendChild(crear('p', 'comunicado-fecha', fechaHora(c.creado)));
@@ -1796,25 +1806,25 @@
 
   // ---------- ¿Es tu grupo? (gestionar o retirar la ficha) ----------
 
-  var CASILLA = 'Formo parte del grupo o lo represento, tengo derecho a publicar lo que suba (por ejemplo, los carteles) y acepto las condiciones de uso';
+  var CASILLA = T('Formo parte del grupo o lo represento, tengo derecho a publicar lo que suba (por ejemplo, los carteles) y acepto las condiciones de uso');
 
   function pintarGestionar(contenedor, grupo, alVolver) {
     contenedor.textContent = '';
     contenedor.className = 'gestionar' + (grupo ? ' ' + grupo._acento : '');
-    contenedor.appendChild(boton('← ' + (grupo ? grupo.nombre : 'Explorar'), 'volver', alVolver));
+    contenedor.appendChild(boton('← ' + (grupo ? grupo.nombre : T('Explorar')), 'volver', alVolver));
     if (!grupo) {
-      contenedor.appendChild(crear('p', 'aviso', 'No encontramos este grupo.'));
+      contenedor.appendChild(crear('p', 'aviso', T('No encontramos este grupo.')));
       return;
     }
-    titular(contenedor, '¿Es tu grupo?', grupo.nombre);
+    titular(contenedor, T('¿Es tu grupo?'), grupo.nombre);
     var cuerpo = crear('div', 'formulario');
     contenedor.appendChild(cuerpo);
 
     if (!Nube.disponible) {
-      cuerpo.appendChild(crear('p', 'aviso', 'No se ha podido conectar. Revisa la conexión y vuelve a intentarlo.'));
+      cuerpo.appendChild(crear('p', 'aviso', T('No se ha podido conectar. Revisa la conexión y vuelve a intentarlo.')));
       return;
     }
-    cuerpo.appendChild(crear('p', 'vacio', 'Cargando…'));
+    cuerpo.appendChild(crear('p', 'vacio', T('Cargando…')));
 
     function rehacer() { pintarGestionar(contenedor, grupo, alVolver); }
 
@@ -1823,22 +1833,21 @@
 
       // Sin cuenta: primero, entrar con correo y código.
       if (!cuenta) {
-        cuerpo.appendChild(crear('p', 'formulario-texto', 'Si formas parte de ' + grupo.nombre +
-          ' o lo representas, puedes pedir gestionar su ficha para publicar vosotros mismos sus conciertos, discos, vídeos y noticias. También puedes pedir que se retire.'));
-        cuerpo.appendChild(crear('p', 'formulario-texto', 'Primero, entra con tu correo: te enviaremos un código de 6 cifras. Sin contraseñas.'));
+        cuerpo.appendChild(crear('p', 'formulario-texto', T('Si formas parte de {grupo} o lo representas, puedes pedir gestionar su ficha para publicar vosotros mismos sus conciertos, discos, vídeos y noticias. También puedes pedir que se retire.', { grupo: grupo.nombre })));
+        cuerpo.appendChild(crear('p', 'formulario-texto', T('Primero, entra con tu correo: te enviaremos un código de 6 cifras. Sin contraseñas.')));
         formularioAcceso(cuerpo, rehacer);
         return;
       }
 
       if (cuenta.admin) {
-        cuerpo.appendChild(crear('p', 'formulario-texto', 'Has entrado como administrador: ya puedes publicar en todas las fichas.'));
-        var irPanel = crear('a', 'boton boton-ancho', 'Ir a mi panel');
+        cuerpo.appendChild(crear('p', 'formulario-texto', T('Has entrado como administrador: ya puedes publicar en todas las fichas.')));
+        var irPanel = crear('a', 'boton boton-ancho', T('Ir a mi panel'));
         irPanel.href = '#/panel';
         cuerpo.appendChild(irPanel);
         return;
       }
 
-      cuerpo.appendChild(crear('p', 'vacio', 'Cargando…'));
+      cuerpo.appendChild(crear('p', 'vacio', T('Cargando…')));
       Nube.misSolicitudes(grupo.id).then(function (lista) {
         cuerpo.textContent = '';
         formularioSolicitud(cuerpo, grupo, cuenta, lista, rehacer);
@@ -1865,23 +1874,23 @@
     cuerpo.appendChild(aviso);
 
     if (gestiona) {
-      cuerpo.appendChild(crear('p', 'formulario-texto', 'Ya gestionas esta ficha: puedes publicar sus conciertos, discos, vídeos y noticias desde tu panel.'));
-      var irPanel = crear('a', 'boton boton-ancho', 'Ir a mi panel');
+      cuerpo.appendChild(crear('p', 'formulario-texto', T('Ya gestionas esta ficha: puedes publicar sus conciertos, discos, vídeos y noticias desde tu panel.')));
+      var irPanel = crear('a', 'boton boton-ancho', T('Ir a mi panel'));
       irPanel.href = '#/panel';
       cuerpo.appendChild(irPanel);
     }
 
     // Estado de lo que ya ha pedido
     if (lista.length) {
-      cuerpo.appendChild(crear('p', 'etiqueta-seccion', 'Tus solicitudes'));
+      cuerpo.appendChild(crear('p', 'etiqueta-seccion', T('Tus solicitudes')));
       var ul = crear('ul', 'mis-solicitudes');
       lista.slice(0, 6).forEach(function (sol) {
         var li = crear('li', 'mi-solicitud');
         var texto = crear('div', 'mi-solicitud-texto');
-        texto.appendChild(crear('span', 'mi-solicitud-tipo', sol.tipo === 'retirar' ? 'Retirar la ficha' : 'Gestionar la ficha'));
-        texto.appendChild(crear('span', 'mi-solicitud-fecha', 'Enviada el ' + fechaHora(sol.creado)));
+        texto.appendChild(crear('span', 'mi-solicitud-tipo', sol.tipo === 'retirar' ? T('Retirar la ficha') : T('Gestionar la ficha')));
+        texto.appendChild(crear('span', 'mi-solicitud-fecha', T('Enviada el {fecha}', { fecha: fechaHora(sol.creado) })));
         if (sol === ultima.gestionar && sol.estado === 'aprobada' && !gestiona) {
-          texto.appendChild(crear('span', 'mi-solicitud-fecha', 'Ya no figuras como miembro. Puedes volver a pedirlo.'));
+          texto.appendChild(crear('span', 'mi-solicitud-fecha', T('Ya no figuras como miembro. Puedes volver a pedirlo.')));
         }
         li.appendChild(texto);
         li.appendChild(etiquetaEstado(sol.estado));
@@ -1889,10 +1898,10 @@
       });
       cuerpo.appendChild(ul);
       if (pendienteGestionar || pendienteRetirar) {
-        cuerpo.appendChild(crear('p', 'campo-nota', 'Revisamos cada solicitud a mano. Vuelve aquí para ver cómo va.'));
+        cuerpo.appendChild(crear('p', 'campo-nota', T('Revisamos cada solicitud a mano. Vuelve aquí para ver cómo va.')));
       }
       if (pendienteGestionar) {
-        cuerpo.appendChild(crear('p', 'campo-nota', 'Si activas los avisos en Mis grupos, en este móvil y sin salir de tu cuenta, te avisaremos en cuanto la aprobemos.'));
+        cuerpo.appendChild(crear('p', 'campo-nota', T('Si activas los avisos en Mis grupos, en este móvil y sin salir de tu cuenta, te avisaremos en cuanto la aprobemos.')));
       }
     }
 
@@ -1903,17 +1912,17 @@
     var form = crear('form', 'formulario');
     form.noValidate = true;
     if (puedeGestionar) {
-      form.appendChild(crear('p', 'etiqueta-seccion', 'Solicitar gestionar esta ficha'));
-      form.appendChild(crear('p', 'formulario-texto', 'Si lo aprobamos, podrás publicar los conciertos, giras, discos, vídeos y noticias de ' + grupo.nombre + '. Puede haber varias personas por grupo.'));
+      form.appendChild(crear('p', 'etiqueta-seccion', T('Solicitar gestionar esta ficha')));
+      form.appendChild(crear('p', 'formulario-texto', T('Si lo aprobamos, podrás publicar los conciertos, giras, discos, vídeos y noticias de {grupo}. Puede haber varias personas por grupo.', { grupo: grupo.nombre })));
     } else {
-      form.appendChild(crear('p', 'etiqueta-seccion', 'Tus datos'));
+      form.appendChild(crear('p', 'etiqueta-seccion', T('Tus datos')));
     }
     var nombre = entrada('text', previa.nombre || '', { maxlength: '120', autocomplete: 'name', required: '' });
-    var papel = entrada('text', previa.papel || '', { maxlength: '120', autocomplete: 'off', placeholder: 'Ej.: guitarrista, mánager, sello', required: '' });
-    var texto = areaTexto('', { maxlength: '2000', rows: '4', placeholder: 'Cualquier cosa que nos ayude a comprobarlo' });
-    form.appendChild(campo('Tu nombre', nombre));
-    form.appendChild(campo('Tu papel en el grupo', papel));
-    form.appendChild(campo('Mensaje (opcional)', texto));
+    var papel = entrada('text', previa.papel || '', { maxlength: '120', autocomplete: 'off', placeholder: T('Ej.: guitarrista, mánager, sello'), required: '' });
+    var texto = areaTexto('', { maxlength: '2000', rows: '4', placeholder: T('Cualquier cosa que nos ayude a comprobarlo') });
+    form.appendChild(campo(T('Tu nombre'), nombre));
+    form.appendChild(campo(T('Tu papel en el grupo'), papel));
+    form.appendChild(campo(T('Mensaje (opcional)'), texto));
 
     var casilla = entrada('checkbox', null, {});
     if (puedeGestionar) {
@@ -1922,11 +1931,11 @@
       etiqueta.appendChild(crear('span', null, CASILLA));
       form.appendChild(etiqueta);
       var verCondiciones = crear('p', 'campo-nota');
-      var enlaceCond = crear('a', null, 'Leer las condiciones de uso');
-      enlaceCond.href = 'condiciones.html';
+      var enlaceCond = crear('a', null, T('Leer las condiciones de uso'));
+      enlaceCond.href = T('condiciones.html');
       verCondiciones.appendChild(enlaceCond);
       form.appendChild(verCondiciones);
-      var pedir = crear('button', 'boton boton-ancho', 'Solicitar gestionar esta ficha');
+      var pedir = crear('button', 'boton boton-ancho', T('Solicitar gestionar esta ficha'));
       pedir.type = 'submit';
       form.appendChild(pedir);
     }
@@ -1948,9 +1957,9 @@
     }
 
     function validar(d) {
-      if (!d.nombre) return 'Falta tu nombre.';
-      if (!d.papel) return 'Falta tu papel en el grupo.';
-      if (d.tipo === 'gestionar' && !d.acepta) return 'Para gestionar la ficha tienes que marcar la casilla.';
+      if (!d.nombre) return T('Falta tu nombre.');
+      if (!d.papel) return T('Falta tu papel en el grupo.');
+      if (d.tipo === 'gestionar' && !d.acepta) return T('Para gestionar la ficha tienes que marcar la casilla.');
       return '';
     }
 
@@ -1963,13 +1972,13 @@
         mensaje(caja, fallo, 'error');
         return;
       }
-      if (tipo === 'retirar' && !confirm('¿Pedir que se retire la ficha de ' + grupo.nombre + '? La revisaremos antes de quitarla.')) return;
+      if (tipo === 'retirar' && !confirm(T('¿Pedir que se retire la ficha de {grupo}? La revisaremos antes de quitarla.', { grupo: grupo.nombre }))) return;
       botonPulsado.disabled = true;
-      mensaje(caja, 'Enviando…');
+      mensaje(caja, T('Enviando…'));
       Nube.solicitar(d).then(function () {
         avisoGestionar = tipo === 'retirar'
-          ? 'Petición enviada. La revisaremos lo antes posible.'
-          : 'Solicitud enviada. La revisaremos lo antes posible.';
+          ? T('Petición enviada. La revisaremos lo antes posible.')
+          : T('Solicitud enviada. La revisaremos lo antes posible.');
         rehacer();
       }, function (err) {
         botonPulsado.disabled = false;
@@ -1986,11 +1995,11 @@
     // Retirar la ficha, en la misma pantalla
     if (puedeRetirar) {
       var retirar = crear('div', 'retirar-ficha');
-      retirar.appendChild(crear('p', 'etiqueta-seccion', 'Retirar la ficha'));
-      retirar.appendChild(crear('p', 'formulario-texto', 'Si preferís que ' + grupo.nombre + ' no aparezca en Backline, pídelo aquí. Usaremos tu nombre, tu papel y el mensaje de arriba.'));
+      retirar.appendChild(crear('p', 'etiqueta-seccion', T('Retirar la ficha')));
+      retirar.appendChild(crear('p', 'formulario-texto', T('Si preferís que {grupo} no aparezca en Backline, pídelo aquí. Usaremos tu nombre, tu papel y el mensaje de arriba.', { grupo: grupo.nombre })));
       var avisoRetirar = crear('p', 'mensaje');
       avisoRetirar.hidden = true;
-      var pedirRetirar = boton('Pedir que se retire la ficha', 'boton-secundario boton-ancho peligro', function () {
+      var pedirRetirar = boton(T('Pedir que se retire la ficha'), 'boton-secundario boton-ancho peligro', function () {
         enviar('retirar', pedirRetirar, avisoRetirar);
       });
       retirar.appendChild(pedirRetirar);
@@ -2001,8 +2010,8 @@
 
     function salirAbajo() {
       var pie = crear('div', 'gestionar-pie');
-      pie.appendChild(crear('span', 'campo-nota', 'Has entrado como ' + cuenta.correo + '.'));
-      pie.appendChild(boton('Salir', 'boton-texto', function () { Nube.salir().then(rehacer); }));
+      pie.appendChild(crear('span', 'campo-nota', T('Has entrado como {correo}.', { correo: cuenta.correo })));
+      pie.appendChild(boton(T('Salir'), 'boton-texto', function () { Nube.salir().then(rehacer); }));
       cuerpo.appendChild(pie);
     }
   }
