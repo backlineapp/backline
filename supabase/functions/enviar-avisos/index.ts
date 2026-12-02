@@ -23,15 +23,64 @@
 //      "Backline · Denuncia en Dry River" (avisos_preparar_denuncias).
 //   9. Borra los móviles que ya no aceptan avisos.
 //
+// Idioma: cada aviso de un grupo va en el idioma de su país (los de
+// grupos.json en español; los de grupos-pt.json en portugués de Portugal).
+// Lo que recibe el administrador (solicitudes y denuncias) va siempre en
+// español, y los comunicados, tal y como los escribe el administrador.
+//
 // Se pega entero en el editor de funciones de Supabase. No necesita nada más.
 // Secretos que usa (Edge Functions > Secrets), NUNCA en el repositorio:
 //   VAPID_PUBLICA, VAPID_PRIVADA, CLAVE_TAREAS
 // y los que Supabase pone solo: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 
 const APP = "https://backlineapp.github.io/backline/";
-const GRUPOS_JSON = APP + "grupos.json";
-const ESPANA = "España";
-const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+// Una lista de grupos por país, con su idioma y el país que es "casa".
+const PAISES: { archivo: string; idioma: Idioma }[] = [
+  { archivo: "grupos.json", idioma: "es" },
+  { archivo: "grupos-pt.json", idioma: "pt" },
+];
+type Idioma = "es" | "pt";
+
+// Textos de los avisos de los grupos, por idioma.
+const TX = {
+  es: {
+    casa: "España",
+    meses: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+    y: " y ",
+    nuevoSingle: "Nuevo single", nuevoDisco: "Nuevo disco", sale: (d: string) => `Sale el ${d}.`,
+    escucharlo: "Toca para escucharlo.", nuevoVideo: "Nuevo vídeo", verlo: "Toca para verlo.", leerla: "Toca para leerla.",
+    nuevaGira: (n: number) => `Nueva gira: ${n} ${n === 1 ? "fecha" : "fechas"}`, verFechas: "Toca para ver las fechas.",
+    conciertoEn: (l: string, d: string) => `Concierto en ${l}, ${d}`,
+    girasNuevas: (n: number) => n === 1 ? "nueva gira" : `${n} giras nuevas`,
+    conciertosNuevos: (n: number) => n === 1 ? "1 concierto nuevo" : `${n} conciertos nuevos`,
+    novedades: "Novedades", verTodo: "Toca para verlo todo.",
+    cuentas: { disco: ["disco", "discos"], single: ["single", "singles"], gira: ["gira", "giras"], concierto: ["concierto", "conciertos"], video: ["vídeo", "vídeos"], noticia: ["noticia", "noticias"] },
+    aprobada: (n: string) => `Backline · Ya gestionáis la ficha de ${n}`,
+    aprobadaTexto: "Ya podéis publicar conciertos, discos, vídeos y noticias. Toca para ir a tu panel.",
+    paises: {} as Record<string, string>,
+  },
+  pt: {
+    casa: "Portugal",
+    meses: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    y: " e ",
+    nuevoSingle: "Novo single", nuevoDisco: "Novo disco", sale: (d: string) => `Sai a ${d}.`,
+    escucharlo: "Toca para ouvir.", nuevoVideo: "Novo vídeo", verlo: "Toca para ver.", leerla: "Toca para ler.",
+    nuevaGira: (n: number) => `Nova digressão: ${n} ${n === 1 ? "data" : "datas"}`, verFechas: "Toca para ver as datas.",
+    conciertoEn: (l: string, d: string) => `Concerto em ${l}, ${d}`,
+    girasNuevas: (n: number) => n === 1 ? "nova digressão" : `${n} digressões novas`,
+    conciertosNuevos: (n: number) => n === 1 ? "1 concerto novo" : `${n} concertos novos`,
+    novedades: "Novidades", verTodo: "Toca para ver tudo.",
+    cuentas: { disco: ["disco", "discos"], single: ["single", "singles"], gira: ["digressão", "digressões"], concierto: ["concerto", "concertos"], video: ["vídeo", "vídeos"], noticia: ["notícia", "notícias"] },
+    aprobada: (n: string) => `Backline · Já gerem a página de ${n}`,
+    aprobadaTexto: "Já podem publicar concertos, discos, vídeos e notícias. Toca para ir ao vosso painel.",
+    // Los países se guardan en español; en los avisos en portugués se escriben así.
+    paises: {
+      "España": "Espanha", "Alemania": "Alemanha", "Austria": "Áustria", "Eslovenia": "Eslovénia", "Finlandia": "Finlândia",
+      "Francia": "França", "Grecia": "Grécia", "Islandia": "Islândia", "Italia": "Itália", "Países Bajos": "Países Baixos",
+      "Polonia": "Polónia", "Suecia": "Suécia", "Suiza": "Suíça",
+    } as Record<string, string>,
+  },
+};
 // Si un móvil está apagado, el aviso le espera hasta 1 día.
 const CADUCIDAD_SEGUNDOS = 24 * 3600;
 // Avisos que se envían a la vez.
@@ -56,7 +105,7 @@ type Comunicado = { id: string; titulo: string; texto: string };
 type LoteComunicados = { comunicados: Comunicado[]; suscripciones: Suscripcion[] };
 type Denuncia = { id: string; grupo_id: string; motivo: string };
 type LoteDenuncias = { denuncias: Denuncia[]; suscripciones: Suscripcion[] };
-export type Aviso = { titulo: string; texto: string; ruta: string; etiqueta: string };
+export type Aviso = { titulo: string; texto: string; ruta: string; etiqueta: string; idioma?: string };
 
 // ---------- Utilidades de bytes ----------
 
@@ -183,14 +232,16 @@ export async function enviarUno(sus: Suscripcion, aviso: Aviso, publica: string,
 
 // ---------- Texto de los avisos ----------
 
-// "2026-11-14" -> "14 nov"
-function diaCorto(fecha: string): string {
+// "2026-11-14" -> "14 nov" (en portugués, "14 nov"; "2026-12-05" -> "5 dez")
+function diaCorto(fecha: string, idioma: Idioma = "es"): string {
   const [, m, d] = fecha.split("-").map(Number);
-  return `${d} ${MESES[m - 1]}`;
+  return `${d} ${TX[idioma].meses[m - 1]}`;
 }
 
-function lugar(f: Fecha): string {
-  return f.pais && f.pais !== ESPANA ? `${f.ciudad} (${f.pais})` : f.ciudad;
+// La ciudad y, si el concierto es fuera del país del grupo, el país entre paréntesis.
+function lugar(f: Fecha, idioma: Idioma = "es"): string {
+  const t = TX[idioma];
+  return f.pais && f.pais !== t.casa ? `${f.ciudad} (${t.paises[f.pais] || f.pais})` : f.ciudad;
 }
 
 function mayuscula(t: string): string {
@@ -209,54 +260,58 @@ function extracto(texto: string | null | undefined, largo = 120): string {
   return t.length > largo ? t.slice(0, largo - 1).trimEnd() + "…" : t;
 }
 
-// "a", "a y b", "a, b y c"
-function enumerar(partes: string[]): string {
-  return partes.length < 2 ? partes.join("") : partes.slice(0, -1).join(", ") + " y " + partes[partes.length - 1];
+// "a", "a y b", "a, b y c" (en portugués, "a e b")
+function enumerar(partes: string[], idioma: Idioma = "es"): string {
+  return partes.length < 2 ? partes.join("") : partes.slice(0, -1).join(", ") + TX[idioma].y + partes[partes.length - 1];
 }
 
 // Disco, vídeo o noticia: un aviso que abre esa publicación en la app.
-function avisoNovedad(nombre: string, p: Publicacion, etiqueta: string): Aviso {
+function avisoNovedad(nombre: string, p: Publicacion, etiqueta: string, idioma: Idioma): Aviso {
+  const t = TX[idioma];
   const ruta = "#/novedad/" + p.id;
   const titulo = p.titulo || "";
   if (p.tipo === "disco") {
-    const que = p.formato === "single" ? "Nuevo single" : "Nuevo disco";
+    const que = p.formato === "single" ? t.nuevoSingle : t.nuevoDisco;
     const saldra = p.salida && p.salida > hoyMadrid();
     return {
       titulo: `${nombre} · ${que}: ${titulo}`,
-      texto: saldra ? `Sale el ${diaCorto(p.salida as string)}.` : extracto(p.texto) || "Toca para escucharlo.",
+      texto: saldra ? t.sale(diaCorto(p.salida as string, idioma)) : extracto(p.texto) || t.escucharlo,
       ruta,
       etiqueta,
+      idioma,
     };
   }
   if (p.tipo === "video") {
-    return { titulo: `${nombre} · Nuevo vídeo: ${titulo}`, texto: extracto(p.texto) || "Toca para verlo.", ruta, etiqueta };
+    return { titulo: `${nombre} · ${t.nuevoVideo}: ${titulo}`, texto: extracto(p.texto) || t.verlo, ruta, etiqueta, idioma };
   }
-  return { titulo: `${nombre} · ${titulo}`, texto: extracto(p.texto) || "Toca para leerla.", ruta, etiqueta };
+  return { titulo: `${nombre} · ${titulo}`, texto: extracto(p.texto) || t.leerla, ruta, etiqueta, idioma };
 }
 
 const NOVEDADES = ["disco", "video", "noticia"];
 
-export function componer(nombre: string, grupoId: string, pubs: Publicacion[]): Aviso {
+export function componer(nombre: string, grupoId: string, pubs: Publicacion[], idioma: Idioma = "es"): Aviso {
+  const t = TX[idioma];
   const etiqueta = "grupo-" + grupoId;
-  if (pubs.length === 1 && NOVEDADES.includes(pubs[0].tipo)) return avisoNovedad(nombre, pubs[0], etiqueta);
+  if (pubs.length === 1 && NOVEDADES.includes(pubs[0].tipo)) return avisoNovedad(nombre, pubs[0], etiqueta, idioma);
   if (pubs.length === 1) {
     const p = pubs[0];
     const fechas = p.fechas || [];
     const primera = fechas[0];
     if (p.tipo === "gira") {
-      const n = fechas.length;
       return {
-        titulo: `${nombre} · Nueva gira: ${n} ${n === 1 ? "fecha" : "fechas"}`,
-        texto: p.titulo || "Toca para ver las fechas.",
+        titulo: `${nombre} · ${t.nuevaGira(fechas.length)}`,
+        texto: p.titulo || t.verFechas,
         ruta: "#/concierto/" + primera.id,
         etiqueta,
+        idioma,
       };
     }
     return {
-      titulo: `${nombre} · Concierto en ${lugar(primera)}, ${diaCorto(primera.fecha)}`,
+      titulo: `${nombre} · ${t.conciertoEn(lugar(primera, idioma), diaCorto(primera.fecha, idioma))}`,
       texto: primera.sala,
       ruta: "#/concierto/" + primera.id,
       etiqueta,
+      idioma,
     };
   }
   // Varias cosas a la vez: un solo aviso que lleva a la ficha del grupo.
@@ -270,31 +325,33 @@ export function componer(nombre: string, grupoId: string, pubs: Publicacion[]): 
   const soloFechas = giras + conciertos === pubs.length;
   if (soloFechas) {
     const partes: string[] = [];
-    if (giras) partes.push(giras === 1 ? "nueva gira" : `${giras} giras nuevas`);
-    if (conciertos) partes.push(conciertos === 1 ? "1 concierto nuevo" : `${conciertos} conciertos nuevos`);
+    if (giras) partes.push(t.girasNuevas(giras));
+    if (conciertos) partes.push(t.conciertosNuevos(conciertos));
     return {
-      titulo: `${nombre} · ${mayuscula(enumerar(partes))}`,
-      texto: "Toca para ver las fechas.",
+      titulo: `${nombre} · ${mayuscula(enumerar(partes, idioma))}`,
+      texto: t.verFechas,
       ruta: "#/grupo/" + grupoId,
       etiqueta,
+      idioma,
     };
   }
   // "Dry River · Novedades: disco, 2 conciertos y vídeo"
   const partes: string[] = [];
-  const contar = (n: number, una: string, varias: string) => {
+  const contar = (n: number, [una, varias]: string[]) => {
     if (n) partes.push(n === 1 ? una : `${n} ${varias}`);
   };
-  contar(discos, "disco", "discos");
-  contar(singles, "single", "singles");
-  contar(giras, "gira", "giras");
-  contar(conciertos, "concierto", "conciertos");
-  contar(videos, "vídeo", "vídeos");
-  contar(noticias, "noticia", "noticias");
+  contar(discos, t.cuentas.disco);
+  contar(singles, t.cuentas.single);
+  contar(giras, t.cuentas.gira);
+  contar(conciertos, t.cuentas.concierto);
+  contar(videos, t.cuentas.video);
+  contar(noticias, t.cuentas.noticia);
   return {
-    titulo: `${nombre} · Novedades: ${enumerar(partes)}`,
-    texto: "Toca para verlo todo.",
+    titulo: `${nombre} · ${t.novedades}: ${enumerar(partes, idioma)}`,
+    texto: t.verTodo,
     ruta: "#/grupo/" + grupoId,
     etiqueta,
+    idioma,
   };
 }
 
@@ -311,12 +368,13 @@ export function componerSolicitud(nombre: string, s: Solicitud): Aviso {
 }
 
 // Solicitud aprobada: un aviso para quien la pidió, que abre su panel.
-export function componerAprobacion(nombre: string, a: Aprobacion): Aviso {
+export function componerAprobacion(nombre: string, a: Aprobacion, idioma: Idioma = "es"): Aviso {
   return {
-    titulo: `Backline · Ya gestionáis la ficha de ${nombre}`,
-    texto: "Ya podéis publicar conciertos, discos, vídeos y noticias. Toca para ir a tu panel.",
+    titulo: TX[idioma].aprobada(nombre),
+    texto: TX[idioma].aprobadaTexto,
     ruta: "#/panel",
     etiqueta: "aprobada-" + a.solicitud_id,
+    idioma,
   };
 }
 
@@ -347,18 +405,20 @@ export function componerDenuncia(nombre: string, d: Denuncia): Aviso {
   };
 }
 
-// Nombres de los grupos, de grupos.json (la misma lista que usa la app).
-async function nombresDeGrupos(): Promise<Record<string, string>> {
-  try {
-    const r = await fetch(GRUPOS_JSON, { headers: { "Cache-Control": "no-cache" } });
-    if (!r.ok) throw new Error(String(r.status));
-    const datos = await r.json();
-    const nombres: Record<string, string> = {};
-    for (const g of datos.grupos || []) nombres[g.id] = g.nombre;
-    return nombres;
-  } catch (_) {
-    return {};
+// Nombre e idioma de cada grupo, de las listas de cada país (las mismas que usa la app).
+async function grupos(): Promise<Record<string, { nombre: string; idioma: Idioma }>> {
+  const todos: Record<string, { nombre: string; idioma: Idioma }> = {};
+  for (const { archivo, idioma } of PAISES) {
+    try {
+      const r = await fetch(APP + archivo, { headers: { "Cache-Control": "no-cache" } });
+      if (!r.ok) throw new Error(String(r.status));
+      const datos = await r.json();
+      for (const g of datos.grupos || []) if (!todos[g.id]) todos[g.id] = { nombre: g.nombre, idioma };
+    } catch (e) {
+      console.warn(`no se ha podido leer ${archivo}:`, e instanceof Error ? e.message : e);
+    }
   }
+  return todos;
 }
 
 function nombrePorDefecto(id: string): string {
@@ -459,21 +519,22 @@ export async function atender(peticion: Request): Promise<Response> {
     return respuesta(resumen);
   }
 
-  const nombres = await nombresDeGrupos();
-  const nombre = (id: string) => nombres[id] || nombrePorDefecto(id);
+  const lista = await grupos();
+  const nombre = (id: string) => lista[id]?.nombre || nombrePorDefecto(id);
+  const idioma = (id: string): Idioma => lista[id]?.idioma || "es";
   const caducados: string[] = [];
   const tareas: (() => Promise<void>)[] = [];
 
   // Cada aviso, a cada uno de sus móviles.
   const encargos: { aviso: Aviso; suscripciones: Suscripcion[] }[] = [];
   for (const lote of lotes) {
-    encargos.push({ aviso: componer(nombre(lote.grupo_id), lote.grupo_id, lote.publicaciones), suscripciones: lote.suscripciones });
+    encargos.push({ aviso: componer(nombre(lote.grupo_id), lote.grupo_id, lote.publicaciones, idioma(lote.grupo_id)), suscripciones: lote.suscripciones });
   }
   for (const s of admin.solicitudes) {
     encargos.push({ aviso: componerSolicitud(nombre(s.grupo_id), s), suscripciones: admin.suscripciones });
   }
   for (const a of aprobaciones) {
-    encargos.push({ aviso: componerAprobacion(nombre(a.grupo_id), a), suscripciones: a.suscripciones });
+    encargos.push({ aviso: componerAprobacion(nombre(a.grupo_id), a, idioma(a.grupo_id)), suscripciones: a.suscripciones });
   }
   for (const c of comunicados.comunicados) {
     encargos.push({ aviso: componerComunicado(c), suscripciones: comunicados.suscripciones });
