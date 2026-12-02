@@ -13539,8 +13539,15 @@
    "youtube": "https://www.youtube.com/channel/UCNYYtA2VqvgWd3-ooawrNNw?sub_confirmation=1",
    "web": "https://medallamusica.com",
    "discografia": "Arquitectura del Caos – Vol. I (2026), Modo Diablo (2026), Música Máquina (2025), Sacrilegio (2025), Mechero (2025), Amigo Mercado ft. Bala (2025), BMW 666 (2024), PUEDE QUE SUCEDA (2024), ESPECTROS DE LA TRISTEZA (2024), DUELO (2023), Doce Espadas / Esperpento (Directo) (2023), Arista Rota (Instrumental) (2022), Esperpento (Single) (2022), Arista Rota (2021), Café Para Todos (Single) (2020), Monopatín (Single) (2020), Medalla (2019), Emblema y Poder (2017)",
-   "portada": "https://f4.bcbits.com/img/a0726078062_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a3424265510_16.jpg",
    "discos": [
+    {
+     "titulo": "En Directo desde el Hangar",
+     "anio": "",
+     "tipo": "disco",
+     "enlace": "https://medalla.bandcamp.com/album/en-directo-desde-el-hangar",
+     "portada": "https://f4.bcbits.com/img/a3424265510_16.jpg"
+    },
     {
      "titulo": "Arquitectura del Caos – Vol. I",
      "anio": "2026",
