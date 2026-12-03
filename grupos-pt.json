@@ -1,7 +1,7 @@
 {
  "pais": "pt",
- "total": 59,
- "actualizado": "2026-12-02",
+ "total": 78,
+ "actualizado": "2026-12-03",
  "grupos": [
   {
    "id": "men-eater",
@@ -2977,6 +2977,1001 @@
      "tipo": "disco",
      "enlace": "https://music.apple.com/pt/album/fjords-ep/1506469099",
      "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/66/ae/6c/66ae6c72-6a7e-f5ba-2e2e-e400dccbacd7/artwork.jpg/600x600bb.jpg"
+    }
+   ]
+  },
+  {
+   "id": "black-pig-meat",
+   "nombre": "Black Pig Meat",
+   "estilos": "Rock progressivo / Jazz de fusão / Psicadelismo",
+   "ciudad": "Coimbra",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://blackpigmeatband.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/2M8mujI7Cpj3PtAgLOouuR",
+   "apple_music": "https://music.apple.com/pt/artist/black-pig-meat/1858079138",
+   "youtube": "",
+   "web": "",
+   "discografia": "Symbiotic Dream (2025)",
+   "portada": "https://f4.bcbits.com/img/a3462775015_16.jpg",
+   "discos": [
+    {
+     "titulo": "Symbiotic Dream",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://blackpigmeatband.bandcamp.com/album/symbiotic-dream",
+     "portada": "https://f4.bcbits.com/img/a3462775015_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "monimo",
+   "nombre": "MONiMO",
+   "estilos": "Rock progressivo / Rock alternativo",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://monnnimo.bandcamp.com",
+   "spotify": "",
+   "apple_music": "https://music.apple.com/pt/artist/monimo/1709168694",
+   "youtube": "https://www.youtube.com/@monnnimo",
+   "web": "",
+   "discografia": "as it seems (2024)",
+   "portada": "https://f4.bcbits.com/img/a1324664978_16.jpg",
+   "discos": [
+    {
+     "titulo": "open lights",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://monnnimo.bandcamp.com/track/open-lights",
+     "portada": "https://f4.bcbits.com/img/a1324664978_16.jpg"
+    },
+    {
+     "titulo": "as it seems",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://monnnimo.bandcamp.com/album/as-it-seems",
+     "portada": "https://f4.bcbits.com/img/a0216515222_16.jpg"
+    },
+    {
+     "titulo": "the swing of sonder",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://monnnimo.bandcamp.com/track/the-swing-of-sonder",
+     "portada": "https://f4.bcbits.com/img/a2477947348_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "needle",
+   "nombre": "Needle",
+   "estilos": "Rock progressivo / Metal progressivo",
+   "ciudad": "Guimarães",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://needleband.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/36HoZcvH4HvNIsB5lZhEib",
+   "apple_music": "https://music.apple.com/pt/artist/needle/1448054572",
+   "youtube": "https://www.youtube.com/@Needleband",
+   "web": "",
+   "discografia": "Fall (2023), Converge (2019)",
+   "portada": "https://f4.bcbits.com/img/a0166208654_16.jpg",
+   "discos": [
+    {
+     "titulo": "Fall",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://needleband.bandcamp.com/album/fall",
+     "portada": "https://f4.bcbits.com/img/a0166208654_16.jpg"
+    },
+    {
+     "titulo": "Castles",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://needleband.bandcamp.com/track/castles",
+     "portada": "https://f4.bcbits.com/img/a4110958293_16.jpg"
+    },
+    {
+     "titulo": "Warden (feat. Telmo Ribeiro and Dan Vesca)",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://needleband.bandcamp.com/track/warden-feat-telmo-ribeiro-and-dan-vesca",
+     "portada": "https://f4.bcbits.com/img/a0245937483_16.jpg"
+    },
+    {
+     "titulo": "The Absconder",
+     "anio": "2020",
+     "tipo": "single",
+     "enlace": "https://needleband.bandcamp.com/track/the-absconder",
+     "portada": "https://f4.bcbits.com/img/a0841041062_16.jpg"
+    },
+    {
+     "titulo": "Converge",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://needleband.bandcamp.com/album/converge",
+     "portada": "https://f4.bcbits.com/img/a0824925075_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "snowman",
+   "nombre": "Snowman",
+   "estilos": "Rock progressivo",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://snowmanprogrock.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7CrlODwdYEezWlZ2unZaY2",
+   "apple_music": "https://music.apple.com/pt/artist/snowman/1457004194",
+   "youtube": "",
+   "web": "",
+   "discografia": "Transient Reality (2024), In a Better Place (2022), Inner Light (2019)",
+   "portada": "https://f4.bcbits.com/img/a2741137625_16.jpg",
+   "discos": [
+    {
+     "titulo": "Another Cigarette",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://snowmanprogrock.bandcamp.com/track/another-cigarette",
+     "portada": "https://f4.bcbits.com/img/a2741137625_16.jpg"
+    },
+    {
+     "titulo": "Hand in Hand (Toda a Palavra é Corpo)",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://snowmanprogrock.bandcamp.com/track/hand-in-hand-toda-a-palavra-corpo",
+     "portada": "https://f4.bcbits.com/img/a1865537032_16.jpg"
+    },
+    {
+     "titulo": "Transient Reality",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://snowmanprogrock.bandcamp.com/album/transient-reality",
+     "portada": "https://f4.bcbits.com/img/a1777699132_16.jpg"
+    },
+    {
+     "titulo": "Blanch",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://snowmanprogrock.bandcamp.com/track/blanch",
+     "portada": "https://f4.bcbits.com/img/a2185480041_16.jpg"
+    },
+    {
+     "titulo": "In a Better Place",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://snowmanprogrock.bandcamp.com/album/in-a-better-place",
+     "portada": "https://f4.bcbits.com/img/a0112499651_16.jpg"
+    },
+    {
+     "titulo": "Inner Light",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://snowmanprogrock.bandcamp.com/album/inner-light",
+     "portada": "https://f4.bcbits.com/img/a0798925675_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "palidos",
+   "nombre": "Pálidos",
+   "estilos": "Rock progressivo / Rock psicadélico",
+   "ciudad": "Setúbal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://palidosbanda.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/1RYxM9mKQWj90NqSLfNrXL",
+   "apple_music": "https://music.apple.com/pt/artist/p%C3%A1lidos/1491861859",
+   "youtube": "",
+   "web": "https://palidos.com/",
+   "discografia": "Ao Vivo na Cine Incrível (2024), Fim do Nada (2021), No Mar de Marte (2020), EPá Lindo (2019)",
+   "portada": "https://f4.bcbits.com/img/a0847293920_16.jpg",
+   "discos": [
+    {
+     "titulo": "Ao Vivo na Cine Incrível",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://palidosbanda.bandcamp.com/album/ao-vivo-na-cine-incr-vel",
+     "portada": "https://f4.bcbits.com/img/a0847293920_16.jpg"
+    },
+    {
+     "titulo": "Doninha",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://palidosbanda.bandcamp.com/track/doninha",
+     "portada": "https://f4.bcbits.com/img/a2958201709_16.jpg"
+    },
+    {
+     "titulo": "Fim do Nada",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://palidosbanda.bandcamp.com/album/fim-do-nada",
+     "portada": "https://f4.bcbits.com/img/a0883522916_16.jpg"
+    },
+    {
+     "titulo": "No Mar de Marte",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://palidosbanda.bandcamp.com/album/no-mar-de-marte",
+     "portada": "https://f4.bcbits.com/img/a2027400111_16.jpg"
+    },
+    {
+     "titulo": "Bolacha (Versão Quarentena) - Remastered",
+     "anio": "2020",
+     "tipo": "single",
+     "enlace": "https://palidosbanda.bandcamp.com/track/bolacha-vers-o-quarentena-remastered",
+     "portada": "https://f4.bcbits.com/img/a0015426344_16.jpg"
+    },
+    {
+     "titulo": "EPá Lindo",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://palidosbanda.bandcamp.com/album/ep-lindo",
+     "portada": "https://f4.bcbits.com/img/a0383869114_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "a-gente",
+   "nombre": "A Gente",
+   "estilos": "Rock progressivo / Jazz",
+   "ciudad": "Setúbal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://agente.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "A Gente (2024)",
+   "portada": "https://f4.bcbits.com/img/a0076121327_16.jpg",
+   "discos": [
+    {
+     "titulo": "A Gente",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://agente.bandcamp.com/album/a-gente",
+     "portada": "https://f4.bcbits.com/img/a0076121327_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "rei-bruxo",
+   "nombre": "Rei Bruxo",
+   "estilos": "Rock progressivo / Rock experimental",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://reibruxo.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/4KTUMJb3ceHPWVTuHSTbAz",
+   "apple_music": "https://music.apple.com/pt/artist/rei-bruxo/1338948702",
+   "youtube": "https://www.youtube.com/@ReiBruxo",
+   "web": "https://www.reibruxo.com",
+   "discografia": "O Quarto Fechado (2025), Gamma Normids (2023), Livestream 2021 (2022)",
+   "portada": "https://f4.bcbits.com/img/a1637549379_16.jpg",
+   "discos": [
+    {
+     "titulo": "O Quarto Fechado",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://reibruxo.bandcamp.com/album/o-quarto-fechado",
+     "portada": "https://f4.bcbits.com/img/a1637549379_16.jpg"
+    },
+    {
+     "titulo": "Gamma Normids",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://reibruxo.bandcamp.com/album/gamma-normids",
+     "portada": "https://f4.bcbits.com/img/a0426324896_16.jpg"
+    },
+    {
+     "titulo": "Lucky sem Pozzo",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/lucky-sem-pozzo",
+     "portada": "https://f4.bcbits.com/img/a3230619668_16.jpg"
+    },
+    {
+     "titulo": "Livestream 2021",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://reibruxo.bandcamp.com/album/livestream-2021",
+     "portada": "https://f4.bcbits.com/img/a2023201150_16.jpg"
+    },
+    {
+     "titulo": "Miragem",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/miragem",
+     "portada": "https://f4.bcbits.com/img/a3069440228_16.jpg"
+    },
+    {
+     "titulo": "Sonho Monstro",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/sonho-monstro",
+     "portada": "https://f4.bcbits.com/img/a4035187512_16.jpg"
+    },
+    {
+     "titulo": "Caverna",
+     "anio": "2020",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/caverna-2",
+     "portada": "https://f4.bcbits.com/img/a4187708356_16.jpg"
+    },
+    {
+     "titulo": "Outra Saída",
+     "anio": "2020",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/outra-sa-da",
+     "portada": "https://f4.bcbits.com/img/a2647892473_16.jpg"
+    },
+    {
+     "titulo": "Osmose",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/osmose",
+     "portada": "https://f4.bcbits.com/img/a0997298588_16.jpg"
+    },
+    {
+     "titulo": "Derrocada",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/derrocada",
+     "portada": "https://f4.bcbits.com/img/a2189830035_16.jpg"
+    },
+    {
+     "titulo": "Cela de Nada",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/cela-de-nada",
+     "portada": "https://f4.bcbits.com/img/a0851971650_16.jpg"
+    },
+    {
+     "titulo": "Ilha dos Amores",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/ilha-dos-amores",
+     "portada": "https://f4.bcbits.com/img/a3288992634_16.jpg"
+    },
+    {
+     "titulo": "Trémulo",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://reibruxo.bandcamp.com/track/tr-mulo",
+     "portada": "https://f4.bcbits.com/img/a3294183734_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "vircator",
+   "nombre": "Vircator",
+   "estilos": "Rock progressivo / Post-rock / Sludge",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://vircator.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7BwabwgnWgpkASfIyTZBE8",
+   "apple_music": "https://music.apple.com/pt/artist/vircator/895757411",
+   "youtube": "",
+   "web": "",
+   "discografia": "Bootstrap Paradox (2023), Arcano (2019), Sar-I-Sang (2017), At the void's edge (2016), Vircator (2014)",
+   "portada": "https://f4.bcbits.com/img/a4117564032_16.jpg",
+   "discos": [
+    {
+     "titulo": "The Brazen Bull",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://vircator.bandcamp.com/track/the-brazen-bull",
+     "portada": "https://f4.bcbits.com/img/a4117564032_16.jpg"
+    },
+    {
+     "titulo": "Bootstrap Paradox",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://vircator.bandcamp.com/album/bootstrap-paradox",
+     "portada": "https://f4.bcbits.com/img/a0812105988_16.jpg"
+    },
+    {
+     "titulo": "Arcano",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://vircator.bandcamp.com/album/arcano-2",
+     "portada": "https://f4.bcbits.com/img/a2285392316_16.jpg"
+    },
+    {
+     "titulo": "Sar-I-Sang",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://vircator.bandcamp.com/album/sar-i-sang-2",
+     "portada": "https://f4.bcbits.com/img/a3820770570_16.jpg"
+    },
+    {
+     "titulo": "Kanagawa",
+     "anio": "2017",
+     "tipo": "single",
+     "enlace": "https://vircator.bandcamp.com/track/kanagawa",
+     "portada": "https://f4.bcbits.com/img/a0919014307_16.jpg"
+    },
+    {
+     "titulo": "At the void's edge",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://vircator.bandcamp.com/album/at-the-voids-edge",
+     "portada": "https://f4.bcbits.com/img/a3253205814_16.jpg"
+    },
+    {
+     "titulo": "Vircator",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://vircator.bandcamp.com/album/vircator",
+     "portada": "https://f4.bcbits.com/img/a1650728292_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "unsafe-space-garden",
+   "nombre": "Unsafe Space Garden",
+   "estilos": "Art rock / Prog pop / Psicadelismo",
+   "ciudad": "Guimarães",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://unsafespacegarden.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0zJQc1EIZ3JSqQajhVPb19",
+   "apple_music": "https://music.apple.com/pt/artist/unsafe-space-garden/1455632976",
+   "youtube": "https://www.youtube.com/@unsafespacegarden",
+   "web": "",
+   "discografia": "O Melhor e o Pior da Música Biológica (2026), WHERE'S THE GROUND? (2023), Bro, You Got Something In Your Eye - A Guided Meditation (2021), Guilty Measures (2020), Bubble Burst (2019)",
+   "portada": "https://f4.bcbits.com/img/a1785956695_16.jpg",
+   "discos": [
+    {
+     "titulo": "O Melhor e o Pior da Música Biológica",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://unsafespacegarden.bandcamp.com/album/o-melhor-e-o-pior-da-m-sica-biol-gica",
+     "portada": "https://f4.bcbits.com/img/a1785956695_16.jpg"
+    },
+    {
+     "titulo": "Mais Uma Voltinha",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://unsafespacegarden.bandcamp.com/track/mais-uma-voltinha-2",
+     "portada": "https://f4.bcbits.com/img/a1576053450_16.jpg"
+    },
+    {
+     "titulo": "FKNKU",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://unsafespacegarden.bandcamp.com/track/fknku",
+     "portada": "https://f4.bcbits.com/img/a3194766186_16.jpg"
+    },
+    {
+     "titulo": "WHERE'S THE GROUND?",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://unsafespacegarden.bandcamp.com/album/wheres-the-ground",
+     "portada": "https://f4.bcbits.com/img/a0619134721_16.jpg"
+    },
+    {
+     "titulo": "TREMENDOUS COMPREHENSION!",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://unsafespacegarden.bandcamp.com/track/tremendous-comprehension",
+     "portada": "https://f4.bcbits.com/img/a2132879917_16.jpg"
+    },
+    {
+     "titulo": "GROWN-UPS!",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://unsafespacegarden.bandcamp.com/track/grown-ups-2",
+     "portada": "https://f4.bcbits.com/img/a3475274178_16.jpg"
+    },
+    {
+     "titulo": "Bro, You Got Something In Your Eye - A Guided Meditation",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://unsafespacegarden.bandcamp.com/album/bro-you-got-something-in-your-eye-a-guided-meditation",
+     "portada": "https://f4.bcbits.com/img/a4096118524_16.jpg"
+    },
+    {
+     "titulo": "Guilty Measures",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://unsafespacegarden.bandcamp.com/album/guilty-measures",
+     "portada": "https://f4.bcbits.com/img/a4130281478_16.jpg"
+    },
+    {
+     "titulo": "Bubble Burst",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://unsafespacegarden.bandcamp.com/album/bubble-burst",
+     "portada": "https://f4.bcbits.com/img/a2457436349_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "misleading",
+   "nombre": "Misleading",
+   "estilos": "Heavy psych / Rock progressivo instrumental",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://heavymisleading.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/02KFnEoYSknbPol7Tb9RBW",
+   "apple_music": "https://music.apple.com/pt/artist/misleading/717517506",
+   "youtube": "https://www.youtube.com/@misleadingstudio",
+   "web": "",
+   "discografia": "Face The Psych (2024), Missing (2022), Misleading (2019)",
+   "portada": "https://f4.bcbits.com/img/a1374512794_16.jpg",
+   "discos": [
+    {
+     "titulo": "Face The Psych",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://heavymisleading.bandcamp.com/album/face-the-psych",
+     "portada": "https://f4.bcbits.com/img/a1374512794_16.jpg"
+    },
+    {
+     "titulo": "Tutte le Nove Vite",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://heavymisleading.bandcamp.com/track/tutte-le-nove-vite",
+     "portada": "https://f4.bcbits.com/img/a0935158443_16.jpg"
+    },
+    {
+     "titulo": "Missing",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://heavymisleading.bandcamp.com/album/missing",
+     "portada": "https://f4.bcbits.com/img/a2576817110_16.jpg"
+    },
+    {
+     "titulo": "Whirlwinded (rehearsal)",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://heavymisleading.bandcamp.com/track/whirlwinded-rehearsal",
+     "portada": "https://f4.bcbits.com/img/a3672517634_16.jpg"
+    },
+    {
+     "titulo": "Misleading",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://heavymisleading.bandcamp.com/album/misleading",
+     "portada": "https://f4.bcbits.com/img/a3654960347_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "urso-bardo",
+   "nombre": "Urso Bardo",
+   "estilos": "Rock progressivo instrumental / Post-rock",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://ursobardo.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/3o8UNpMzTeh4yWJkO8Lqb9",
+   "apple_music": "",
+   "youtube": "https://www.youtube.com/@UrsoBardo",
+   "web": "https://ursobardo.com/",
+   "discografia": "Vida e Morte de D. Antónia (2019), Urso Bardo (2016)",
+   "portada": "https://f4.bcbits.com/img/a0317011643_16.jpg",
+   "discos": [
+    {
+     "titulo": "Vida e Morte de D. Antónia",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://ursobardo.bandcamp.com/album/vida-e-morte-de-d-ant-nia",
+     "portada": "https://f4.bcbits.com/img/a0317011643_16.jpg"
+    },
+    {
+     "titulo": "Urso Bardo",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://ursobardo.bandcamp.com/album/urso-bardo",
+     "portada": "https://f4.bcbits.com/img/a3840950827_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "mostly-nothing",
+   "nombre": "Mostly Nothing",
+   "estilos": "Rock progressivo / Metal progressivo instrumental",
+   "ciudad": "Guimarães",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://mostlynothing.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5UpcPWAQ4C4EgNkIVqXus8",
+   "apple_music": "https://music.apple.com/pt/artist/mostly-nothing/1293218935",
+   "youtube": "",
+   "web": "",
+   "discografia": "Optimistic (2026), The Weight of Us (2025), Somewhere Else (2023), Dark ~ Light (2021), Short Stories (2017)",
+   "portada": "https://f4.bcbits.com/img/a1881523358_16.jpg",
+   "discos": [
+    {
+     "titulo": "Optimistic",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://mostlynothing.bandcamp.com/album/optimistic",
+     "portada": "https://f4.bcbits.com/img/a1881523358_16.jpg"
+    },
+    {
+     "titulo": "The Weight of Us",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://mostlynothing.bandcamp.com/album/the-weight-of-us",
+     "portada": "https://f4.bcbits.com/img/a2799412248_16.jpg"
+    },
+    {
+     "titulo": "Reminiscing",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/reminiscing",
+     "portada": "https://f4.bcbits.com/img/a1661105447_16.jpg"
+    },
+    {
+     "titulo": "Honesty",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/honesty",
+     "portada": "https://f4.bcbits.com/img/a1081917323_16.jpg"
+    },
+    {
+     "titulo": "Mondays",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/mondays",
+     "portada": "https://f4.bcbits.com/img/a2388710469_16.jpg"
+    },
+    {
+     "titulo": "Somewhere Else",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://mostlynothing.bandcamp.com/album/somewhere-else",
+     "portada": "https://f4.bcbits.com/img/a2067581560_16.jpg"
+    },
+    {
+     "titulo": "Into Nonexistence",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/into-nonexistence",
+     "portada": "https://f4.bcbits.com/img/a3308794013_16.jpg"
+    },
+    {
+     "titulo": "Supernova",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/supernova",
+     "portada": "https://f4.bcbits.com/img/a2052830397_16.jpg"
+    },
+    {
+     "titulo": "Dark ~ Light",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://mostlynothing.bandcamp.com/album/dark-light",
+     "portada": "https://f4.bcbits.com/img/a2734800884_16.jpg"
+    },
+    {
+     "titulo": "Melodrama",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/melodrama",
+     "portada": "https://f4.bcbits.com/img/a4090889117_16.jpg"
+    },
+    {
+     "titulo": "157 BPM",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/157-bpm",
+     "portada": "https://f4.bcbits.com/img/a2061560262_16.jpg"
+    },
+    {
+     "titulo": "Buried",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/buried",
+     "portada": "https://f4.bcbits.com/img/a1227063192_16.jpg"
+    },
+    {
+     "titulo": "Ending Beginnings",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://mostlynothing.bandcamp.com/track/ending-beginnings",
+     "portada": "https://f4.bcbits.com/img/a2039568452_16.jpg"
+    },
+    {
+     "titulo": "Short Stories",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://mostlynothing.bandcamp.com/album/short-stories",
+     "portada": "https://f4.bcbits.com/img/a2533271853_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "living-tales",
+   "nombre": "Living Tales",
+   "estilos": "Metal progressivo / Metal sinfónico",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://livingtales.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/6p8F1iGDVm5cSUeOst1I9u",
+   "apple_music": "https://music.apple.com/pt/artist/living-tales/1497767901",
+   "youtube": "https://www.youtube.com/@LivingTales",
+   "web": "http://www.livingtales.net/",
+   "discografia": "HADES (2025), Persephone (2022), Mirror (2020), Delusional Mind (2012)",
+   "portada": "https://f4.bcbits.com/img/a2109594652_16.jpg",
+   "discos": [
+    {
+     "titulo": "HADES",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://livingtales.bandcamp.com/album/hades",
+     "portada": "https://f4.bcbits.com/img/a2109594652_16.jpg"
+    },
+    {
+     "titulo": "Reign",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://livingtales.bandcamp.com/track/reign",
+     "portada": "https://f4.bcbits.com/img/a0842441245_16.jpg"
+    },
+    {
+     "titulo": "Persephone",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://livingtales.bandcamp.com/album/persephone",
+     "portada": "https://f4.bcbits.com/img/a4189499189_16.jpg"
+    },
+    {
+     "titulo": "Immortal",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://livingtales.bandcamp.com/track/immortal-2",
+     "portada": "https://f4.bcbits.com/img/a2733734457_16.jpg"
+    },
+    {
+     "titulo": "Mirror",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://livingtales.bandcamp.com/album/mirror",
+     "portada": "https://f4.bcbits.com/img/a3199212894_16.jpg"
+    },
+    {
+     "titulo": "Delusional Mind",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://livingtales.bandcamp.com/album/delusional-mind",
+     "portada": "https://f4.bcbits.com/img/a0411608347_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "marvelous-talking-machine",
+   "nombre": "Marvelous Talking Machine",
+   "estilos": "Rock progressivo / Hard rock",
+   "ciudad": "Portugal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://marveloustalkingmachine.bandcamp.com",
+   "spotify": "",
+   "apple_music": "https://music.apple.com/pt/artist/marvelous-talking-machine/1482988952",
+   "youtube": "https://www.youtube.com/@marveloustalkingmachine6799",
+   "web": "",
+   "discografia": "Burden (2020)",
+   "portada": "https://f4.bcbits.com/img/a4142386298_16.jpg",
+   "discos": [
+    {
+     "titulo": "Burden",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://marveloustalkingmachine.bandcamp.com/album/burden",
+     "portada": "https://f4.bcbits.com/img/a4142386298_16.jpg"
+    },
+    {
+     "titulo": "Woke up a Ghost",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://marveloustalkingmachine.bandcamp.com/track/woke-up-a-ghost",
+     "portada": "https://f4.bcbits.com/img/a3988503300_16.jpg"
+    },
+    {
+     "titulo": "Winter Came",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://marveloustalkingmachine.bandcamp.com/track/winter-came",
+     "portada": "https://f4.bcbits.com/img/a2098846839_16.jpg"
+    },
+    {
+     "titulo": "Grace Under Fire",
+     "anio": "2019",
+     "tipo": "single",
+     "enlace": "https://marveloustalkingmachine.bandcamp.com/track/grace-under-fire",
+     "portada": "https://f4.bcbits.com/img/a2741091403_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "lamina",
+   "nombre": "LÂMINA",
+   "estilos": "Stoner / Doom / Rock psicadélico",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://laminaofficial.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "Lilith (2017)",
+   "portada": "https://f4.bcbits.com/img/a2184676469_16.jpg",
+   "discos": [
+    {
+     "titulo": "Lilith",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://laminaofficial.bandcamp.com/album/lilith",
+     "portada": "https://f4.bcbits.com/img/a2184676469_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "esfera",
+   "nombre": "ESFERA",
+   "estilos": "Rock progressivo / Rock melódico",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://esferamusic.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0koRDceHyqREehYbSOqS7u",
+   "apple_music": "https://music.apple.com/pt/artist/esfera/432567443",
+   "youtube": "https://www.youtube.com/@ESFERAmusic",
+   "web": "",
+   "discografia": "Plano (2018), All the Colours of Madness (2016)",
+   "portada": "https://f4.bcbits.com/img/a3170120535_16.jpg",
+   "discos": [
+    {
+     "titulo": "Plano",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://esferamusic.bandcamp.com/album/plano",
+     "portada": "https://f4.bcbits.com/img/a3170120535_16.jpg"
+    },
+    {
+     "titulo": "All the Colours of Madness",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://esferamusic.bandcamp.com/album/all-the-colours-of-madness",
+     "portada": "https://f4.bcbits.com/img/a0429384945_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ash-is-a-robot",
+   "nombre": "Ash Is A Robot",
+   "estilos": "Post-hardcore / Rock alternativo",
+   "ciudad": "Setúbal",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://ashisarobot.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "Soneto do Bocage (2016), Self Titled (2013), Karma Never Sleeps (Single) (2013), Ariadne (Single) (2013), Pre-Production (2012)",
+   "portada": "https://f4.bcbits.com/img/a2360344764_16.jpg",
+   "discos": [
+    {
+     "titulo": "Soneto do Bocage",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://ashisarobot.bandcamp.com/album/soneto-do-bocage",
+     "portada": "https://f4.bcbits.com/img/a2360344764_16.jpg"
+    },
+    {
+     "titulo": "Refused Party Program (Refused Cover)",
+     "anio": "2014",
+     "tipo": "single",
+     "enlace": "https://ashisarobot.bandcamp.com/track/refused-party-program-refused-cover",
+     "portada": "https://f4.bcbits.com/img/a1549569292_16.jpg"
+    },
+    {
+     "titulo": "Self Titled",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://ashisarobot.bandcamp.com/album/self-titled",
+     "portada": "https://f4.bcbits.com/img/a0604429158_16.jpg"
+    },
+    {
+     "titulo": "Karma Never Sleeps (Single)",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://ashisarobot.bandcamp.com/album/karma-never-sleeps-single",
+     "portada": "https://f4.bcbits.com/img/a0828338383_16.jpg"
+    },
+    {
+     "titulo": "Ariadne (Single)",
+     "anio": "2013",
+     "tipo": "disco",
+     "enlace": "https://ashisarobot.bandcamp.com/album/ariadne-single",
+     "portada": "https://f4.bcbits.com/img/a4177603069_16.jpg"
+    },
+    {
+     "titulo": "Pre-Production",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://ashisarobot.bandcamp.com/album/pre-production",
+     "portada": ""
+    }
+   ]
+  },
+  {
+   "id": "omie-wise",
+   "nombre": "Omie Wise",
+   "estilos": "Art rock / Folk / Rock progressivo",
+   "ciudad": "Braga",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://omiewise.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/5C9uowPzzWEYHLuHob3uH1",
+   "apple_music": "https://music.apple.com/pt/artist/omie-wise/1215178537",
+   "youtube": "https://www.youtube.com/@omiewise7509",
+   "web": "",
+   "discografia": "Wind and Blue (2021), To Know Thyself (2019), 1808 (2017)",
+   "portada": "https://f4.bcbits.com/img/a3216728638_16.jpg",
+   "discos": [
+    {
+     "titulo": "Wind and Blue",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://omiewise.bandcamp.com/album/wind-and-blue",
+     "portada": "https://f4.bcbits.com/img/a3216728638_16.jpg"
+    },
+    {
+     "titulo": "To Know Thyself",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://omiewise.bandcamp.com/album/to-know-thyself",
+     "portada": "https://f4.bcbits.com/img/a1109159869_16.jpg"
+    },
+    {
+     "titulo": "1808",
+     "anio": "2017",
+     "tipo": "disco",
+     "enlace": "https://omiewise.bandcamp.com/album/1808",
+     "portada": "https://f4.bcbits.com/img/a3564411116_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "shell-from-oceanic",
+   "nombre": "Shell From Oceanic",
+   "estilos": "Post-rock / Jazz de fusão / Rock progressivo instrumental",
+   "ciudad": "Porto",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://shellfromoceanic.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/4sY8cQAqAsemCIgSTXHmkc",
+   "apple_music": "https://music.apple.com/pt/artist/shell-from-oceanic/966578237",
+   "youtube": "",
+   "web": "",
+   "discografia": "How to Let Go (2018), Ambivalence (2014)",
+   "portada": "https://f4.bcbits.com/img/a2882358696_16.jpg",
+   "discos": [
+    {
+     "titulo": "How to Let Go",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://shellfromoceanic.bandcamp.com/album/how-to-let-go",
+     "portada": "https://f4.bcbits.com/img/a2882358696_16.jpg"
+    },
+    {
+     "titulo": "Ambivalence",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://shellfromoceanic.bandcamp.com/album/ambivalence",
+     "portada": "https://f4.bcbits.com/img/a0448215778_16.jpg"
     }
    ]
   }
