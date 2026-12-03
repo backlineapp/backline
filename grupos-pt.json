@@ -1625,8 +1625,15 @@
    "youtube": "https://www.youtube.com/@apotheus",
    "web": "https://apotheus.net",
    "discografia": "The Complex Permutation (2026), Ergo Atlas (2023), Ergo Atlas (Audiobook) (2023), The Far Star Mission (Audiobook) (2020), The Far Star (2019), When Hope And Despair Collide (2013), Revival (2012)",
-   "portada": "https://f4.bcbits.com/img/a4018426405_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a4225845295_16.jpg",
    "discos": [
+    {
+     "titulo": "The Complex Permutation (Audiobook)",
+     "anio": "",
+     "tipo": "disco",
+     "enlace": "https://apotheus.bandcamp.com/album/the-complex-permutation-audiobook",
+     "portada": "https://f4.bcbits.com/img/a4225845295_16.jpg"
+    },
     {
      "titulo": "The Complex Permutation",
      "anio": "2026",
