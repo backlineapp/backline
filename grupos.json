@@ -3479,8 +3479,15 @@
    "youtube": "https://www.youtube.com/@Axiom9_Band",
    "web": "",
    "discografia": "Mission Unknown, The Harmonic Continuum, Neural Singularity, The Riff From Outer Space",
-   "portada": "https://f4.bcbits.com/img/a1545686218_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a1829603266_16.jpg",
    "discos": [
+    {
+     "titulo": "UFO Beam Wave",
+     "anio": "",
+     "tipo": "disco",
+     "enlace": "https://axiom9.bandcamp.com/album/ufo-beam-wave",
+     "portada": "https://f4.bcbits.com/img/a1829603266_16.jpg"
+    },
     {
      "titulo": "Scape From Andromeda",
      "anio": "",
