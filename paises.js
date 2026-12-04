@@ -6,7 +6,7 @@
 // para todos; el lema y los textos van en el idioma de cada país.
 //
 // Cómo funciona la elección:
-//  - Si solo hay un país publicado (hoy, España), no se pregunta nada.
+//  - Si solo hay un país publicado, no se pregunta nada.
 //  - Quien ya usaba Backline antes de que hubiera países sigue en España sin
 //    ver el selector (se puede cambiar desde «Sobre Backline»).
 //  - Quien llega con el enlace de un grupo entra directamente en el país de
@@ -53,8 +53,8 @@
       lema: 'O backstage das tuas bandas favoritas',
       escena: 'Cena underground portuguesa',
       color: 'cian',
-      // Se abre a todos cuando la app esté entera en portugués.
-      publicado: false
+      // Abierto a todos desde la versión 1.0.6 (diciembre de 2026).
+      publicado: true
     }
   ];
 
