@@ -6,7 +6,8 @@ etc. se vea su nombre, portada y descripcion.
 Cada pagina redirige automaticamente a la SPA (#/grupo/{id}).
 
 Uso: python3 generar-grupo-paginas.py
-Leer grupos.json del directorio actual y escribir en grupo/.
+Lee grupos.json (España, en español) y grupos-pt.json (Portugal, en
+portugués) del directorio actual y escribe en grupo/.
 """
 
 import json
@@ -14,7 +15,7 @@ import os
 import html as h
 
 PLANTILLA = '''<!doctype html>
-<html lang="es">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,17 +37,42 @@ PLANTILLA = '''<!doctype html>
   </style>
 </head>
 <body>
-  <p>Abriendo {nombre} en Backline&hellip; <a href="https://backlineapp.github.io/backline/#/grupo/{id_url}">Ir ahora</a></p>
+  <p>{abriendo} <a href="https://backlineapp.github.io/backline/#/grupo/{id_url}">{ir}</a></p>
 </body>
 </html>'''
 
 ICONO = 'https://backlineapp.github.io/backline/icono-512.png'
 
 
-def main():
-    with open('grupos.json', encoding='utf-8') as f:
-        data = json.load(f)
+# Textos de cada país.
+IDIOMAS = {
+    'grupos.json': {
+        'lang': 'es',
+        'descripcion': ' en Backline, el backstage de tus grupos favoritos.',
+        'abriendo': 'Abriendo {nombre} en Backline&hellip;',
+        'ir': 'Ir ahora',
+    },
+    'grupos-pt.json': {
+        'lang': 'pt-PT',
+        'descripcion': ' no Backline, o backstage das tuas bandas favoritas.',
+        'abriendo': 'A abrir {nombre} no Backline&hellip;',
+        'ir': 'Ir agora',
+    },
+}
 
+
+def main():
+    count = 0
+    for archivo, textos in IDIOMAS.items():
+        if not os.path.exists(archivo):
+            continue
+        with open(archivo, encoding='utf-8') as f:
+            data = json.load(f)
+        count += generar(data, textos)
+    print(f'Generadas {count} paginas en grupo/')
+
+
+def generar(data, textos):
     count = 0
     for g in data['grupos']:
         gid = g['id']
@@ -57,9 +83,7 @@ def main():
 
         partes = [p for p in [estilos, ciudad] if p]
         sufijo = ' (' + ' · '.join(partes) + ')' if partes else ''
-        descripcion = h.escape(
-            nombre + sufijo +
-            ' en Backline, el backstage de tus grupos favoritos.')
+        descripcion = h.escape(nombre + sufijo + textos['descripcion'])
 
         imagen = portada if portada else ICONO
 
@@ -68,13 +92,15 @@ def main():
 
         with open(os.path.join(carpeta, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(PLANTILLA.format(
+                lang=textos['lang'],
                 nombre=nombre,
                 descripcion=descripcion,
                 imagen=imagen,
-                id_url=gid))
+                id_url=gid,
+                abriendo=textos['abriendo'].format(nombre=nombre),
+                ir=textos['ir']))
         count += 1
-
-    print(f'Generadas {count} paginas en grupo/')
+    return count
 
 
 if __name__ == '__main__':

@@ -74,7 +74,7 @@
       store.error(function (e) {
         // Cancelar el pago no es un error que haya que contar.
         if (e && e.code === CdvPurchase.ErrorCode.PAYMENT_CANCELLED) estado.error = '';
-        else estado.error = 'No se ha podido completar el pago. Inténtalo más tarde.';
+        else estado.error = T('No se ha podido completar el pago. Inténtalo más tarde.');
         estado.comprando = '';
         repintar();
       });
@@ -105,7 +105,7 @@
     oferta.order().then(function (err) {
       if (err) {
         estado.comprando = '';
-        if (err.code !== CdvPurchase.ErrorCode.PAYMENT_CANCELLED) estado.error = 'No se ha podido completar el pago. Inténtalo más tarde.';
+        if (err.code !== CdvPurchase.ErrorCode.PAYMENT_CANCELLED) estado.error = T('No se ha podido completar el pago. Inténtalo más tarde.');
         repintar();
       }
     });
@@ -114,21 +114,21 @@
   function dibujar(caja) {
     caja.textContent = '';
     if (estado.gracias) {
-      caja.appendChild(crear('p', 'mensaje ok', '¡Muchísimas gracias por apoyar Backline!'));
+      caja.appendChild(crear('p', 'mensaje ok', T('¡Muchísimas gracias por apoyar Backline!')));
     }
     var lista = productos();
     if (estado.cargando) {
-      caja.appendChild(crear('p', 'campo-nota', 'Cargando…'));
+      caja.appendChild(crear('p', 'campo-nota', T('Cargando…')));
       return;
     }
     if (!lista.length) {
-      caja.appendChild(crear('p', 'campo-nota', 'Las aportaciones estarán disponibles muy pronto.'));
+      caja.appendChild(crear('p', 'campo-nota', T('Las aportaciones estarán disponibles muy pronto.')));
       return;
     }
     var fila = crear('div', 'propinas-botones');
     lista.forEach(function (p) {
       var precio = (p.pricing && p.pricing.price) || '';
-      var b = crear('button', 'boton', estado.comprando === p.id ? 'Abriendo…' : 'Aportar ' + precio);
+      var b = crear('button', 'boton', estado.comprando === p.id ? T('Abriendo…') : T('Aportar {precio}', { precio: precio }));
       b.type = 'button';
       b.disabled = !!estado.comprando;
       b.addEventListener('click', function () { comprar(p); });
@@ -136,8 +136,8 @@
     });
     caja.appendChild(fila);
     if (estado.error) caja.appendChild(crear('p', 'mensaje error', estado.error));
-    var tienda = Nativa.plataforma === 'ios' ? 'la App Store' : 'Google Play';
-    caja.appendChild(crear('p', 'campo-nota', 'Es una aportación de una sola vez. El pago lo gestiona ' + tienda + ': Backline no ve tus datos de pago. No cambia nada en la app.'));
+    var tienda = Nativa.plataforma === 'ios' ? T('la App Store') : 'Google Play';
+    caja.appendChild(crear('p', 'campo-nota', T('Es una aportación de una sola vez. El pago lo gestiona {tienda}: Backline no ve tus datos de pago. No cambia nada en la app.', { tienda: tienda })));
   }
 
   function repintar() {

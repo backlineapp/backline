@@ -14,22 +14,24 @@
   var DIRECCION = 'https://backlineapp.github.io/backline/';
 
   // Insignias de la carpeta kit/ (los PNG funcionan en cualquier web).
+  // En portugués, «Segue-nos no Backline» (backline_seguenos_*).
+  var LEMA_INSIGNIA = T.idioma === 'es' ? 'siguenos' : 'seguenos';
   var INSIGNIAS = [
-    { nombre: 'Fondo oscuro', archivo: 'backline_siguenos_oscuro.png', clase: 'kit-insignia-oscura' },
-    { nombre: 'Fondo claro', archivo: 'backline_siguenos_claro.png', clase: 'kit-insignia-clara' }
+    { nombre: T('Fondo oscuro'), archivo: 'backline_' + LEMA_INSIGNIA + '_oscuro.png', clase: 'kit-insignia-oscura' },
+    { nombre: T('Fondo claro'), archivo: 'backline_' + LEMA_INSIGNIA + '_claro.png', clase: 'kit-insignia-clara' }
   ];
 
   // Textos para compartir en redes. El enlace del grupo va al final.
   var TEXTOS = [
-    { nombre: 'Texto corto', texto: 'Ya estamos en Backline: nuestros conciertos, discos y novedades, directos a tu móvil. Sin publicidad y sin algoritmos. → ' },
-    { nombre: 'Texto largo', texto: 'Si quieres enterarte de nuestros conciertos y discos sin perderte nada entre tanto ruido, síguenos en Backline: una app gratuita, sin publicidad y sin algoritmos, hecha para la escena independiente. Te llega un aviso cuando publicamos algo. → ' }
+    { nombre: T('Texto corto'), texto: T('Ya estamos en Backline: nuestros conciertos, discos y novedades, directos a tu móvil. Sin publicidad y sin algoritmos. → ') },
+    { nombre: T('Texto largo'), texto: T('Si quieres enterarte de nuestros conciertos y discos sin perderte nada entre tanto ruido, síguenos en Backline: una app gratuita, sin publicidad y sin algoritmos, hecha para la escena independiente. Te llega un aviso cuando publicamos algo. → ') }
   ];
 
   // Imágenes para compartir (con el logo y el nombre del grupo), hechas en el
   // propio móvil al abrir el kit.
   var FORMATOS = [
-    { nombre: 'Cuadrada', archivo: 'cuadrada', ancho: 1080, alto: 1080 },
-    { nombre: 'Vertical', archivo: 'vertical', ancho: 1080, alto: 1920 }
+    { nombre: T('Cuadrada'), archivo: 'cuadrada', ancho: 1080, alto: 1080 },
+    { nombre: T('Vertical'), archivo: 'vertical', ancho: 1080, alto: 1920 }
   ];
 
   var ayuda = null;
@@ -53,7 +55,7 @@
 
   function codigoInsignia(grupo, insignia) {
     return '<a href="' + enlaceFicha(grupo) + '" target="_blank" rel="noopener">' +
-      '<img src="' + DIRECCION + 'kit/' + insignia.archivo + '" alt="Síguenos en Backline" width="270" height="84">' +
+      '<img src="' + DIRECCION + 'kit/' + insignia.archivo + '" alt="' + T('Síguenos en Backline') + '" width="270" height="84">' +
       '</a>';
   }
 
@@ -97,11 +99,11 @@
   }
 
   function botonCopiar(texto, etiqueta) {
-    return boton(etiqueta || 'Copiar', 'boton kit-boton', function () {
+    return boton(etiqueta || T('Copiar'), 'boton kit-boton', function () {
       copiar(texto).then(function () {
-        avisoBreve('Copiado');
+        avisoBreve(T('Copiado'));
       }, function () {
-        avisoBreve('No se ha podido copiar. Selecciona el texto y cópialo a mano.');
+        avisoBreve(T('No se ha podido copiar. Selecciona el texto y cópialo a mano.'));
       });
     });
   }
@@ -133,7 +135,7 @@
     var grupo = grupoId ? ayuda.grupoPorId(grupoId) : null;
 
     if (desdePanel) {
-      var volver = crear('a', 'volver', '← Mi panel');
+      var volver = crear('a', 'volver', T('← Mi panel'));
       volver.href = '#/panel';
       contenedor.appendChild(volver);
     }
@@ -144,14 +146,14 @@
     }
 
     var t = crear('div', 'titular');
-    t.appendChild(crear('h1', null, 'Kit de ' + grupo.nombre + ' para Backline'));
-    t.appendChild(crear('p', null, 'Todo listo para copiar y pegar en vuestro Bandcamp, vuestra web y vuestras redes.'));
+    t.appendChild(crear('h1', null, T('Kit de {grupo} para Backline', { grupo: grupo.nombre })));
+    t.appendChild(crear('p', null, T('Todo listo para copiar y pegar en vuestro Bandcamp, vuestra web y vuestras redes.')));
     contenedor.appendChild(t);
 
     var enlace = enlaceFicha(grupo);
 
     // Enlace a la ficha
-    var b1 = bloque(contenedor, 'Vuestro enlace', 'Lleva directamente a la ficha de ' + grupo.nombre + ' en Backline.');
+    var b1 = bloque(contenedor, T('Vuestro enlace'), T('Lleva directamente a la ficha de {grupo} en Backline.', { grupo: grupo.nombre }));
     b1.appendChild(recuadro(enlace, 'kit-enlace'));
     filaBotones(b1).appendChild(botonCopiar(enlace));
 
@@ -159,25 +161,25 @@
     var b2 = bloque(contenedor, 'Bandcamp', null);
     var pasos = crear('ol', 'kit-pasos');
     [
-      'Entrad en Bandcamp con la cuenta del grupo y abrid vuestra página.',
-      'Entrad en la edición del perfil y buscad la zona de enlaces (links), donde ya tenéis vuestro Spotify, vuestra web, etc.',
-      'Añadid uno nuevo con el nombre «Backline», pegad el enlace y guardad.'
+      T('Entrad en Bandcamp con la cuenta del grupo y abrid vuestra página.'),
+      T('Entrad en la edición del perfil y buscad la zona de enlaces (links), donde ya tenéis vuestro Spotify, vuestra web, etc.'),
+      T('Añadid uno nuevo con el nombre «Backline», pegad el enlace y guardad.')
     ].forEach(function (p) { pasos.appendChild(crear('li', null, p)); });
     b2.appendChild(pasos);
     b2.appendChild(recuadro(enlace, 'kit-enlace'));
-    filaBotones(b2).appendChild(botonCopiar(enlace, 'Copiar enlace'));
+    filaBotones(b2).appendChild(botonCopiar(enlace, T('Copiar enlace')));
     b2.appendChild(crear('p', 'formulario-texto kit-nota',
-      '¿Usáis Linktree u otra página con todos vuestros enlaces? Añadid uno nuevo llamado «Backline» con este mismo enlace.'));
+      T('¿Usáis Linktree u otra página con todos vuestros enlaces? Añadid uno nuevo llamado «Backline» con este mismo enlace.')));
 
     // Web
-    var b3 = bloque(contenedor, 'Vuestra web', 'Elegid la insignia que mejor quede con vuestra web. Descargad la imagen o copiad el código y pegadlo donde queráis que aparezca: ya lleva vuestro enlace.');
+    var b3 = bloque(contenedor, T('Vuestra web'), T('Elegid la insignia que mejor quede con vuestra web. Descargad la imagen o copiad el código y pegadlo donde queráis que aparezca: ya lleva vuestro enlace.'));
     INSIGNIAS.forEach(function (ins) {
       var caja = crear('div', 'kit-insignia ' + ins.clase);
       caja.appendChild(crear('p', 'kit-insignia-nombre', ins.nombre));
       var marco = crear('div', 'kit-insignia-marco');
       var img = crear('img');
       img.src = 'kit/' + ins.archivo;
-      img.alt = 'Síguenos en Backline (' + ins.nombre.toLowerCase() + ')';
+      img.alt = T('Síguenos en Backline') + ' (' + ins.nombre.toLowerCase() + ')';
       img.width = 270;
       img.height = 84;
       marco.appendChild(img);
@@ -185,31 +187,31 @@
       var codigo = codigoInsignia(grupo, ins);
       caja.appendChild(recuadro(codigo, 'kit-codigo'));
       var fila = filaBotones(caja);
-      var descargar = crear('a', 'boton-secundario kit-boton', 'Descargar');
+      var descargar = crear('a', 'boton-secundario kit-boton', T('Descargar'));
       descargar.href = 'kit/' + ins.archivo;
       descargar.setAttribute('download', ins.archivo);
       fila.appendChild(descargar);
-      fila.appendChild(botonCopiar(codigo, 'Copiar código'));
+      fila.appendChild(botonCopiar(codigo, T('Copiar código')));
       b3.appendChild(caja);
     });
 
     // Imagen para compartir
-    var b5 = bloque(contenedor, 'Imagen para compartir', 'Con el logo de Backline y vuestro nombre. Descargadla y usadla donde queráis.');
+    var b5 = bloque(contenedor, T('Imagen para compartir'), T('Con el logo de Backline y vuestro nombre. Descargadla y usadla donde queráis.'));
     FORMATOS.forEach(function (f) {
       var caja = crear('div', 'kit-insignia kit-imagen');
       caja.appendChild(crear('p', 'kit-insignia-nombre', f.nombre));
       var marco = crear('div', 'kit-imagen-marco');
       var img = crear('img');
-      img.alt = 'Imagen ' + f.nombre.toLowerCase() + ': ' + grupo.nombre + ' ya está en Backline';
+      img.alt = T('Imagen {formato}: {grupo} ya está en Backline', { formato: f.nombre.toLowerCase(), grupo: grupo.nombre });
       img.width = f.ancho;
       img.height = f.alto;
       marco.appendChild(img);
       caja.appendChild(marco);
-      var descargar = crear('a', 'boton kit-boton', 'Descargar');
+      var descargar = crear('a', 'boton kit-boton', T('Descargar'));
       descargar.setAttribute('download', 'backline-' + grupo.id + '-' + f.archivo + '.png');
       descargar.hidden = true;
       filaBotones(caja).appendChild(descargar);
-      caja.appendChild(crear('p', 'formulario-texto kit-nota', 'Si no se descarga, mantened pulsada la imagen y guardadla.'));
+      caja.appendChild(crear('p', 'formulario-texto kit-nota', T('Si no se descarga, mantened pulsada la imagen y guardadla.')));
       b5.appendChild(caja);
       dibujarImagen(grupo, f).then(function (url) {
         img.src = url;
@@ -221,7 +223,7 @@
     });
 
     // Redes
-    var b4 = bloque(contenedor, 'Redes', 'Dos textos para anunciarlo, ya con vuestro enlace. Copiad el que os guste y pegadlo en vuestra publicación.');
+    var b4 = bloque(contenedor, T('Redes'), T('Dos textos para anunciarlo, ya con vuestro enlace. Copiad el que os guste y pegadlo en vuestra publicación.'));
     TEXTOS.forEach(function (tx) {
       var caja = crear('div', 'kit-red');
       caja.appendChild(crear('p', 'kit-insignia-nombre', tx.nombre));
@@ -231,7 +233,7 @@
       b4.appendChild(caja);
     });
 
-    var ficha = crear('a', 'boton-texto kit-ver-ficha', 'Ver la ficha de ' + grupo.nombre + ' →');
+    var ficha = crear('a', 'boton-texto kit-ver-ficha', T('Ver la ficha de {grupo}', { grupo: grupo.nombre }) + ' →');
     ficha.href = '#/grupo/' + encodeURIComponent(grupo.id);
     contenedor.appendChild(ficha);
     return grupo;
@@ -323,7 +325,7 @@
       y += 40;
       ctx.fillStyle = '#4FC4D6';
       ctx.font = '600 40px "Inter", sans-serif';
-      ctx.fillText('ya está en', W / 2, y);
+      ctx.fillText(T('ya está en'), W / 2, y);
       y += 44 + separa;
 
       ctx.drawImage(logo, (W - anchoLogo) / 2, y, anchoLogo, altoLogo);
@@ -331,7 +333,7 @@
 
       ctx.fillStyle = '#E8A13A';
       ctx.font = '600 40px "Inter", sans-serif';
-      ctx.fillText('El backstage de tus grupos favoritos', W / 2, y);
+      ctx.fillText(T('El backstage de tus grupos favoritos'), W / 2, y);
 
       // Dirección abajo, discreta.
       ctx.fillStyle = 'rgba(234, 238, 244, 0.6)';
@@ -346,18 +348,18 @@
   // El grupo de la dirección no existe (o no viene): se elige en un buscador.
   function pintarBuscador(contenedor, grupoId) {
     var t = crear('div', 'titular');
-    t.appendChild(crear('h1', null, 'Kit para grupos'));
+    t.appendChild(crear('h1', null, T('Kit para grupos')));
     t.appendChild(crear('p', null, grupoId
-      ? 'No encontramos ese grupo. Búscalo por su nombre para ver su kit.'
-      : 'Busca tu grupo por su nombre para ver su kit.'));
+      ? T('No encontramos ese grupo. Búscalo por su nombre para ver su kit.')
+      : T('Busca tu grupo por su nombre para ver su kit.')));
     contenedor.appendChild(t);
 
     var caja = crear('div', 'buscador');
     var entrada = crear('input');
     entrada.type = 'search';
-    entrada.placeholder = 'Buscar grupo por nombre';
+    entrada.placeholder = T('Buscar grupo por nombre');
     entrada.autocomplete = 'off';
-    entrada.setAttribute('aria-label', 'Buscar grupo por nombre');
+    entrada.setAttribute('aria-label', T('Buscar grupo por nombre'));
     caja.appendChild(entrada);
     contenedor.appendChild(caja);
 
@@ -376,7 +378,7 @@
         return !busqueda || sinTildes(g.nombre).indexOf(busqueda) !== -1;
       });
       if (!visibles.length) {
-        lista.appendChild(crear('li', 'vacio', 'No hay grupos que coincidan.'));
+        lista.appendChild(crear('li', 'vacio', T('No hay grupos que coincidan.')));
         return;
       }
       visibles.forEach(function (g) {

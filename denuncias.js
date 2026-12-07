@@ -13,11 +13,11 @@
   'use strict';
 
   var MOTIVOS = [
-    ['ofensivo', 'Contenido ofensivo o inapropiado'],
-    ['no-es-del-grupo', 'No parece publicado por el grupo'],
-    ['derechos', 'Usa algo sin permiso (cartel, foto, música)'],
-    ['falso', 'Información falsa o engañosa'],
-    ['otro', 'Otro motivo']
+    ['ofensivo', T('Contenido ofensivo o inapropiado')],
+    ['no-es-del-grupo', T('No parece publicado por el grupo')],
+    ['derechos', T('Usa algo sin permiso (cartel, foto, música)')],
+    ['falso', T('Información falsa o engañosa')],
+    ['otro', T('Otro motivo')]
   ];
 
   function crear(etiqueta, clase, texto) {
@@ -29,7 +29,7 @@
 
   function enlace(publicacionId) {
     var caja = crear('div', 'denunciar');
-    var abrir = crear('button', 'enlace-denunciar', 'Denunciar esta publicación');
+    var abrir = crear('button', 'enlace-denunciar', T('Denunciar esta publicación'));
     abrir.type = 'button';
     caja.appendChild(abrir);
 
@@ -37,11 +37,11 @@
       abrir.hidden = true;
       var form = crear('form', 'formulario denunciar-form');
       form.noValidate = true;
-      form.appendChild(crear('p', 'etiqueta-seccion', 'Denunciar esta publicación'));
-      form.appendChild(crear('p', 'campo-nota', 'Revisamos cada denuncia a mano y, si hace falta, retiramos la publicación.'));
+      form.appendChild(crear('p', 'etiqueta-seccion', T('Denunciar esta publicación')));
+      form.appendChild(crear('p', 'campo-nota', T('Revisamos cada denuncia a mano y, si hace falta, retiramos la publicación.')));
 
       var grupo = crear('fieldset', 'denunciar-motivos');
-      var leyenda = crear('legend', 'campo-etiqueta', 'Motivo');
+      var leyenda = crear('legend', 'campo-etiqueta', T('Motivo'));
       grupo.appendChild(leyenda);
       MOTIVOS.forEach(function (m, i) {
         var etiqueta = crear('label', 'casilla');
@@ -59,9 +59,9 @@
       var texto = document.createElement('textarea');
       texto.maxLength = 1000;
       texto.rows = 3;
-      texto.placeholder = 'Cuéntanos qué pasa (opcional)';
+      texto.placeholder = T('Cuéntanos qué pasa (opcional)');
       var campoTexto = crear('label', 'campo');
-      campoTexto.appendChild(crear('span', 'campo-etiqueta', 'Comentario'));
+      campoTexto.appendChild(crear('span', 'campo-etiqueta', T('Comentario')));
       campoTexto.appendChild(texto);
       form.appendChild(campoTexto);
 
@@ -71,15 +71,15 @@
       correo.autocomplete = 'email';
       correo.placeholder = 'tu@correo.com';
       var campoCorreo = crear('label', 'campo');
-      campoCorreo.appendChild(crear('span', 'campo-etiqueta', 'Tu correo (opcional)'));
+      campoCorreo.appendChild(crear('span', 'campo-etiqueta', T('Tu correo (opcional)')));
       campoCorreo.appendChild(correo);
-      campoCorreo.appendChild(crear('span', 'campo-nota', 'Solo por si necesitamos preguntarte algo.'));
+      campoCorreo.appendChild(crear('span', 'campo-nota', T('Solo por si necesitamos preguntarte algo.')));
       form.appendChild(campoCorreo);
 
       var botones = crear('div', 'denunciar-botones');
-      var enviar = crear('button', 'boton', 'Enviar denuncia');
+      var enviar = crear('button', 'boton', T('Enviar denuncia'));
       enviar.type = 'submit';
-      var cancelar = crear('button', 'boton-texto', 'Cancelar');
+      var cancelar = crear('button', 'boton-texto', T('Cancelar'));
       cancelar.type = 'button';
       botones.appendChild(enviar);
       botones.appendChild(cancelar);
@@ -103,12 +103,12 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var elegido = form.querySelector('input[type=radio]:checked');
-        if (!elegido) return mensaje('Elige un motivo.', 'error');
+        if (!elegido) return mensaje(T('Elige un motivo.'), 'error');
         enviar.disabled = true;
-        mensaje('Enviando…');
+        mensaje(T('Enviando…'));
         Nube.denunciar(publicacionId, elegido.value, texto.value.trim(), correo.value.trim()).then(function () {
           caja.textContent = '';
-          caja.appendChild(crear('p', 'mensaje ok', 'Gracias. Hemos recibido tu denuncia y la revisaremos lo antes posible.'));
+          caja.appendChild(crear('p', 'mensaje ok', T('Gracias. Hemos recibido tu denuncia y la revisaremos lo antes posible.')));
         }, function (err) {
           enviar.disabled = false;
           mensaje(err.message, 'error');

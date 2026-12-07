@@ -19,7 +19,8 @@
     { nombre: 'Math rock', patron: /math/ },
     { nombre: 'Stoner', patron: /stoner|desert rock/ },
     { nombre: 'Grunge', patron: /grunge/ },
-    { nombre: 'Psicodelia', patron: /psicodel|psych|kraut|space rock|acid/ },
+    { nombre: 'Alternativo', patron: /alternativ/ },
+    { nombre: T('Psicodelia'), patron: /psicodel|psicadel|psych|kraut|space rock|acid/ },
     { nombre: 'Shoegaze', patron: /shoegaze|blackgaze|dream pop/ },
     { nombre: 'Doom', patron: /doom/ },
     { nombre: 'Sludge', patron: /sludge/ },
@@ -29,7 +30,7 @@
     { nombre: 'Death metal', patron: /death|grind/ },
     // "Blackgaze" va con Shoegaze y "post-black" con Post-metal.
     { nombre: 'Black metal', patron: /black/, quitar: /post-?black|blackgaze/g },
-    { nombre: 'Power/Sinfónico', patron: /power metal|metal sinfonico|symphonic metal|metal gotico|gothic metal/ },
+    { nombre: T('Power/Sinfónico'), patron: /power metal|metal sinfonico|symphonic metal|metal gotico|gothic metal/ },
     { nombre: 'Post-hardcore / Screamo', patron: /post-?hardcore|screamo/ }
   ];
 
@@ -75,19 +76,19 @@
 
   // Filtros de Inicio y lo que dice cada uno cuando no hay nada que enseñar.
   var FILTROS_INICIO = [
-    { valor: 'todo', nombre: 'Todo', vacio: 'Tus grupos aún no han publicado nada' },
-    { valor: 'disco', nombre: 'Discos', vacio: 'Tus grupos aún no han publicado discos' },
-    { valor: 'video', nombre: 'Vídeos', vacio: 'Tus grupos aún no han publicado vídeos' },
-    { valor: 'noticia', nombre: 'Noticias', vacio: 'Tus grupos aún no han publicado noticias' },
-    { valor: 'concierto', nombre: 'Conciertos', vacio: 'Tus grupos no tienen conciertos anunciados' }
+    { valor: 'todo', nombre: T('Todo'), vacio: T('Tus grupos aún no han publicado nada') },
+    { valor: 'disco', nombre: T('Discos'), vacio: T('Tus grupos aún no han publicado discos') },
+    { valor: 'video', nombre: T('Vídeos'), vacio: T('Tus grupos aún no han publicado vídeos') },
+    { valor: 'noticia', nombre: T('Noticias'), vacio: T('Tus grupos aún no han publicado noticias') },
+    { valor: 'concierto', nombre: T('Conciertos'), vacio: T('Tus grupos no tienen conciertos anunciados') }
   ];
   // Donde se guarda en el móvil el último filtro elegido en Inicio.
   var CLAVE_INICIO = 'backline-inicio';
 
   // Nombre de cada pantalla, para el botón de volver desde la ficha, un concierto o una novedad.
   var NOMBRES = {
-    inicio: 'Inicio', explorar: 'Explorar', conciertos: 'Conciertos', 'mis-grupos': 'Mis grupos',
-    acceso: 'Acceso', panel: 'Mi panel', sobre: 'Sobre Backline'
+    inicio: T('Inicio'), explorar: T('Explorar'), conciertos: T('Conciertos'), 'mis-grupos': T('Mis grupos'),
+    acceso: T('Acceso'), panel: T('Mi panel'), sobre: T('Sobre Backline')
   };
 
   // Pantallas de detalle (se vuelve de ellas a la pantalla de origen) y
@@ -108,10 +109,15 @@
     estado: 'Activo', enlace_principal: '', bandcamp: '', spotify: '', apple_music: '',
     youtube: '', web: '', discografia: '', portada: '', discos: [], oculto: true
   };
-  // Filtros de Explorar. zona: '' (toda España), 'c:Andalucía' (una
-  // comunidad) o 'p:Cádiz' (una provincia). La zona se recuerda en el móvil.
+  // País elegido (paises.js). null si aún falta elegirlo en el arranque.
+  var pais = Pais.actual();
+  // Pinta el país en la cabecera (se define junto al selector de país).
+  var pintarCabeceraPais = function () {};
+  // Filtros de Explorar. zona: '' (todo el país), 'c:Andalucía' (una
+  // comunidad; en Portugal, un distrito) o 'p:Cádiz' (una provincia).
+  // La zona se recuerda en el móvil, aparte para cada país.
   var CLAVE_ZONA = 'backline-zona';
-  var estado = { texto: '', familia: null, zona: leerZona(), orden: 'az' };
+  var estado = { texto: '', familia: null, zona: '', orden: 'az' };
 
   // Grupos con conciertos próximos (se llena cuando se piden).
   var gruposConConcierto = {};
@@ -373,9 +379,9 @@
       return;
     }
     copiar(url).then(function () {
-      Avisos.breve('Enlace copiado. Ya puedes pegarlo donde quieras.');
+      Avisos.breve(T('Enlace copiado. Ya puedes pegarlo donde quieras.'));
     }, function () {
-      Avisos.breve('No se ha podido copiar el enlace: ' + url);
+      Avisos.breve(T('No se ha podido copiar el enlace: {url}', { url: url }));
     });
   }
 
@@ -405,11 +411,11 @@
     var b = crear('button', 'campanita compartir');
     b.type = 'button';
     b.innerHTML = ICONO_COMPARTIR;
-    b.setAttribute('aria-label', 'Compartir la ficha de ' + grupo.nombre);
-    b.title = 'Compartir';
+    b.setAttribute('aria-label', T('Compartir la ficha de {grupo}', { grupo: grupo.nombre }));
+    b.title = T('Compartir');
     b.addEventListener('click', function () {
       compartir(grupo.nombre + ' · Backline',
-        grupo.nombre + (grupo.estilos ? ' (' + grupo.estilos + ')' : '') + ' en Backline, el backstage de tus grupos favoritos.',
+        T('{grupo} en Backline, el backstage de tus grupos favoritos.', { grupo: grupo.nombre + (grupo.estilos ? ' (' + grupo.estilos + ')' : '') }),
         'grupo/' + encodeURIComponent(grupo.id));
     });
     return b;
@@ -438,7 +444,8 @@
   // Al quitar el arranque, si es la primera vez se muestra la bienvenida.
   function quitarArranque() {
     var a = el.arranque;
-    if (!a || a.classList.contains('saliendo')) return;
+    // Mientras se elige el país, el arranque no se quita.
+    if (!pais || !a || a.classList.contains('saliendo') || a.classList.contains('eligiendo')) return;
     a.classList.add('saliendo');
     setTimeout(function () {
       a.hidden = true;
@@ -477,10 +484,128 @@
     el.arranque.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') quitarArranque();
     });
-    setTimeout(quitarArranque, 2600);
-  } else {
-    Instalar.alEntrar();
   }
+
+  // Con el país ya elegido: el arranque se va solo a los 2,6 s (o al tocarlo).
+  // Los textos se cargan en el idioma del país al abrir la app. Si se acaba
+  // de elegir un país con otro idioma, se abre de nuevo (una vez) y, al
+  // volver, el arranque no se repite.
+  var CLAVE_RECIEN = 'backline.recien-elegido';
+  function recargarSiCambiaIdioma() {
+    var p = Pais.actual();
+    if (!p || p.idioma === T.idioma) return false;
+    try { sessionStorage.setItem(CLAVE_RECIEN, '1'); } catch (e) { /* sin permiso: se verá el arranque otra vez */ }
+    location.replace(location.href);
+    return true;
+  }
+  function recienElegido() {
+    try {
+      if (!sessionStorage.getItem(CLAVE_RECIEN)) return false;
+      sessionStorage.removeItem(CLAVE_RECIEN);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function arrancar() {
+    if (el.arranque && recienElegido()) quitarArranque();
+    else if (el.arranque) setTimeout(quitarArranque, 2600);
+    else Instalar.alEntrar();
+  }
+
+  // Selector de país: logo y un «pase de backstage» por país. Sale la primera
+  // vez (si hay más de un país) y al tocar el país en la cabecera (cambio:
+  // true), con una × para cerrarlo sin cambiar nada.
+  function mostrarSelectorPais(cambio) {
+    var a = el.arranque;
+    var lema = document.getElementById('arranque-lema');
+    var pista = document.getElementById('arranque-pista');
+    var caja = document.getElementById('arranque-paises');
+    var botones = document.getElementById('arranque-botones');
+    var cerrar = document.getElementById('arranque-cerrar');
+    if (!a || !caja || !botones) { Pais.elegir('es'); pais = Pais.actual(); cargarGrupos(); arrancar(); return; }
+    a.hidden = false;
+    a.classList.remove('saliendo');
+    a.classList.add('eligiendo');
+    a.removeAttribute('role');
+    a.removeAttribute('tabindex');
+    a.removeAttribute('aria-label');
+    if (lema) lema.hidden = true;
+    if (pista) pista.hidden = true;
+    botones.textContent = '';
+    Pais.lista().forEach(function (p) {
+      var b = crear('button', 'pase pase-' + p.color);
+      b.type = 'button';
+      b.lang = p.idioma;
+      b.setAttribute('aria-label', p.nombre);
+      if (cambio && pais && pais.codigo === p.codigo) b.classList.add('pase-actual');
+      // Pase en vertical: ranura del cordón, nombre del país y banda «All access».
+      var cuerpo = crear('span', 'pase-cuerpo');
+      cuerpo.appendChild(crear('span', 'pase-nombre', p.nombre));
+      b.appendChild(cuerpo);
+      b.appendChild(crear('span', 'pase-banda', 'ALL ACCESS'));
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (cambio) {
+          if (pais && pais.codigo === p.codigo) { cerrarSelectorPais(); return; }
+          // Otro país: se guarda y se abre la app de nuevo, desde el principio.
+          if (Pais.elegir(p.codigo)) location.replace(location.pathname + location.search);
+          return;
+        }
+        if (!Pais.elegir(p.codigo)) return;
+        // País en otro idioma: se abre de nuevo para cargar sus textos.
+        if (recargarSiCambiaIdioma()) return;
+        pais = Pais.actual();
+        a.classList.remove('eligiendo');
+        cargarGrupos();
+        quitarArranque();
+      });
+      botones.appendChild(b);
+    });
+    if (cerrar) {
+      cerrar.hidden = !cambio;
+      cerrar.onclick = function (e) { e.stopPropagation(); cerrarSelectorPais(); };
+    }
+    if (cambio) {
+      // Tecla Escape: cerrar sin cambiar.
+      document.addEventListener('keydown', function alPulsar(e) {
+        if (e.key !== 'Escape') return;
+        document.removeEventListener('keydown', alPulsar);
+        if (a.classList.contains('eligiendo')) cerrarSelectorPais();
+      });
+    }
+    caja.hidden = false;
+  }
+
+  // Cerrar el selector abierto desde la cabecera, sin cambiar de país.
+  function cerrarSelectorPais() {
+    var a = el.arranque;
+    a.classList.add('saliendo');
+    setTimeout(function () {
+      a.hidden = true;
+      a.classList.remove('saliendo', 'eligiendo');
+      document.getElementById('arranque-paises').hidden = true;
+      document.getElementById('arranque-cerrar').hidden = true;
+      var lema = document.getElementById('arranque-lema');
+      var pista = document.getElementById('arranque-pista');
+      if (lema) lema.hidden = false;
+      if (pista) pista.hidden = false;
+    }, 400);
+  }
+
+  // País en la cabecera (ES, PT…): solo si hay más de un país.
+  (function () {
+    var boton = document.getElementById('pais-boton');
+    if (!boton) return;
+    function pintar() {
+      if (!pais || Pais.lista().length < 2) { boton.hidden = true; return; }
+      document.getElementById('pais-codigo').textContent = pais.codigo.toUpperCase();
+      boton.setAttribute('aria-label', T('País: {pais}. Cambiar de país', { pais: pais.nombre }));
+      boton.hidden = false;
+    }
+    boton.addEventListener('click', function () { mostrarSelectorPais(true); });
+    pintarCabeceraPais = pintar;
+    pintar();
+  })();
 
   // "Instalar la app" al pie de Mis grupos. Si ya está instalada, no se ve.
   el.pieInstalar.hidden = Instalar.instalada();
@@ -659,10 +784,10 @@
     var esperando = tipo === 'concierto' ? !datosInicio.fechasListas
       : tipo === 'todo' ? !datosInicio.listas || !datosInicio.fechasListas
       : !datosInicio.listas;
-    if (esperando) return 'Cargando…';
+    if (esperando) return T('Cargando…');
     var op = FILTROS_INICIO.filter(function (f) { return f.valor === tipo; })[0] || FILTROS_INICIO[0];
     // Solo los discos pueden venir de Bandcamp: con el interruptor, se aclara.
-    return op.vacio + (filtroInicio.soloGrupos && (tipo === 'todo' || tipo === 'disco') ? ' en Backline.' : '.');
+    return op.vacio + (filtroInicio.soloGrupos && (tipo === 'todo' || tipo === 'disco') ? T(' en Backline.') : '.');
   }
 
   function pintarFiltrosInicio() {
@@ -708,7 +833,7 @@
     var portada = portadaLanzamiento(d);
     if (conGrupo && enlace) {
       var a = enlaceExterno(enlace, 'lanzamiento-portada');
-      a.setAttribute('aria-label', 'Escuchar ' + d.titulo + ' de ' + d.grupo.nombre);
+      a.setAttribute('aria-label', T('Escuchar {titulo} de {grupo}', { titulo: d.titulo, grupo: d.grupo.nombre }));
       a.appendChild(portada);
       caja.appendChild(a);
     } else {
@@ -734,12 +859,12 @@
   // Opciones de orden. «corto» es lo que se ve en el botón; «nombre», en la lista.
   var ORDENES = [
     { valor: 'az', nombre: 'A–Z', corto: 'A–Z' },
-    { valor: 'recientes', nombre: 'Recién llegados', corto: 'Recientes' },
-    { valor: 'conciertos', nombre: 'Con conciertos', corto: 'Conciertos' }
+    { valor: 'recientes', nombre: T('Recién llegados'), corto: T('Recientes') },
+    { valor: 'conciertos', nombre: T('Con conciertos'), corto: T('Conciertos') }
   ];
   var ORDENES_MIOS = [
     { valor: 'az', nombre: 'A–Z', corto: 'A–Z' },
-    { valor: 'recientes', nombre: 'Últimos seguidos', corto: 'Recientes' }
+    { valor: 'recientes', nombre: T('Últimos seguidos'), corto: T('Recientes') }
   ];
 
   // Iconos de los desplegables.
@@ -783,28 +908,28 @@
     var familias = FAMILIAS.map(function (f) { return f.nombre; }).filter(function (n) { return cuantos[n] > 0; })
       .sort(function (a, b) { return a.localeCompare(b, 'es', { sensitivity: 'base' }); });
     if (est.familia && familias.indexOf(est.familia) === -1) est.familia = null;
-    var selE = nuevoSelector('Filtrar por estilo');
-    var o = crear('option', null, 'Todos los estilos (' + cfg.grupos.length + ')'); o.value = ''; selE.appendChild(o);
+    var selE = nuevoSelector(T('Filtrar por estilo'));
+    var o = crear('option', null, T('Todos los estilos') + ' (' + cfg.grupos.length + ')'); o.value = ''; selE.appendChild(o);
     familias.forEach(function (n) {
       var op = crear('option', null, n + ' (' + cuantos[n] + ')'); op.value = n; selE.appendChild(op);
     });
     selE.value = est.familia || '';
     selE.addEventListener('change', function () { est.familia = selE.value || null; cfg.alCambiar('familia'); });
-    contenedor.appendChild(crearDesplegable('estilo', est.familia || 'Estilo', !!est.familia, selE));
+    contenedor.appendChild(crearDesplegable('estilo', est.familia || T('Estilo'), !!est.familia, selE));
 
     // Zona
-    var selZ = nuevoSelector('Filtrar por zona');
-    rellenarZonas(selZ, cfg.grupos, 'Toda España');
+    var selZ = nuevoSelector(T('Filtrar por zona'));
+    rellenarZonas(selZ, cfg.grupos, pais.todo);
     // Una zona que ya no tiene grupos se olvida.
     if (est.zona && !selZ.querySelector('option[value="' + est.zona.replace(/"/g, '') + '"]')) est.zona = '';
     selZ.value = est.zona;
     selZ.addEventListener('change', function () { est.zona = selZ.value; cfg.alCambiar('zona'); });
-    contenedor.appendChild(crearDesplegable('zona', est.zona ? est.zona.slice(2) : 'Zona', !!est.zona, selZ));
+    contenedor.appendChild(crearDesplegable('zona', est.zona ? est.zona.slice(2) : T('Zona'), !!est.zona, selZ));
 
     // Orden («Con conciertos» solo cuando ya hay datos)
     var ordenes = cfg.ordenes.filter(function (op) { return op.valor !== 'conciertos' || conciertosListos; });
     if (!ordenes.some(function (op) { return op.valor === est.orden; })) est.orden = 'az';
-    var selO = nuevoSelector('Ordenar la lista');
+    var selO = nuevoSelector(T('Ordenar la lista'));
     ordenes.forEach(function (op) {
       var oo = crear('option', null, op.nombre); oo.value = op.valor; selO.appendChild(oo);
     });
@@ -852,14 +977,14 @@
       visibles = con.concat(sin);
     }
 
-    el.contador.textContent = visibles.length === 1 ? '1 grupo' : visibles.length + ' grupos';
+    el.contador.textContent = visibles.length === 1 ? T('1 grupo') : T('{n} grupos', { n: visibles.length });
     el.lista.textContent = '';
 
     if (!visibles.length) {
-      var vacio = crear('li', 'vacio', 'No hay grupos que coincidan.');
+      var vacio = crear('li', 'vacio', T('No hay grupos que coincidan.'));
       // Con estilo o zona elegidos, un atajo para volver a verlos todos.
       if (estado.familia || estado.zona) {
-        var quitar = crear('button', 'quitar-filtros', 'Quitar filtros');
+        var quitar = crear('button', 'quitar-filtros', T('Quitar filtros'));
         quitar.type = 'button';
         quitar.addEventListener('click', function () {
           estado.familia = null;
@@ -888,7 +1013,7 @@
     return tipo === 'p:' ? g._zona.provincia === nombre : g._zona.comunidad === nombre;
   }
 
-  // Opciones del selector: Toda España y, por orden alfabético, cada
+  // Opciones del selector: todo el país («Toda España») y, por orden alfabético, cada
   // comunidad con grupos. Si tiene varias provincias, va como grupo de
   // opciones: «Toda Andalucía» y cada provincia. Cada opción lleva cuántos grupos tiene.
   // Rellena un selector de zona con las comunidades y provincias de esa lista de grupos.
@@ -920,7 +1045,7 @@
       }
       var grupo = document.createElement('optgroup');
       grupo.label = nombre;
-      grupo.appendChild(opcion('c:' + nombre, 'Toda ' + nombre, c.total));
+      grupo.appendChild(opcion('c:' + nombre, T('Toda {zona}', { zona: nombre }), c.total));
       Object.keys(c.provincias).sort(orden).forEach(function (p) {
         grupo.appendChild(opcion('p:' + p, p, c.provincias[p]));
       });
@@ -929,11 +1054,16 @@
   }
 
   function guardarZona(valor) {
-    try { localStorage.setItem(CLAVE_ZONA, valor); } catch (e) { /* sin permiso para guardar: no pasa nada */ }
+    try { localStorage.setItem(claveZona(), valor); } catch (e) { /* sin permiso para guardar: no pasa nada */ }
+  }
+
+  // España guarda la zona como siempre; los demás países, cada uno aparte.
+  function claveZona() {
+    return pais && pais.codigo !== 'es' ? CLAVE_ZONA + '-' + pais.codigo : CLAVE_ZONA;
   }
 
   function leerZona() {
-    try { return localStorage.getItem(CLAVE_ZONA) || ''; } catch (e) { return ''; }
+    try { return localStorage.getItem(claveZona()) || ''; } catch (e) { return ''; }
   }
 
   // Fila de un grupo (portada, nombre, estilo · ciudad). La usan Explorar y Mis grupos.
@@ -974,9 +1104,9 @@
     b.type = 'button';
     function actualizar() {
       var sigo = Seguidos.sigo(grupo.id);
-      b.textContent = sigo ? '✓' : 'Seguir';
+      b.textContent = sigo ? '✓' : T('Seguir');
       b.setAttribute('aria-pressed', String(sigo));
-      b.setAttribute('aria-label', (sigo ? 'Dejar de seguir a ' : 'Seguir a ') + grupo.nombre);
+      b.setAttribute('aria-label', T(sigo ? 'Dejar de seguir a {grupo}' : 'Seguir a {grupo}', { grupo: grupo.nombre }));
     }
     b.addEventListener('click', function () {
       Seguidos.alternar(grupo.id);
@@ -1024,9 +1154,9 @@
       var cuenta = Nube.cuenta();
       var hay = grupos.some(function (g) { return Seguidos.sigo(g.id); });
       if (cuenta || !hay) return;
-      caja.appendChild(crear('p', 'guardar-lista-titulo', 'Guarda tu lista'));
-      caja.appendChild(crear('p', 'guardar-lista-texto', 'Si cambias de móvil o reinstalas la app, recuperarás los grupos que sigues entrando con tu correo. Es opcional.'));
-      var a = crear('a', 'boton-texto', 'Entrar con mi correo');
+      caja.appendChild(crear('p', 'guardar-lista-titulo', T('Guarda tu lista')));
+      caja.appendChild(crear('p', 'guardar-lista-texto', T('Si cambias de móvil o reinstalas la app, recuperarás los grupos que sigues entrando con tu correo. Es opcional.')));
+      var a = crear('a', 'boton-texto', T('Entrar con mi correo'));
       a.href = '#/acceso';
       caja.appendChild(a);
       caja.hidden = false;
@@ -1056,11 +1186,11 @@
     }
     el.listaMios.textContent = '';
     el.sinGrupos.hidden = mios.length > 0;
-    el.contadorMios.textContent = !mios.length ? 'Los grupos que sigues.'
-      : filtrado ? visibles.length + ' de ' + mios.length + ' grupos'
-      : mios.length === 1 ? 'Sigues 1 grupo' : 'Sigues ' + mios.length + ' grupos';
+    el.contadorMios.textContent = !mios.length ? T('Los grupos que sigues.')
+      : filtrado ? T('{n} de {total} grupos', { n: visibles.length, total: mios.length })
+      : mios.length === 1 ? T('Sigues 1 grupo') : T('Sigues {n} grupos', { n: mios.length });
     if (filtrado && !visibles.length) {
-      el.listaMios.appendChild(crear('li', 'vacio', 'Ninguno de tus grupos coincide con lo que buscas.'));
+      el.listaMios.appendChild(crear('li', 'vacio', T('Ninguno de tus grupos coincide con lo que buscas.')));
       pintarOcultos();
       return;
     }
@@ -1096,14 +1226,14 @@
     }).filter(Boolean);
     caja.hidden = !ocultos.length;
     if (!ocultos.length) return;
-    caja.appendChild(crear('p', 'etiqueta-seccion', 'Grupos ocultos · ' + ocultos.length));
+    caja.appendChild(crear('p', 'etiqueta-seccion', T('Grupos ocultos') + ' · ' + ocultos.length));
     var ul = crear('ul', 'ocultos-lista');
     ocultos.forEach(function (g) {
       var li = crear('li');
       var a = crear('a', null, g.nombre);
       a.href = '#/grupo/' + encodeURIComponent(g.id);
       li.appendChild(a);
-      var b = crear('button', 'boton-texto', 'Mostrar');
+      var b = crear('button', 'boton-texto', T('Mostrar'));
       b.type = 'button';
       b.addEventListener('click', function () { Seguidos.mostrar(g.id); pintarMisGrupos(); });
       li.appendChild(b);
@@ -1120,7 +1250,7 @@
     f.className = 'ficha';
 
     if (!grupo) {
-      f.appendChild(crear('p', 'aviso', 'No encontramos este grupo.'));
+      f.appendChild(crear('p', 'aviso', T('No encontramos este grupo.')));
       return;
     }
     f.className = 'ficha ' + grupo._acento;
@@ -1135,7 +1265,7 @@
       return s;
     }
     imagen.appendChild(imagenPortada(grupo, {
-      alt: 'Portada del último disco de ' + grupo.nombre,
+      alt: T('Portada del último disco de {grupo}', { grupo: grupo.nombre }),
       alternativa: cabeceraSinPortada
     }));
     perfil.appendChild(imagen);
@@ -1148,8 +1278,8 @@
     // ocultado, en su lugar se explica y se puede volver a mostrar.
     if (Seguidos.oculto(grupo.id)) {
       var aviso = crear('div', 'oculto-aviso');
-      aviso.appendChild(crear('p', null, 'Has ocultado este grupo: no aparece en Explorar ni te llegan sus novedades.'));
-      var mostrarDeNuevo = crear('button', 'boton-texto', 'Mostrar de nuevo');
+      aviso.appendChild(crear('p', null, T('Has ocultado este grupo: no aparece en Explorar ni te llegan sus novedades.')));
+      var mostrarDeNuevo = crear('button', 'boton-texto', T('Mostrar de nuevo'));
       mostrarDeNuevo.type = 'button';
       mostrarDeNuevo.addEventListener('click', function () {
         Seguidos.mostrar(grupo.id);
@@ -1178,8 +1308,8 @@
     function ponerReclamar() {
       var reclamar = crear('a', 'reclamar');
       reclamar.href = gestiona ? '#/panel' : '#/gestionar/' + encodeURIComponent(grupo.id);
-      reclamar.appendChild(crear('span', 'reclamar-pregunta', gestiona ? 'Gestionas esta ficha' : '¿Es tu grupo?'));
-      reclamar.appendChild(crear('span', 'reclamar-accion', gestiona ? 'Ir a mi panel \u2192' : 'Gestiona o retira tu ficha \u2192'));
+      reclamar.appendChild(crear('span', 'reclamar-pregunta', gestiona ? T('Gestionas esta ficha') : T('¿Es tu grupo?')));
+      reclamar.appendChild(crear('span', 'reclamar-accion', gestiona ? T('Ir a mi panel') + ' \u2192' : T('Gestiona o retira tu ficha') + ' \u2192'));
       cajaReclamar.appendChild(reclamar);
     }
     if (gestiona) {
@@ -1206,7 +1336,7 @@
       return grupo[e.campo] && urlPermitida(grupo[e.campo]);
     });
     if (enlaces.length) {
-      f.appendChild(crear('h2', null, 'Escúchalos'));
+      f.appendChild(crear('h2', null, T('Escúchalos')));
       var caja = crear('div', 'enlaces');
       enlaces.forEach(function (e) {
         var a = crear('a', 'enlace');
@@ -1261,14 +1391,14 @@
 
   // «Ocultar este grupo»: pide confirmación con un segundo toque.
   function botonOcultar(grupo, despues) {
-    var b = crear('button', 'enlace-ocultar', 'Ocultar este grupo');
+    var b = crear('button', 'enlace-ocultar', T('Ocultar este grupo'));
     b.type = 'button';
     var listo = false;
     b.addEventListener('click', function () {
       if (!listo) {
         listo = true;
-        b.textContent = 'Toca otra vez para ocultar a ' + grupo.nombre;
-        setTimeout(function () { listo = false; b.textContent = 'Ocultar este grupo'; }, 5000);
+        b.textContent = T('Toca otra vez para ocultar a {grupo}', { grupo: grupo.nombre });
+        setTimeout(function () { listo = false; b.textContent = T('Ocultar este grupo'); }, 5000);
         return;
       }
       Seguidos.ocultar(grupo.id);
@@ -1287,8 +1417,8 @@
         return item.pub ? item.pub.formato === 'single' : item.disco.tipo === 'single';
       };
       [
-        { titulo: 'Discos', lista: lanzamientos.filter(function (d) { return !esSingle(d); }) },
-        { titulo: 'Singles', lista: lanzamientos.filter(esSingle) }
+        { titulo: T('Discos'), lista: lanzamientos.filter(function (d) { return !esSingle(d); }) },
+        { titulo: T('Singles'), lista: lanzamientos.filter(esSingle) }
       ].forEach(function (seccion) {
         if (!seccion.lista.length) return;
         f.appendChild(crear('h2', null, seccion.titulo + ' · ' + seccion.lista.length));
@@ -1310,7 +1440,7 @@
       if (anioDe(d) > anioDe(discos[masReciente])) masReciente = i;
     });
 
-    f.appendChild(crear('h2', null, 'Discografía · ' + discos.length));
+    f.appendChild(crear('h2', null, T('Discografía') + ' · ' + discos.length));
     var ul = crear('ul', 'discos');
     discos.forEach(function (d, i) {
       var partes = partirDisco(d);
@@ -1333,9 +1463,9 @@
     b.type = 'button';
     function actualizar() {
       var sigo = Seguidos.sigo(grupo.id);
-      b.textContent = sigo ? 'Siguiendo' : 'Seguir';
+      b.textContent = sigo ? T('Siguiendo') : T('Seguir');
       b.setAttribute('aria-pressed', String(sigo));
-      b.setAttribute('aria-label', (sigo ? 'Dejar de seguir a ' : 'Seguir a ') + grupo.nombre);
+      b.setAttribute('aria-label', T(sigo ? 'Dejar de seguir a {grupo}' : 'Seguir a {grupo}', { grupo: grupo.nombre }));
     }
     b.addEventListener('click', function () {
       Seguidos.alternar(grupo.id);
@@ -1391,6 +1521,7 @@
     if (partes[0] === 'grupo' && partes[1]) {
       var id = decodeURIComponent(partes[1]);
       var grupo = grupos.filter(function (g) { return g.id === id; })[0];
+      if (!grupo) irAlPaisDelGrupo(id);
       pintarFicha(grupo);
       document.title = grupo ? grupo.nombre + ' · Backline' : 'Backline';
       mostrar('ficha');
@@ -1400,7 +1531,7 @@
 
     if (partes[0] === 'inicio') {
       pintarInicio();
-      document.title = 'Inicio · Backline';
+      document.title = T('Inicio') + ' · Backline';
       mostrar('inicio');
       window.scrollTo(0, scrolls.inicio);
       return;
@@ -1408,14 +1539,14 @@
 
     if (partes[0] === 'conciertos') {
       Conciertos.pintarPestana(el.listaConciertos);
-      document.title = 'Conciertos · Backline';
+      document.title = T('Conciertos') + ' · Backline';
       mostrar('conciertos');
       window.scrollTo(0, scrolls.conciertos);
       return;
     }
 
     if (partes[0] === 'concierto' && partes[1]) {
-      document.title = 'Concierto · Backline';
+      document.title = T('Concierto') + ' · Backline';
       Conciertos.pintarDetalle(el.contenidoConcierto, decodeURIComponent(partes[1]), function (titulo) {
         document.title = titulo + ' · Backline';
       });
@@ -1425,7 +1556,7 @@
     }
 
     if (partes[0] === 'novedad' && partes[1]) {
-      document.title = 'Novedad · Backline';
+      document.title = T('Novedad') + ' · Backline';
       Novedades.pintarDetalle(el.contenidoNovedad, decodeURIComponent(partes[1]), function (titulo) {
         document.title = titulo + ' · Backline';
       });
@@ -1437,13 +1568,14 @@
     if (partes[0] === 'gestionar' && partes[1]) {
       var idG = decodeURIComponent(partes[1]);
       var grupoG = grupos.filter(function (g) { return g.id === idG; })[0];
+      if (!grupoG) irAlPaisDelGrupo(idG);
       // Si se llega desde la ficha, "volver" es como el botón atrás del móvil.
       var desdeFicha = pantallaActual === 'ficha';
       Panel.pintarGestionar(el.contenidoGestionar, grupoG, function () {
         if (desdeFicha && history.length > 1) history.back();
         else location.hash = grupoG ? '#/grupo/' + encodeURIComponent(grupoG.id) : '#/explorar';
       });
-      document.title = (grupoG ? '¿Es tu grupo? · ' + grupoG.nombre : '¿Es tu grupo?') + ' · Backline';
+      document.title = (grupoG ? T('¿Es tu grupo?') + ' · ' + grupoG.nombre : T('¿Es tu grupo?')) + ' · Backline';
       mostrar('gestionar');
       window.scrollTo(0, 0);
       return;
@@ -1451,7 +1583,7 @@
 
     if (partes[0] === 'acceso') {
       Panel.pintarAcceso(el.contenidoAcceso);
-      document.title = 'Acceso · Backline';
+      document.title = T('Acceso') + ' · Backline';
       mostrar('acceso');
       window.scrollTo(0, 0);
       return;
@@ -1459,7 +1591,7 @@
 
     if (partes[0] === 'panel') {
       Panel.pintarPanel(el.contenidoPanel, partes);
-      document.title = 'Mi panel · Backline';
+      document.title = T('Mi panel') + ' · Backline';
       mostrar('panel');
       window.scrollTo(0, 0);
       return;
@@ -1468,7 +1600,8 @@
     // Kit para grupos: no es pestaña, se llega por enlace o desde "Mi panel".
     if (partes[0] === 'kit') {
       var grupoK = Kit.pintar(el.contenidoKit, partes[1] ? decodeURIComponent(partes[1]) : '', pantallaActual === 'panel');
-      document.title = (grupoK ? 'Kit de ' + grupoK.nombre : 'Kit para grupos') + ' · Backline';
+      if (partes[1] && !grupoK) irAlPaisDelGrupo(decodeURIComponent(partes[1]));
+      document.title = (grupoK ? T('Kit de {grupo}', { grupo: grupoK.nombre }) : T('Kit para grupos')) + ' · Backline';
       mostrar('kit');
       window.scrollTo(0, 0);
       return;
@@ -1478,13 +1611,13 @@
       mostrar('sobre');
       window.scrollTo(0, 0);
       Sobre.pintar(el.contenidoSobre, partes[1] === 'apoyo');
-      document.title = 'Sobre Backline';
+      document.title = T('Sobre Backline');
       return;
     }
 
     if (partes[0] === 'mis-grupos') {
       pintarMisGrupos();
-      document.title = 'Mis grupos · Backline';
+      document.title = T('Mis grupos') + ' · Backline';
       mostrar('mis-grupos');
       window.scrollTo(0, scrolls['mis-grupos']);
       return;
@@ -1637,7 +1770,7 @@
   function numeroPestana(n) {
     el.puntoMisGrupos.textContent = n ? String(n) : '';
     el.puntoMisGrupos.hidden = !n;
-    if (n) el.pestanaMisGrupos.setAttribute('aria-label', 'Mis grupos, ' + n + (n === 1 ? ' solicitud pendiente' : ' solicitudes pendientes'));
+    if (n) el.pestanaMisGrupos.setAttribute('aria-label', n === 1 ? T('Mis grupos, 1 solicitud pendiente') : T('Mis grupos, {n} solicitudes pendientes', { n: n }));
     else el.pestanaMisGrupos.removeAttribute('aria-label');
   }
   function actualizarAcceso() {
@@ -1645,7 +1778,7 @@
     var conPanel = !!(cuenta && (cuenta.admin || grupos.some(function (g) {
       return (cuenta.grupos || []).indexOf(g.id) !== -1;
     })));
-    el.enlaceAcceso.textContent = conPanel ? 'Mi panel' : 'Acceso';
+    el.enlaceAcceso.textContent = conPanel ? T('Mi panel') : T('Acceso');
     el.enlaceAcceso.href = conPanel ? '#/panel' : '#/acceso';
     // Quien gestiona un grupo lo ve destacado; para el resto es un enlace discreto.
     el.enlaceAcceso.classList.toggle('con-panel', conPanel);
@@ -1663,7 +1796,7 @@
       punto.setAttribute('aria-hidden', 'true');
       el.enlaceAcceso.appendChild(document.createTextNode(' '));
       el.enlaceAcceso.appendChild(punto);
-      el.enlaceAcceso.setAttribute('aria-label', 'Mi panel, ' + n + (n === 1 ? ' solicitud pendiente' : ' solicitudes pendientes'));
+      el.enlaceAcceso.setAttribute('aria-label', n === 1 ? T('Mi panel, 1 solicitud pendiente') : T('Mi panel, {n} solicitudes pendientes', { n: n }));
     }, function () { /* sin conexión: sin número */ });
   }
   Nube.alCambiarCuenta(actualizarAcceso);
@@ -1686,7 +1819,7 @@
   function botonBorrar(entrada) {
     var b = crear('button', 'buscador-borrar', '\u2715');
     b.type = 'button';
-    b.setAttribute('aria-label', 'Borrar la búsqueda');
+    b.setAttribute('aria-label', T('Borrar la búsqueda'));
     function actualizar() { b.hidden = !entrada.value; }
     b.addEventListener('click', function () {
       entrada.value = '';
@@ -1734,69 +1867,118 @@
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-  // Dentro de la app de las tiendas se piden a la web publicada (nativa.js).
-  (window.Nativa ? Nativa.datos('grupos.json') : fetch('grupos.json'))
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function (datos) {
-      grupos = (datos.grupos || []).concat([GRUPO_REVISION])
-        .map(function (g, i) {
-          g._nombre = normalizar(g.nombre);
-          g._familias = familiasDe(g.estilos);
-          g._zona = Zonas.zonaDe(g.ciudad);
-          // Para saber cuáles son los más nuevos (el grupo de revisión, el último).
-          g._ordenOriginal = g === GRUPO_REVISION ? -1 : i;
-          return g;
-        })
-        .sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); })
-        .map(function (g, i) {
-          g._acento = i % 2 ? 'acento-ambar' : 'acento-cian';
-          return g;
-        });
-      // Ciudades personalizadas: si un grupo ha cambiado su localización desde
-      // el panel, se aplica sobre el objeto del grupo para que todas las
-      // pantallas (listas, fichas, filtro por zona) la vean.
-      var ids = grupos.map(function (g) { return g.id; });
-      Promise.all([
-        Nube.leerCiudades(ids).catch(function () { return {}; }),
-        Nube.leerFotosPerfil(ids).catch(function () { return {}; })
-      ]).then(function (r) {
-        var mapaCiudades = r[0];
-        var mapaFotos = r[1];
-        grupos.forEach(function (g) {
-          if (mapaCiudades[g.id]) {
-            g.ciudad = mapaCiudades[g.id];
-            g._zona = Zonas.zonaDe(g.ciudad);
-          }
-          if (mapaFotos[g.id]) g.portada = mapaFotos[g.id];
-        });
-      }).then(function () {
-        pintarControlesExplorar();
-        pintarLista();
-        window.addEventListener('hashchange', alCambiarRuta);
-        alCambiarRuta();
+  // Busca en qué país está un grupo (para enlaces y avisos de grupos de otro
+  // país). Devuelve el código del país o null.
+  function paisDelGrupo(id) {
+    var paises = Pais.lista();
+    return paises.reduce(function (anterior, p) {
+      return anterior.then(function (hallado) {
+        if (hallado) return hallado;
+        return pedirDatos(p.datos).then(function (r) { return r.ok ? r.json() : { grupos: [] }; })
+          .then(function (d) {
+            return (d.grupos || []).some(function (g) { return g.id === id; }) ? p.codigo : null;
+          }, function () { return null; });
       });
+    }, Promise.resolve(null));
+  }
 
-      // Pedir conciertos próximos de todos los grupos para Explorar.
-      Nube.proximasFechas(null).then(function (fechas) {
-        fechas.forEach(function (f) {
-          var id = f.publicacion.grupo_id;
-          // Guardar la fecha más próxima de cada grupo.
-          if (!gruposConConcierto[id] || f.fecha < gruposConConcierto[id]) {
-            gruposConConcierto[id] = f.fecha;
-          }
-        });
-        conciertosListos = true;
-        pintarControlesExplorar();
-        if (estado.orden === 'conciertos') pintarLista();
-      }, function () { /* sin conexión: no pasa nada, el orden "Con conciertos" no aparece */ });
-    })
-    .catch(function () {
-      el.aviso.textContent = 'No se han podido cargar los grupos. Revisa la conexión y vuelve a intentarlo.';
-      el.aviso.hidden = false;
+  // Se abre un grupo que no es del país elegido: si es de otro país
+  // disponible, se cambia a ese país y se abre allí.
+  function irAlPaisDelGrupo(id) {
+    if (!pais || Pais.lista().length < 2) return;
+    paisDelGrupo(id).then(function (c) {
+      if (c && c !== pais.codigo && Pais.elegir(c)) location.reload();
     });
+  }
+
+  // Los datos de un país: dentro de la app de las tiendas se piden a la web
+  // publicada (nativa.js); en la web, al mismo sitio.
+  function pedirDatos(archivo) {
+    return window.Nativa ? Nativa.datos(archivo) : fetch(archivo);
+  }
+
+  function cargarGrupos() {
+    estado.zona = leerZona();
+    pintarCabeceraPais();
+    pedirDatos(pais.datos)
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (datos) {
+        // El grupo de prueba de los revisores de las tiendas solo existe en España.
+        grupos = (datos.grupos || []).concat(pais.codigo === 'es' ? [GRUPO_REVISION] : [])
+          .map(function (g, i) {
+            g._nombre = normalizar(g.nombre);
+            g._familias = familiasDe(g.estilos);
+            g._zona = Zonas.zonaDe(g.ciudad, pais.codigo);
+            // Para saber cuáles son los más nuevos (el grupo de revisión, el último).
+            g._ordenOriginal = g === GRUPO_REVISION ? -1 : i;
+            return g;
+          })
+          .sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); })
+          .map(function (g, i) {
+            g._acento = i % 2 ? 'acento-ambar' : 'acento-cian';
+            return g;
+          });
+        // Ciudades personalizadas: si un grupo ha cambiado su localización desde
+        // el panel, se aplica sobre el objeto del grupo para que todas las
+        // pantallas (listas, fichas, filtro por zona) la vean.
+        var ids = grupos.map(function (g) { return g.id; });
+        Promise.all([
+          Nube.leerCiudades(ids).catch(function () { return {}; }),
+          Nube.leerFotosPerfil(ids).catch(function () { return {}; })
+        ]).then(function (r) {
+          var mapaCiudades = r[0];
+          var mapaFotos = r[1];
+          grupos.forEach(function (g) {
+            if (mapaCiudades[g.id]) {
+              g.ciudad = mapaCiudades[g.id];
+              g._zona = Zonas.zonaDe(g.ciudad, pais.codigo);
+            }
+            if (mapaFotos[g.id]) g.portada = mapaFotos[g.id];
+          });
+        }).then(function () {
+          pintarControlesExplorar();
+          pintarLista();
+          window.addEventListener('hashchange', alCambiarRuta);
+          alCambiarRuta();
+        });
+
+        // Pedir conciertos próximos de todos los grupos para Explorar.
+        Nube.proximasFechas(null).then(function (fechas) {
+          fechas.forEach(function (f) {
+            var id = f.publicacion.grupo_id;
+            // Guardar la fecha más próxima de cada grupo.
+            if (!gruposConConcierto[id] || f.fecha < gruposConConcierto[id]) {
+              gruposConConcierto[id] = f.fecha;
+            }
+          });
+          conciertosListos = true;
+          pintarControlesExplorar();
+          if (estado.orden === 'conciertos') pintarLista();
+        }, function () { /* sin conexión: no pasa nada, el orden "Con conciertos" no aparece */ });
+      })
+      .catch(function () {
+        el.aviso.textContent = T('No se han podido cargar los grupos. Revisa la conexión y vuelve a intentarlo.');
+        el.aviso.hidden = false;
+      });
+  }
+
+  // Arranque: con país elegido, se cargan sus grupos. Sin país: si llega con
+  // el enlace de un grupo, se entra en el país de ese grupo; si no, selector.
+  (function empezar() {
+    if (pais) { cargarGrupos(); arrancar(); return; }
+    var m = /^#\/(?:grupo|kit|gestionar)\/([^\/?#]+)/.exec(location.hash);
+    if (!m) { mostrarSelectorPais(); return; }
+    paisDelGrupo(decodeURIComponent(m[1])).then(function (c) {
+      if (c && Pais.elegir(c)) {
+        if (recargarSiCambiaIdioma()) return;
+        pais = Pais.actual(); cargarGrupos(); arrancar();
+      }
+      else mostrarSelectorPais();
+    });
+  })();
 
   // Guarda la app en el móvil para que cargue rápido y se pueda instalar.
   // sw.js guarda cada versión entera; cuando hay una nueva completa, la
