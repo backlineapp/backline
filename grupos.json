@@ -9630,8 +9630,15 @@
    "youtube": "https://www.youtube.com/@undertaiga9300",
    "web": "",
    "discografia": "Ecstasy, Bones, The Veil, Fading Light, One Will",
-   "portada": "https://f4.bcbits.com/img/a3556010379_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a3215551957_16.jpg",
    "discos": [
+    {
+     "titulo": "The Unbearable Light",
+     "anio": "",
+     "tipo": "disco",
+     "enlace": "https://undertaiga.bandcamp.com/album/the-unbearable-light",
+     "portada": "https://f4.bcbits.com/img/a3215551957_16.jpg"
+    },
     {
      "titulo": "Ecstasy",
      "anio": "2025",
