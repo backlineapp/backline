@@ -10478,8 +10478,15 @@
    "youtube": "https://www.youtube.com/@phantomspell",
    "web": "",
    "discografia": "Immortal's Requiem, Tales From the Black Spire, Heather & Hearth",
-   "portada": "https://f4.bcbits.com/img/a2671329826_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a3487744393_16.jpg",
    "discos": [
+    {
+     "titulo": "Live In Athens",
+     "anio": "",
+     "tipo": "disco",
+     "enlace": "https://phantomspell.bandcamp.com/album/live-in-athens",
+     "portada": "https://f4.bcbits.com/img/a3487744393_16.jpg"
+    },
     {
      "titulo": "Heather & Hearth",
      "anio": "2025",
