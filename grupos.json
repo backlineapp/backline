@@ -1,6 +1,6 @@
 {
- "total": 317,
- "actualizado": "2026-11-30",
+ "total": 318,
+ "actualizado": "2026-12-09",
  "grupos": [
   {
    "id": "el-altar-del-holocausto",
@@ -17582,6 +17582,37 @@
      "tipo": "disco",
      "enlace": "https://herra.bandcamp.com/album/herra",
      "portada": "https://f4.bcbits.com/img/a2728818501_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "the-whisper",
+   "nombre": "The Whisper",
+   "estilos": "Rock / Soul / Rock alternativo",
+   "ciudad": "Barcelona",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://thewhisperbcn.bandcamp.com",
+   "spotify": "",
+   "apple_music": "https://music.apple.com/es/album/find-a-way-in-ep/6812033479",
+   "youtube": "",
+   "web": "",
+   "discografia": "Find a Way In, Silence",
+   "portada": "https://f4.bcbits.com/img/a3071695745_16.jpg",
+   "discos": [
+    {
+     "titulo": "Find a Way In",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://thewhisperbcn.bandcamp.com/album/find-a-way-in",
+     "portada": "https://f4.bcbits.com/img/a3071695745_16.jpg"
+    },
+    {
+     "titulo": "Silence",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://thewhisperbcn.bandcamp.com/album/silence",
+     "portada": "https://f4.bcbits.com/img/a1516310764_16.jpg"
     }
    ]
   }
