@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>O melhor de 2026 · Backline</title>
+  <meta name="description" content="12 discos de 2026 da cena underground de rock e metal, escolhidos no Backline. Ouve-os e compra-os no Bandcamp.">
+  <meta name="theme-color" content="#0B0E13">
+  <meta property="og:title" content="O melhor de 2026 · Backline">
+  <meta property="og:description" content="12 discos da cena underground. Ouve-os e compra-os no Bandcamp.">
+  <meta property="og:image" content="https://backlineapp.github.io/backline/o-melhor-2026.png">
+  <meta property="og:url" content="https://backlineapp.github.io/backline/o-melhor-2026">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Backline">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    @font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(fuentes/inter-latin-wght-normal.woff2) format('woff2');}
+    @font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(fuentes/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-024F;}
+    @font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url(fuentes/space-grotesk-latin-wght-normal.woff2) format('woff2');}
+    @font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url(fuentes/space-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-024F;}
+    :root{--fondo:#0B0E13;--hondo:#05070A;--sup:#141922;--sup2:#1C2430;--linea:#252E3B;--texto:#EAEEF4;--tenue:#8592A6;--ambar:#E8A13A;--cian:#4FC4D6;--titulos:'Space Grotesk','Inter',-apple-system,system-ui,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--hondo)}
+    body{background:radial-gradient(ellipse at 50% 0%,#132029 0%,var(--fondo) 45%,var(--hondo) 100%) fixed;color:var(--texto);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.5;min-height:100vh}
+    a{color:inherit}
+    .envoltorio{max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px 56px}
+    /* Cabecera: el pase de backstage */
+    .pase{position:relative;max-width:560px;margin:0 auto;border:1px solid var(--linea);border-radius:22px;background:linear-gradient(170deg,var(--sup2),var(--sup));box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden;text-align:center}
+    .pase::before{content:'';position:absolute;top:16px;left:50%;width:64px;height:12px;margin-left:-32px;border-radius:6px;background:var(--hondo);box-shadow:inset 0 2px 4px rgba(0,0,0,.85)}
+    .pase-cuerpo{padding:54px 26px 26px}
+    .pase-cuerpo img{width:min(220px,60%)}
+    h1{font-family:var(--titulos);font-weight:700;font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.01em;margin-top:18px}
+    h1 span{color:var(--ambar)}
+    .entradilla{color:var(--tenue);margin-top:10px;font-size:16px}
+    .banda{background:var(--ambar);color:var(--fondo);font-family:var(--titulos);font-weight:700;font-size:15px;letter-spacing:.32em;text-indent:.32em;padding:16px 0}
+    /* Qué es Backline */
+    .que-es{max-width:560px;margin:22px auto 0;padding:18px 20px;border:1px solid var(--linea);border-radius:16px;background:var(--sup);text-align:center}
+    .que-es p{color:var(--tenue);font-size:15px}
+    .que-es strong{color:var(--texto)}
+    .tiendas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+    .boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--linea);background:var(--sup2);color:var(--texto)}
+    .boton-ambar{background:var(--ambar);border-color:var(--ambar);color:var(--fondo)}
+    .boton-cian{background:transparent;border-color:rgba(79,196,214,.45);color:var(--cian)}
+    /* Discos */
+    .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:34px}
+    .disco{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:16px;background:var(--sup);overflow:hidden}
+    .disco img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--sup2)}
+    .disco-texto{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+    .grupo{font-family:var(--titulos);font-weight:700;font-size:20px;line-height:1.15}
+    .titulo{color:var(--ambar);font-weight:600}
+    .detalle{color:var(--tenue);font-size:13px}
+    .frase{font-size:15px;margin-top:8px;color:var(--texto)}
+    .acciones{display:flex;gap:8px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
+    .acciones .boton{flex:1 1 auto;white-space:nowrap;font-size:14px;padding:10px 14px}
+    .pie{text-align:center;color:var(--tenue);font-size:14px;margin-top:40px}
+    .pie a{color:var(--cian);text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="envoltorio">
+    <header class="pase">
+      <div class="pase-cuerpo">
+        <img src="logo.svg" alt="Backline">
+        <h1>O melhor de <span>2026</span></h1>
+        <p class="entradilla">12 discos da cena underground</p>
+      </div>
+      <div class="banda">ALL ACCESS · 2026</div>
+    </header>
+
+    <section class="que-es">
+      <p>O <strong>Backline</strong> é uma app gratuita para seguir as bandas da cena underground de rock e metal: os seus discos, vídeos e concertos num só sítio. Sem publicidade e sem algoritmos.</p>
+      <div class="tiendas">
+        <a class="boton boton-ambar" href="https://apps.apple.com/app/backline/id6830543480">App Store</a>
+        <a class="boton boton-ambar" href="https://play.google.com/store/apps/details?id=io.github.backlineapp">Google Play</a>
+        <a class="boton" href="./">Abrir na web</a>
+      </div>
+    </section>
+
+    <section class="rejilla" id="discos" aria-label="Os 12 discos"></section>
+
+    <p class="pie">Uma seleção do <a href="./">Backline</a>. Apoia as bandas: compra os seus discos.</p>
+  </main>
+
+  <script>
+    var DISCOS = [
+  {
+    "id": "daymoon",
+    "grupo": "Daymoon",
+    "disco": "WEDNESDAY",
+    "estilos": "Rock progressivo / Art rock",
+    "ciudad": "Sintra",
+    "enlace": "https://daymoon.bandcamp.com/album/wednesday",
+    "portada": "https://f4.bcbits.com/img/a1920736913_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "mostly-nothing",
+    "grupo": "Mostly Nothing",
+    "disco": "Optimistic",
+    "estilos": "Rock progressivo / Metal progressivo instrumental",
+    "ciudad": "Guimarães",
+    "enlace": "https://mostlynothing.bandcamp.com/album/optimistic",
+    "portada": "https://f4.bcbits.com/img/a1881523358_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "apotheus",
+    "grupo": "Apotheus",
+    "disco": "The Complex Permutation",
+    "estilos": "Metal progressivo melódico",
+    "ciudad": "Paços de Ferreira",
+    "enlace": "https://apotheus.bandcamp.com/album/the-complex-permutation",
+    "portada": "https://f4.bcbits.com/img/a4018426405_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "this-penguin-can-fly",
+    "grupo": "This Penguin Can Fly",
+    "disco": "Now",
+    "estilos": "Post-rock / Math rock / Prog",
+    "ciudad": "Guimarães",
+    "enlace": "https://thispenguincanfly.bandcamp.com/album/now",
+    "portada": "https://f4.bcbits.com/img/a0241570754_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "first-breath-after-coma",
+    "grupo": "First Breath After Coma",
+    "disco": "A Residência",
+    "estilos": "Post-rock / Indie",
+    "ciudad": "Leiria",
+    "enlace": "https://fbac.bandcamp.com/album/a-resid-ncia",
+    "portada": "https://f4.bcbits.com/img/a1053895381_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "alcatune",
+    "grupo": "ALCATUNE",
+    "disco": "Re-entry Guidance For A Crash",
+    "estilos": "Post-rock / Ambient",
+    "ciudad": "Lisboa",
+    "enlace": "https://alcatune.bandcamp.com/album/re-entry-guidance-for-a-crash",
+    "portada": "https://f4.bcbits.com/img/a1309202154_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "thrownness",
+    "grupo": "Thrownness",
+    "disco": "Marrow Part II: A Fire Through The Ether",
+    "estilos": "Sludge / Post-metal",
+    "ciudad": "Lisboa",
+    "enlace": "https://thrownnessofficial.bandcamp.com/album/marrow-part-ii-a-fire-through-the-ether",
+    "portada": "https://f4.bcbits.com/img/a0880726012_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "lord-of-confusion",
+    "grupo": "Lord of Confusion",
+    "disco": "The Weight Of Life",
+    "estilos": "Doom metal / Psicadelismo",
+    "ciudad": "Leiria",
+    "enlace": "https://lordofconfusion.bandcamp.com/album/the-weight-of-life",
+    "portada": "https://f4.bcbits.com/img/a2877653998_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "orangotango",
+    "grupo": "ORANGOTANGO",
+    "disco": "Empyrean",
+    "estilos": "Rock progressivo / Psicadelismo / Stoner",
+    "ciudad": "Porto",
+    "enlace": "https://orangotango.bandcamp.com/album/empyrean",
+    "portada": "https://f4.bcbits.com/img/a2358326830_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "jesus-the-snake",
+    "grupo": "Jesus the Snake",
+    "disco": "Ethereal Waters",
+    "estilos": "Rock psicadélico instrumental / Stoner",
+    "ciudad": "Vizela",
+    "enlace": "https://jesusthesnake.bandcamp.com/album/ethereal-waters-2",
+    "portada": "https://f4.bcbits.com/img/a2476048548_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "the-black-wizards",
+    "grupo": "The Black Wizards",
+    "disco": "Force Majeure & The Acts Of God",
+    "estilos": "Stoner / Heavy psych / Blues rock",
+    "ciudad": "Porto",
+    "enlace": "https://theblackwizards.bandcamp.com/album/force-majeure-the-acts-of-god",
+    "portada": "https://f4.bcbits.com/img/a0656214431_10.jpg",
+    "frase": ""
+  },
+  {
+    "id": "travo",
+    "grupo": "TRAVO",
+    "disco": "WASTELAND",
+    "estilos": "Heavy psych / Space rock / Garage",
+    "ciudad": "Braga",
+    "enlace": "https://travoband.bandcamp.com/album/wasteland",
+    "portada": "https://f4.bcbits.com/img/a2936911255_10.jpg",
+    "frase": ""
+  }
+];
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    document.getElementById('discos').innerHTML = DISCOS.map(function (d) {
+      var tienda = d.enlace.indexOf('bandcamp.com') > -1 ? 'Ouvir e comprar' : 'Ouvir no Apple Music';
+      return '<article class="disco">' +
+        '<a href="' + esc(d.enlace) + '"><img src="' + esc(d.portada) + '" alt="Capa de ' + esc(d.disco) + ', de ' + esc(d.grupo) + '" loading="lazy"></a>' +
+        '<div class="disco-texto">' +
+          '<div class="grupo">' + esc(d.grupo) + '</div>' +
+          '<div class="titulo">' + esc(d.disco) + '</div>' +
+          '<div class="detalle">' + esc(d.estilos) + ' · ' + esc(d.ciudad) + '</div>' +
+          (d.frase ? '<p class="frase">' + esc(d.frase) + '</p>' : '') +
+          '<div class="acciones">' +
+            '<a class="boton boton-ambar" href="' + esc(d.enlace) + '">' + tienda + '</a>' +
+            '<a class="boton boton-cian" href="grupo/' + esc(d.id) + '/">Ver no Backline</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  </script>
+</body>
+</html>
