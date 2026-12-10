@@ -1,7 +1,7 @@
 {
  "pais": "pt",
  "total": 78,
- "actualizado": "2026-12-03",
+ "actualizado": "2026-12-10",
  "grupos": [
   {
    "id": "men-eater",
@@ -1985,28 +1985,28 @@
    "estilos": "Post-rock",
    "ciudad": "Barcelos",
    "estado": "Activo",
-   "enlace_principal": "Spotify",
-   "bandcamp": "",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://okkurmusic.bandcamp.com",
    "spotify": "https://open.spotify.com/artist/08rueeOrhj9dED1l9cMwYF",
    "apple_music": "https://music.apple.com/pt/artist/okkur/896776358",
    "youtube": "https://www.youtube.com/@Okkurmusic",
    "web": "",
-   "discografia": "Whispering Mountain (2020)",
-   "portada": "https://i.scdn.co/image/ab67616d0000b273b3b35f97b3e8ea364a5f9d2f",
+   "discografia": "Whispering Mountain (2014)",
+   "portada": "https://f4.bcbits.com/img/a1446916674_16.jpg",
    "discos": [
     {
      "titulo": "Whispering Mountain",
-     "anio": "2020",
+     "anio": "2014",
      "tipo": "disco",
-     "enlace": "https://open.spotify.com/album/2fmrOq5rr5HhnyZRgxY0yb",
-     "portada": "https://i.scdn.co/image/ab67616d0000b273b3b35f97b3e8ea364a5f9d2f"
+     "enlace": "https://okkurmusic.bandcamp.com/album/whispering-mountain",
+     "portada": "https://f4.bcbits.com/img/a1446916674_16.jpg"
     },
     {
      "titulo": "Sparkles Of White Light",
-     "anio": "2020",
+     "anio": "2014",
      "tipo": "single",
-     "enlace": "https://open.spotify.com/album/6zWCNFclbBBisAFmKzHv9w",
-     "portada": "https://i.scdn.co/image/ab67616d0000b2731d1d719433905a32351a817c"
+     "enlace": "https://okkurmusic.bandcamp.com/album/sparkles-of-white-light",
+     "portada": "https://f4.bcbits.com/img/a3368236150_16.jpg"
     }
    ]
   },
@@ -2016,21 +2016,21 @@
    "estilos": "Post-rock",
    "ciudad": "Vale de Cambra",
    "estado": "Activo",
-   "enlace_principal": "Spotify",
-   "bandcamp": "",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://catacombeofficial.bandcamp.com",
    "spotify": "https://open.spotify.com/artist/0q2QIvplNdFvaOyW6TtSYu",
    "apple_music": "https://music.apple.com/pt/artist/catacombe/288075931",
    "youtube": "",
    "web": "",
    "discografia": "Scintilla (2019), Quidam (2014), Kinetic (2010), Memoirs (2012 Special Edition) (2008)",
-   "portada": "https://i.scdn.co/image/ab67616d0000b273a2bcccc15563cec29ecbe9d7",
+   "portada": "https://f4.bcbits.com/img/a3155374212_16.jpg",
    "discos": [
     {
      "titulo": "Scintilla",
      "anio": "2019",
      "tipo": "disco",
-     "enlace": "https://open.spotify.com/album/4k6B4VH65Zf2o7z7G4ZSDt",
-     "portada": "https://i.scdn.co/image/ab67616d0000b273a2bcccc15563cec29ecbe9d7"
+     "enlace": "https://catacombeofficial.bandcamp.com/album/scintilla",
+     "portada": "https://f4.bcbits.com/img/a3155374212_16.jpg"
     },
     {
      "titulo": "Carrossel",
@@ -2043,22 +2043,22 @@
      "titulo": "Quidam",
      "anio": "2014",
      "tipo": "disco",
-     "enlace": "https://open.spotify.com/album/4VtNMnQqWLEUVInThWz3nC",
-     "portada": "https://i.scdn.co/image/ab67616d0000b273329b078b6322e82ffbe723e8"
+     "enlace": "https://catacombeofficial.bandcamp.com/album/quidam",
+     "portada": "https://f4.bcbits.com/img/a0637630418_16.jpg"
     },
     {
      "titulo": "Kinetic",
      "anio": "2010",
      "tipo": "disco",
-     "enlace": "https://open.spotify.com/album/2DuUu70Wye2HkyqeuC3zDH",
-     "portada": "https://i.scdn.co/image/ab67616d0000b27399fccb666f60b4c4877b46f6"
+     "enlace": "https://catacombeofficial.bandcamp.com/album/kinetic",
+     "portada": "https://f4.bcbits.com/img/a4115498294_16.jpg"
     },
     {
      "titulo": "Memoirs (2012 Special Edition)",
      "anio": "2008",
      "tipo": "disco",
-     "enlace": "https://open.spotify.com/album/5KkrNeEo9VuGejDdmLKli1",
-     "portada": "https://i.scdn.co/image/ab67616d0000b273e079b7eae196dec24983f22d"
+     "enlace": "https://catacombeofficial.bandcamp.com/album/memoirs",
+     "portada": "https://f4.bcbits.com/img/a3552792607_16.jpg"
     }
    ]
   },
@@ -2420,44 +2420,44 @@
    "id": "disaffected",
    "nombre": "Disaffected",
    "estilos": "Metal progressivo / Death metal",
-   "ciudad": "Portugal",
+   "ciudad": "Lisboa",
    "estado": "Activo",
-   "enlace_principal": "Spotify",
-   "bandcamp": "",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://disaffectedmetal.bandcamp.com",
    "spotify": "https://open.spotify.com/artist/0U8qM9TfCWf5LLixjriW6F",
    "apple_music": "https://music.apple.com/pt/artist/disaffected/1807149266",
    "youtube": "https://www.youtube.com/@disaffected_official",
    "web": "",
-   "discografia": "Spiritual Humanized Technology (2025), The Trinity Threshold (2018), Vast (Deluxe Edition) (2015), Rebirth (2012), Social Necrosis (2009)",
-   "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/32/1a/b6321ace-f720-ce89-1a00-eff5e1518eb7/199999480815.png/600x600bb.jpg",
+   "discografia": "Spiritual Humanized Technology (2025), The Trinity Threshold (2017), Vast (Deluxe Edition) (2015), Rebirth (2012), Social Necrosis (2009)",
+   "portada": "https://f4.bcbits.com/img/a1251870739_16.jpg",
    "discos": [
     {
      "titulo": "Spiritual Humanized Technology",
      "anio": "2025",
      "tipo": "disco",
-     "enlace": "https://music.apple.com/pt/album/spiritual-humanized-technology/1854031065",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/32/1a/b6321ace-f720-ce89-1a00-eff5e1518eb7/199999480815.png/600x600bb.jpg"
+     "enlace": "https://disaffectedmetal.bandcamp.com/album/spiritual-humanized-technology",
+     "portada": "https://f4.bcbits.com/img/a1251870739_16.jpg"
     },
     {
      "titulo": "The Trinity Threshold",
-     "anio": "2018",
+     "anio": "2017",
      "tipo": "disco",
-     "enlace": "https://music.apple.com/pt/album/the-trinity-threshold/1369609371",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/5e/c8/8c/5ec88cba-e3c2-b1a5-1373-93f9245cccaa/3d44fc53-ecb4-45fb-a33e-6c9471bb03bd.jpg/600x600bb.jpg"
+     "enlace": "https://disaffectedmetal.bandcamp.com/album/the-trinity-threshold",
+     "portada": "https://f4.bcbits.com/img/a1812276249_16.jpg"
     },
     {
      "titulo": "Vast (Deluxe Edition)",
      "anio": "2015",
      "tipo": "disco",
-     "enlace": "https://music.apple.com/pt/album/vast-deluxe-edition/1371774243",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/72/6a/dd/726adde6-c041-91e1-31b2-3e344bdf7ab1/75a93842-809e-4b0d-a61e-4511b10f1b78.jpg/600x600bb.jpg"
+     "enlace": "https://disaffectedmetal.bandcamp.com/album/vast",
+     "portada": "https://f4.bcbits.com/img/a2090111943_16.jpg"
     },
     {
      "titulo": "Rebirth",
      "anio": "2012",
      "tipo": "disco",
-     "enlace": "https://music.apple.com/pt/album/rebirth/1222106961",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/49/c7/0f/49c70f34-1ca6-7bbb-4da3-52592536bf3e/cover.jpg/600x600bb.jpg"
+     "enlace": "https://disaffectedmetal.bandcamp.com/album/rebirth",
+     "portada": "https://f4.bcbits.com/img/a4030971414_16.jpg"
     },
     {
      "titulo": "Social Necrosis",
@@ -2927,56 +2927,56 @@
    "estilos": "Stoner / Doom / Prog",
    "ciudad": "Coimbra",
    "estado": "Activo",
-   "enlace_principal": "Spotify",
-   "bandcamp": "",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://musicfjords.bandcamp.com",
    "spotify": "https://open.spotify.com/artist/0nVHpcMws5QQMJV0KxUtZC",
    "apple_music": "https://music.apple.com/pt/artist/fjords/1506465724",
    "youtube": "",
    "web": "",
    "discografia": "Gehenna (2026), Live Na Loja (2020), Fjords (2020)",
-   "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/cd/12/decd1230-a461-1ff9-9841-b59f759f1c5e/artwork.jpg/600x600bb.jpg",
+   "portada": "https://f4.bcbits.com/img/a1134381918_16.jpg",
    "discos": [
     {
      "titulo": "Gehenna",
      "anio": "2026",
      "tipo": "disco",
-     "enlace": "https://music.apple.com/pt/album/gehenna/1869951562",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/cd/12/decd1230-a461-1ff9-9841-b59f759f1c5e/artwork.jpg/600x600bb.jpg"
+     "enlace": "https://musicfjords.bandcamp.com/album/gehenna",
+     "portada": "https://f4.bcbits.com/img/a1134381918_16.jpg"
     },
     {
      "titulo": "Purgatorio",
      "anio": "2025",
      "tipo": "single",
-     "enlace": "https://music.apple.com/pt/album/purgatorio-single/1852507853",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/85/89/52/858952db-9b2f-212e-f86c-90e6d3447f21/artwork.jpg/600x600bb.jpg"
+     "enlace": "https://musicfjords.bandcamp.com/track/purgatorio",
+     "portada": "https://f4.bcbits.com/img/a0930660131_16.jpg"
     },
     {
      "titulo": "Dagon",
      "anio": "2023",
      "tipo": "single",
-     "enlace": "https://music.apple.com/pt/album/dagon-single/1663999166",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/af/8b/55/af8b5592-6692-5f1a-fa55-c598cc1ffc19/artwork.jpg/600x600bb.jpg"
+     "enlace": "https://musicfjords.bandcamp.com/track/dagon",
+     "portada": "https://f4.bcbits.com/img/a2428474332_16.jpg"
     },
     {
      "titulo": "Dunes",
      "anio": "2020",
      "tipo": "single",
-     "enlace": "https://music.apple.com/pt/album/dunes-single/1539978552",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/5e/a4/b8/5ea4b838-69dc-52e4-3159-a2f23df9eb35/artwork.jpg/600x600bb.jpg"
+     "enlace": "https://musicfjords.bandcamp.com/album/dunes",
+     "portada": "https://f4.bcbits.com/img/a2155679277_16.jpg"
     },
     {
      "titulo": "Live Na Loja",
      "anio": "2020",
      "tipo": "disco",
-     "enlace": "https://music.apple.com/pt/album/live-na-loja-live-na-loja-ep/1512822539",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/5b/ad/0d/5bad0d8c-132d-fdc2-683e-dcd774e17a5e/artwork.jpg/600x600bb.jpg"
+     "enlace": "https://musicfjords.bandcamp.com/album/live-na-loja",
+     "portada": "https://f4.bcbits.com/img/a1711863998_16.jpg"
     },
     {
      "titulo": "Fjords",
      "anio": "2020",
      "tipo": "disco",
-     "enlace": "https://music.apple.com/pt/album/fjords-ep/1506469099",
-     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/66/ae/6c/66ae6c72-6a7e-f5ba-2e2e-e400dccbacd7/artwork.jpg/600x600bb.jpg"
+     "enlace": "https://musicfjords.bandcamp.com/album/fjords",
+     "portada": "https://f4.bcbits.com/img/a0145665771_16.jpg"
     }
    ]
   },
