@@ -1,6 +1,6 @@
 {
- "total": 318,
- "actualizado": "2026-12-09",
+ "total": 319,
+ "actualizado": "2026-12-10",
  "grupos": [
   {
    "id": "el-altar-del-holocausto",
@@ -17620,6 +17620,121 @@
      "tipo": "disco",
      "enlace": "https://thewhisperbcn.bandcamp.com/album/silence",
      "portada": "https://f4.bcbits.com/img/a1516310764_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "endwalker",
+   "nombre": "Endwalker",
+   "estilos": "Metalcore progresivo / Djent / Metal progresivo",
+   "ciudad": "Madrid",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://endwalker.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "Idols Of Stone, Nigredo, Fragile, The Ascent, The Ghost Of Us, Kenopsia, The Hollow Feeling, Broken Together, Endwalker, Circadian, Revenant, Hellseeker, Speak In Tongues, The Lighthouse",
+   "portada": "https://f4.bcbits.com/img/a2734421385_16.jpg",
+   "discos": [
+    {
+     "titulo": "Idols Of Stone",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/idols-of-stone",
+     "portada": "https://f4.bcbits.com/img/a2734421385_16.jpg"
+    },
+    {
+     "titulo": "Nigredo",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/nigredo",
+     "portada": "https://f4.bcbits.com/img/a2494095570_16.jpg"
+    },
+    {
+     "titulo": "Fragile",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/fragile",
+     "portada": "https://f4.bcbits.com/img/a2630046441_16.jpg"
+    },
+    {
+     "titulo": "The Ascent",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/the-ascent",
+     "portada": "https://f4.bcbits.com/img/a3813753852_16.jpg"
+    },
+    {
+     "titulo": "The Ghost Of Us",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/the-ghost-of-us",
+     "portada": "https://f4.bcbits.com/img/a3799087185_16.jpg"
+    },
+    {
+     "titulo": "Kenopsia",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/kenopsia",
+     "portada": "https://f4.bcbits.com/img/a1304984868_16.jpg"
+    },
+    {
+     "titulo": "The Hollow Feeling",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/the-hollow-feeling",
+     "portada": "https://f4.bcbits.com/img/a3852175573_16.jpg"
+    },
+    {
+     "titulo": "Broken Together",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/broken-together",
+     "portada": "https://f4.bcbits.com/img/a0161011909_16.jpg"
+    },
+    {
+     "titulo": "Endwalker",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://endwalker.bandcamp.com/album/endwalker",
+     "portada": "https://f4.bcbits.com/img/a0318024393_16.jpg"
+    },
+    {
+     "titulo": "Circadian",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/circadian",
+     "portada": "https://f4.bcbits.com/img/a2428741468_16.jpg"
+    },
+    {
+     "titulo": "Revenant",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/revenant",
+     "portada": "https://f4.bcbits.com/img/a0113417802_16.jpg"
+    },
+    {
+     "titulo": "Hellseeker",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/hellseeker",
+     "portada": "https://f4.bcbits.com/img/a0810633167_16.jpg"
+    },
+    {
+     "titulo": "Speak In Tongues",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/speak-in-tongues",
+     "portada": "https://f4.bcbits.com/img/a0316004948_16.jpg"
+    },
+    {
+     "titulo": "The Lighthouse",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://endwalker.bandcamp.com/track/the-lighthouse",
+     "portada": "https://f4.bcbits.com/img/a0103113337_16.jpg"
     }
    ]
   }
