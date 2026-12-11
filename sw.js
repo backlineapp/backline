@@ -31,6 +31,7 @@ var CACHE = 'backline-v' + VERSION;
 var ARCHIVOS = [
   './',
   'index.html',
+  'nativa.js',
   'privacidad.html',
   'condiciones.html',
   'privacidade.html',
@@ -43,6 +44,7 @@ var ARCHIVOS = [
   'novedades.js',
   'panel.js',
   'kit.js',
+  'propinas.js',
   'sobre.js',
   'denuncias.js',
   'instalar.js',
