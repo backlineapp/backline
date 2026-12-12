@@ -7310,8 +7310,15 @@
    "youtube": "https://www.youtube.com/channel/UC2uXxJ202ib44wEF2Lm0brA/featured?view_as=subscriber",
    "web": "",
    "discografia": "1845",
-   "portada": "https://f4.bcbits.com/img/a2959500215_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a3507257252_16.jpg",
    "discos": [
+    {
+     "titulo": "Genesis",
+     "anio": "",
+     "tipo": "single",
+     "enlace": "https://driadeband.bandcamp.com/track/genesis",
+     "portada": "https://f4.bcbits.com/img/a3507257252_16.jpg"
+    },
     {
      "titulo": "1845",
      "anio": "2024",
