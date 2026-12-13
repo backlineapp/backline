@@ -2033,8 +2033,15 @@
    "youtube": "https://www.youtube.com/@aldertreeband",
    "web": "",
    "discografia": "Earthrise, Even the Mud Holds Beauty, Where the Light Hesitates, Sunshine, Sector Light Failure",
-   "portada": "https://f4.bcbits.com/img/a1449917141_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a4093952083_16.jpg",
    "discos": [
+    {
+     "titulo": "Without The Shedding Of Blood There Is No Forgiveness",
+     "anio": "",
+     "tipo": "disco",
+     "enlace": "https://aldertree.bandcamp.com/album/without-the-shedding-of-blood-there-is-no-forgiveness",
+     "portada": "https://f4.bcbits.com/img/a4093952083_16.jpg"
+    },
     {
      "titulo": "Sector light failure",
      "anio": "2026",
