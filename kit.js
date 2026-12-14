@@ -163,7 +163,7 @@
     [
       T('Entrad en Bandcamp con la cuenta del grupo y abrid vuestra página.'),
       T('Entrad en la edición del perfil y buscad la zona de enlaces (links), donde ya tenéis vuestro Spotify, vuestra web, etc.'),
-      T('Añadid uno nuevo con el nombre «Backline», pegad el enlace y guardad.')
+      T('Añadid uno nuevo, pegad el enlace y guardad. Bandcamp no deja poner nombre a los enlaces: aparecerá como «backlineapp.github.io».')
     ].forEach(function (p) { pasos.appendChild(crear('li', null, p)); });
     b2.appendChild(pasos);
     b2.appendChild(recuadro(enlace, 'kit-enlace'));

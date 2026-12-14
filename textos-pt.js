@@ -283,6 +283,16 @@
 
     // ---------- Instalar la app ----------
     'Instala Backline en tu móvil': 'Instala o Backline no teu telemóvel',
+    'Descarga Backline en tu móvil': 'Descarrega o Backline no teu telemóvel',
+    'Backline está en la App Store, gratis. Descárgala y recibirás en el móvil los conciertos y novedades de los grupos que sigas.':
+      'O Backline está na App Store, grátis. Descarrega-o e vais receber no telemóvel os concertos e as novidades das bandas que segues.',
+    'Backline está en Google Play, gratis. Descárgala y recibirás en el móvil los conciertos y novedades de los grupos que sigas.':
+      'O Backline está no Google Play, grátis. Descarrega-o e vais receber no telemóvel os concertos e as novidades das bandas que segues.',
+    'Descargar en la App Store': 'Descarregar na App Store',
+    'Descargar en Google Play': 'Descarregar no Google Play',
+    'Busca el grupo en Explorar y pulsa «Seguir».': 'Procura a banda em Explorar e toca em «Seguir».',
+    'Backline está pensada para el móvil. Descárgala gratis en la App Store o en Google Play.':
+      'O Backline foi pensado para o telemóvel. Descarrega-o grátis na App Store ou no Google Play.',
     'Ahora no': 'Agora não',
     'Instalar Backline': 'Instalar o Backline',
     'Copiar enlace': 'Copiar ligação',
@@ -598,7 +608,7 @@
     'Entrad en Bandcamp con la cuenta del grupo y abrid vuestra página.': 'Entrem no Bandcamp com a conta da banda e abram a vossa página.',
     'Entrad en la edición del perfil y buscad la zona de enlaces (links), donde ya tenéis vuestro Spotify, vuestra web, etc.':
       'Entrem na edição do perfil e procurem a zona de ligações (links), onde já têm o vosso Spotify, o vosso site, etc.',
-    'Añadid uno nuevo con el nombre «Backline», pegad el enlace y guardad.': 'Adicionem uma nova com o nome «Backline», colem a ligação e guardem.',
+    'Añadid uno nuevo, pegad el enlace y guardad. Bandcamp no deja poner nombre a los enlaces: aparecerá como «backlineapp.github.io».': 'Adicionem uma nova, colem a ligação e guardem. O Bandcamp não deixa dar nome às ligações: vai aparecer como «backlineapp.github.io».',
     'Copiar': 'Copiar',
     'Copiado': 'Copiado',
     'No se ha podido copiar. Selecciona el texto y cópialo a mano.': 'Não foi possível copiar. Seleciona o texto e copia-o à mão.',
