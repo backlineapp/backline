@@ -684,6 +684,19 @@
     'Abriendo…': 'A abrir…',
     'Aportar {precio}': 'Contribuir com {precio}',
     'Es una aportación de una sola vez. El pago lo gestiona {tienda}: Backline no ve tus datos de pago. No cambia nada en la app.': 'É uma contribuição única. O pagamento é gerido pela loja ({tienda}): o Backline não vê os teus dados de pagamento. Não muda nada na app.',
-    'la App Store': 'App Store'
+    'la App Store': 'App Store',
+
+    // ---------- Lo mejor del año (lo-mejor.js) ----------
+    'Lo mejor de {anio}': 'O melhor de {anio}',
+    '12 discos de la escena underground': '12 discos da cena underground',
+    '12 discos de la escena underground, sin orden ni números. Escúchalos y, si te gustan, cómpralos: es la mejor forma de apoyar a los grupos.':
+      '12 discos da cena underground, sem ordem nem números. Ouve-os e, se gostares, compra-os: é a melhor forma de apoiar as bandas.',
+    'Portada de {disco}': 'Capa de {disco}',
+    'Escuchar en Apple Music': 'Ouvir no Apple Music',
+    'Escuchar y comprar': 'Ouvir e comprar',
+    'Ver grupo': 'Ver banda',
+    'Una selección de Backline. Apoya a los grupos: compra sus discos.': 'Uma seleção do Backline. Apoia as bandas: compra os seus discos.',
+    'Compartir la lista': 'Partilhar a lista',
+    'Enlace copiado': 'Ligação copiada'
   };
 })();
