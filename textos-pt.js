@@ -630,6 +630,19 @@
       'Se queres saber dos nossos concertos e discos sem perder nada no meio de tanto ruído, segue-nos no Backline: uma app gratuita, sem publicidade e sem algoritmos, feita para a cena independente. Recebes uma notificação quando publicamos algo. → ',
     'Ver la ficha de {grupo}': 'Ver a página de {grupo}',
     'No encontramos ese grupo. Búscalo por su nombre para ver su kit.': 'Não encontrámos essa banda. Procura-a pelo nome para veres o kit dela.',
-    'Busca tu grupo por su nombre para ver su kit.': 'Procura a tua banda pelo nome para veres o kit dela.'
+    'Busca tu grupo por su nombre para ver su kit.': 'Procura a tua banda pelo nome para veres o kit dela.',
+
+    // ---------- Lo mejor del año (lo-mejor.js) ----------
+    'Lo mejor de {anio}': 'O melhor de {anio}',
+    '12 discos de la escena underground': '12 discos da cena underground',
+    '12 discos de la escena underground, sin orden ni números. Escúchalos y, si te gustan, cómpralos: es la mejor forma de apoyar a los grupos.':
+      '12 discos da cena underground, sem ordem nem números. Ouve-os e, se gostares, compra-os: é a melhor forma de apoiar as bandas.',
+    'Portada de {disco}': 'Capa de {disco}',
+    'Escuchar en Apple Music': 'Ouvir no Apple Music',
+    'Escuchar y comprar': 'Ouvir e comprar',
+    'Ver grupo': 'Ver banda',
+    'Una selección de Backline. Apoya a los grupos: compra sus discos.': 'Uma seleção do Backline. Apoia as bandas: compra os seus discos.',
+    'Compartir la lista': 'Partilhar a lista',
+    'Enlace copiado': 'Ligação copiada'
   };
 })();

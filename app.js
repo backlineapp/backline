@@ -88,13 +88,14 @@
   // Nombre de cada pantalla, para el botón de volver desde la ficha, un concierto o una novedad.
   var NOMBRES = {
     inicio: T('Inicio'), explorar: T('Explorar'), conciertos: T('Conciertos'), 'mis-grupos': T('Mis grupos'),
-    acceso: T('Acceso'), panel: T('Mi panel'), sobre: T('Sobre Backline')
+    acceso: T('Acceso'), panel: T('Mi panel'), sobre: T('Sobre Backline'),
+    'lo-mejor': window.LoMejor ? T('Lo mejor de {anio}', { anio: LoMejor.ANIO }) : 'Lo mejor'
   };
 
   // Pantallas de detalle (se vuelve de ellas a la pantalla de origen) y
   // pestaña de la barra que se ilumina en las que no son pestaña.
   var DETALLES = { ficha: true, concierto: true, novedad: true };
-  var PESTANA_DE = { acceso: 'mis-grupos', panel: 'mis-grupos', sobre: 'mis-grupos' };
+  var PESTANA_DE = { acceso: 'mis-grupos', panel: 'mis-grupos', sobre: 'mis-grupos', 'lo-mejor': 'explorar' };
   // "¿Es tu grupo?" cuelga de la ficha: no cambia la pantalla de origen.
   var DE_LA_FICHA = { gestionar: true };
 
@@ -150,6 +151,9 @@
     panel: document.getElementById('pantalla-panel'),
     contenidoPanel: document.getElementById('panel'),
     kit: document.getElementById('pantalla-kit'),
+    loMejor: document.getElementById('pantalla-lo-mejor'),
+    contenidoLoMejor: document.getElementById('lo-mejor'),
+    tarjetaLoMejor: document.getElementById('tarjeta-lo-mejor'),
     sobre: document.getElementById('pantalla-sobre'),
     atajoApoyo: document.getElementById('atajo-apoyo'),
     contenidoSobre: document.getElementById('sobre'),
@@ -180,7 +184,7 @@
     pestanaMisGrupos: document.getElementById('pestana-mis-grupos'),
     puntoMisGrupos: document.getElementById('punto-mis-grupos'),
     contenidoFicha: document.getElementById('ficha'),
-    volver: document.querySelectorAll('.volver'),
+    volver: document.querySelectorAll('button.volver'),
     aviso: document.getElementById('aviso'),
     arranque: document.getElementById('arranque'),
     bienvenida: document.getElementById('bienvenida'),
@@ -1293,8 +1297,8 @@
     if (DETALLES[pantalla] && !DETALLES[pantallaActual] && !DE_LA_FICHA[pantallaActual]) origen = pantallaActual;
     pantallaActual = pantalla;
 
-    ['inicio', 'explorar', 'conciertos', 'misGrupos', 'ficha', 'concierto', 'novedad', 'gestionar', 'acceso', 'panel', 'kit', 'sobre'].forEach(function (k) {
-      var nombre = k === 'misGrupos' ? 'mis-grupos' : k;
+    ['inicio', 'explorar', 'conciertos', 'misGrupos', 'ficha', 'concierto', 'novedad', 'gestionar', 'acceso', 'panel', 'kit', 'sobre', 'loMejor'].forEach(function (k) {
+      var nombre = k === 'misGrupos' ? 'mis-grupos' : k === 'loMejor' ? 'lo-mejor' : k;
       el[k].hidden = pantalla !== nombre;
     });
 
@@ -1413,6 +1417,15 @@
       if (partes[1] && !grupoK) irAlPaisDelGrupo(decodeURIComponent(partes[1]));
       document.title = (grupoK ? T('Kit de {grupo}', { grupo: grupoK.nombre }) : T('Kit para grupos')) + ' · Backline';
       mostrar('kit');
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    // Lo mejor del año (lo-mejor.js): cuelga de Explorar, no es pestaña.
+    if (partes[0] === 'lo-mejor' && window.LoMejor && LoMejor.hay(pais.codigo)) {
+      LoMejor.pintar(el.contenidoLoMejor, pais.codigo);
+      document.title = T('Lo mejor de {anio}', { anio: LoMejor.ANIO }) + ' · Backline';
+      mostrar('lo-mejor');
       window.scrollTo(0, 0);
       return;
     }
@@ -1630,6 +1643,7 @@
         pintarZonas();
         pintarOrdenExplorar();
         pintarLista();
+        if (window.LoMejor && el.tarjetaLoMejor) LoMejor.tarjeta(el.tarjetaLoMejor, pais.codigo);
         window.addEventListener('hashchange', alCambiarRuta);
         alCambiarRuta();
 
