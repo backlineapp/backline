@@ -124,6 +124,8 @@
         <!-- Nota discreta con el número de grupos, arriba a la derecha -->
         <p id="contador" class="contador-titular" aria-live="polite"></p>
       </div>
+      <!-- Acceso a «Lo mejor de 2026» (lo pinta lo-mejor.js; oculto si el país no tiene lista) -->
+      <div id="tarjeta-lo-mejor" hidden></div>
       <div class="buscador">
         <input id="buscador" type="search" placeholder="Buscar grupo por nombre" data-t-placeholder autocomplete="off" aria-label="Buscar grupo por nombre" data-t-aria>
       </div>
@@ -206,6 +208,12 @@
       <div id="sobre" class="sobre"></div>
     </section>
 
+    <!-- Lo mejor del año: 12 discos elegidos (lo-mejor.js; no es pestaña, cuelga de Explorar) -->
+    <section id="pantalla-lo-mejor" class="pantalla" hidden>
+      <a href="#/explorar" class="volver volver-enlace" data-t>← Explorar</a>
+      <div id="lo-mejor" class="lomejor"></div>
+    </section>
+
     <!-- Kit para grupos: enlace, insignias y textos para compartir (no es pestaña) -->
     <section id="pantalla-kit" class="pantalla" hidden>
       <div id="kit" class="kit"></div>
@@ -267,6 +275,7 @@
   <script src="instalar.js"></script>
   <script src="zonas.js"></script>
   <script src="avisos.js"></script>
+  <script src="lo-mejor.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

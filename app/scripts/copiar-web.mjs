@@ -14,7 +14,7 @@ const ARCHIVOS = [
   'estilos.css', 'manifest.json', 'grupos.json', 'grupos-pt.json',
   'paises.js', 'textos.js', 'textos-pt.js',
   'nativa.js', 'seguidos.js', 'nube.js', 'denuncias.js', 'conciertos.js', 'novedades.js',
-  'zonas.js', 'panel.js', 'kit.js', 'propinas.js', 'sobre.js', 'instalar.js', 'avisos.js', 'app.js',
+  'zonas.js', 'panel.js', 'kit.js', 'propinas.js', 'sobre.js', 'instalar.js', 'avisos.js', 'lo-mejor.js', 'app.js',
   'logo.svg', 'icono.svg', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png'
 ];
 const CARPETAS = ['libs', 'fuentes', 'kit', 'portadas'];
