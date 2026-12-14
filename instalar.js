@@ -242,6 +242,30 @@
     copiarEnlace(caja, navegador);
   }
 
+  // Ya hay app de verdad en las tiendas: en el móvil se ofrece esa (con avisos
+  // y todo), en vez de añadir la web a la pantalla de inicio.
+  var TIENDA_IOS = 'https://apps.apple.com/app/backline/id6830543480';
+  var TIENDA_ANDROID = 'https://play.google.com/store/apps/details?id=io.github.backlineapp';
+
+  function botonTienda(texto, href) {
+    var a = crear('a', 'boton', texto);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.style.display = 'block';
+    a.style.textAlign = 'center';
+    a.style.marginTop = '12px';
+    return a;
+  }
+
+  function contenidoTienda(caja, iphone) {
+    caja.appendChild(crear('p', 'instalar-texto', iphone
+      ? T('Backline está en la App Store, gratis. Descárgala y recibirás en el móvil los conciertos y novedades de los grupos que sigas.')
+      : T('Backline está en Google Play, gratis. Descárgala y recibirás en el móvil los conciertos y novedades de los grupos que sigas.')));
+    caja.appendChild(botonTienda(iphone ? T('Descargar en la App Store') : T('Descargar en Google Play'), iphone ? TIENDA_IOS : TIENDA_ANDROID));
+    caja.appendChild(crear('p', 'instalar-nota', T('Busca el grupo en Explorar y pulsa «Seguir».')));
+  }
+
   function contenidoIphone(caja) {
     caja.appendChild(crear('p', 'instalar-texto', T('Tendrás Backline en tu pantalla de inicio, como una app más. Son tres toques:')));
     caja.appendChild(pasos([
@@ -287,8 +311,9 @@
       caja.appendChild(boton(T('Instalar Backline'), 'boton', instalarConChrome));
       return;
     }
-    caja.appendChild(crear('p', 'instalar-texto', T('Backline está pensada para el móvil. Abre este enlace en tu móvil y desde allí podrás instalarla.')));
-    copiarEnlace(caja, T('el navegador del móvil'));
+    caja.appendChild(crear('p', 'instalar-texto', T('Backline está pensada para el móvil. Descárgala gratis en la App Store o en Google Play.')));
+    caja.appendChild(botonTienda(T('Descargar en la App Store'), TIENDA_IOS));
+    caja.appendChild(botonTienda(T('Descargar en Google Play'), TIENDA_ANDROID));
   }
 
   function instalarConChrome() {
@@ -313,9 +338,8 @@
     var cuerpo = hoja.querySelector('.instalar-cuerpo');
     cuerpo.textContent = '';
     if (instalada() || yaInstalada) contenidoInstalada(cuerpo);
-    else if (dentroDeOtraApp()) contenidoOtraApp(cuerpo);
-    else if (esIphone()) contenidoIphone(cuerpo);
-    else if (esAndroid()) contenidoAndroid(cuerpo);
+    else if (esIphone()) contenidoTienda(cuerpo, true);
+    else if (esAndroid()) contenidoTienda(cuerpo, false);
     else contenidoOrdenador(cuerpo);
   }
 
@@ -345,7 +369,7 @@
     icono.width = 56;
     icono.height = 56;
     cabecera.appendChild(icono);
-    var titulo = crear('h2', 'instalar-titulo', T('Instala Backline en tu móvil'));
+    var titulo = crear('h2', 'instalar-titulo', T('Descarga Backline en tu móvil'));
     titulo.id = 'instalar-titulo';
     cabecera.appendChild(titulo);
     hoja.appendChild(cabecera);
