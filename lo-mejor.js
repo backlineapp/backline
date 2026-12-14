@@ -160,7 +160,7 @@
       "ciudad": "Guimarães",
       "enlace": "https://mostlynothing.bandcamp.com/album/optimistic",
       "portada": "https://f4.bcbits.com/img/a1881523358_10.jpg",
-      "frase": "Músico de formação clássica que passou a guitarrista de rock progressivo e daí a paisagens sonoras. Não há melhor forma de o descrever."
+      "frase": "Músico de formação clássica que passou a guitarrista de rock progressivo e daí a paisagens sonoras. Não se pode descrever melhor."
     },
     {
       "id": "apotheus",
@@ -170,7 +170,7 @@
       "ciudad": "Paços de Ferreira",
       "enlace": "https://apotheus.bandcamp.com/album/the-complex-permutation",
       "portada": "https://f4.bcbits.com/img/a4018426405_10.jpg",
-      "frase": "Complicado, o conceito deste disco; muito fácil de explicar, a música destes tipos: prog metal brilhante."
+      "frase": "Complicado, o conceito do disco; facílima de explicar, a música destes tipos: prog metal brilhante."
     },
     {
       "id": "this-penguin-can-fly",
@@ -260,7 +260,7 @@
       "ciudad": "Braga",
       "enlace": "https://travoband.bandcamp.com/album/wasteland",
       "portada": "https://f4.bcbits.com/img/a2936911255_10.jpg",
-      "frase": "Basta carregares no play da primeira canção e vais ver: discaço e ponto final."
+      "frase": "Dá play à primeira canção e depois conta-me."
     }
   ]
   };
