@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lo mejor de 2026 · Backline</title>
+  <meta name="description" content="12 discos de 2026 de la escena underground de rock y metal, elegidos en Backline. Escúchalos y cómpralos en Bandcamp.">
+  <meta name="theme-color" content="#0B0E13">
+  <meta property="og:title" content="Lo mejor de 2026 · Backline">
+  <meta property="og:description" content="12 discos de la escena underground. Escúchalos y cómpralos en Bandcamp.">
+  <meta property="og:image" content="https://backlineapp.github.io/backline/lo-mejor-2026.png">
+  <meta property="og:url" content="https://backlineapp.github.io/backline/lo-mejor-2026">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Backline">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    @font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(fuentes/inter-latin-wght-normal.woff2) format('woff2');}
+    @font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(fuentes/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-024F;}
+    @font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url(fuentes/space-grotesk-latin-wght-normal.woff2) format('woff2');}
+    @font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url(fuentes/space-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-024F;}
+    :root{--fondo:#0B0E13;--hondo:#05070A;--sup:#141922;--sup2:#1C2430;--linea:#252E3B;--texto:#EAEEF4;--tenue:#8592A6;--ambar:#E8A13A;--cian:#4FC4D6;--titulos:'Space Grotesk','Inter',-apple-system,system-ui,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--hondo)}
+    body{background:radial-gradient(ellipse at 50% 0%,#132029 0%,var(--fondo) 45%,var(--hondo) 100%) fixed;color:var(--texto);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.5;min-height:100vh}
+    a{color:inherit}
+    .envoltorio{max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px 56px}
+    /* Cabecera: el pase de backstage */
+    .pase{position:relative;max-width:560px;margin:0 auto;border:1px solid var(--linea);border-radius:22px;background:linear-gradient(170deg,var(--sup2),var(--sup));box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden;text-align:center}
+    .pase::before{content:'';position:absolute;top:16px;left:50%;width:64px;height:12px;margin-left:-32px;border-radius:6px;background:var(--hondo);box-shadow:inset 0 2px 4px rgba(0,0,0,.85)}
+    .pase-cuerpo{padding:54px 26px 26px}
+    .pase-cuerpo img{width:min(220px,60%)}
+    h1{font-family:var(--titulos);font-weight:700;font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.01em;margin-top:18px}
+    h1 span{color:var(--ambar)}
+    .entradilla{color:var(--tenue);margin-top:10px;font-size:16px}
+    .banda{background:var(--ambar);color:var(--fondo);font-family:var(--titulos);font-weight:700;font-size:15px;letter-spacing:.32em;text-indent:.32em;padding:16px 0}
+    /* Qué es Backline */
+    .que-es{max-width:560px;margin:22px auto 0;padding:18px 20px;border:1px solid var(--linea);border-radius:16px;background:var(--sup);text-align:center}
+    .que-es p{color:var(--tenue);font-size:15px}
+    .que-es strong{color:var(--texto)}
+    .tiendas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+    .boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--linea);background:var(--sup2);color:var(--texto)}
+    .boton-ambar{background:var(--ambar);border-color:var(--ambar);color:var(--fondo)}
+    .boton-cian{background:transparent;border-color:rgba(79,196,214,.45);color:var(--cian)}
+    /* Discos */
+    .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:34px}
+    .disco{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:16px;background:var(--sup);overflow:hidden}
+    .disco img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--sup2)}
+    .disco-texto{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+    .grupo{font-family:var(--titulos);font-weight:700;font-size:20px;line-height:1.15}
+    .titulo{color:var(--ambar);font-weight:600}
+    .detalle{color:var(--tenue);font-size:13px}
+    .frase{font-size:15px;margin-top:8px;color:var(--texto)}
+    .acciones{display:flex;gap:8px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
+    .acciones .boton{flex:1 1 auto;white-space:nowrap;font-size:14px;padding:10px 14px}
+    .pie{text-align:center;color:var(--tenue);font-size:14px;margin-top:40px}
+    .pie a{color:var(--cian);text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="envoltorio">
+    <header class="pase">
+      <div class="pase-cuerpo">
+        <img src="logo.svg" alt="Backline">
+        <h1>Lo mejor de <span>2026</span></h1>
+        <p class="entradilla">12 discos de la escena underground</p>
+      </div>
+      <div class="banda">ALL ACCESS · 2026</div>
+    </header>
+
+    <section class="que-es">
+      <p><strong>Backline</strong> es una app gratuita para seguir a los grupos de la escena underground de rock y metal: sus discos, vídeos y conciertos en un solo sitio. Sin publicidad y sin algoritmos.</p>
+      <div class="tiendas">
+        <a class="boton boton-ambar" href="https://apps.apple.com/app/backline/id6830543480">App Store</a>
+        <a class="boton boton-ambar" href="https://play.google.com/store/apps/details?id=io.github.backlineapp">Google Play</a>
+        <a class="boton" href="./">Abrir en la web</a>
+      </div>
+    </section>
+
+    <section class="rejilla" id="discos" aria-label="Los 12 discos"></section>
+
+    <p class="pie">Una selección de <a href="./">Backline</a>. Apoya a los grupos: compra sus discos.</p>
+  </main>
+
+  <script>
+    var DISCOS = [
+  {
+    "id": "quaoar",
+    "grupo": "Quaoar",
+    "disco": "Five Friends Floating",
+    "estilos": "Rock progresivo / Stoner / Grunge",
+    "ciudad": "Bilbao",
+    "enlace": "https://quaoar.bandcamp.com/album/five-friends-floating-2",
+    "portada": "https://f4.bcbits.com/img/a3884003755_10.jpg",
+    "frase": "11 años después vuelven con esta joya. Otra más. 6 temazos redondos."
+  },
+  {
+    "id": "annacrusa",
+    "grupo": "Annacrusa",
+    "disco": "Perder la fe",
+    "estilos": "Rock alternativo / Rock progresivo / Rock experimental",
+    "ciudad": "Castellón de la Plana",
+    "enlace": "https://annacrusa.bandcamp.com/album/perder-la-fe",
+    "portada": "https://f4.bcbits.com/img/a1389708757_10.jpg",
+    "frase": "Auténtica maravilla de disco. No sé ni qué hacen en Backline; deberían estar llenando estadios."
+  },
+  {
+    "id": "the-toucan-puffins",
+    "grupo": "The Toucan Puffins",
+    "disco": "The Toucan Puffins and the Giant Muffin",
+    "estilos": "Rock progresivo / Prog folk",
+    "ciudad": "Madrid",
+    "enlace": "https://thetoucanpuffins.bandcamp.com/album/the-toucan-puffins-and-the-giant-muffin",
+    "portada": "https://f4.bcbits.com/img/a2408594084_10.jpg",
+    "frase": "¿Qué es esto? ¿En serio tenemos esto aquí y nadie se ha dado cuenta? ¡Pog rock mundial!"
+  },
+  {
+    "id": "le-temps-du-loup",
+    "grupo": "Le Temps du Loup",
+    "disco": "Herida",
+    "estilos": "Post-rock / Post-metal",
+    "ciudad": "Madrid",
+    "enlace": "https://letempsduloup.bandcamp.com/album/herida",
+    "portada": "https://f4.bcbits.com/img/a3165814267_10.jpg",
+    "frase": "¿En serio tengo que justificar que estos monstruos estén en este listado? Discazo y punto."
+  },
+  {
+    "id": "syberia",
+    "grupo": "Syberia",
+    "disco": "Quan tot s'apagui",
+    "estilos": "Post-rock / Post-metal instrumental",
+    "ciudad": "Barcelona",
+    "enlace": "https://syberia.bandcamp.com/album/quan-tot-sapagui",
+    "portada": "https://f4.bcbits.com/img/a2832811043_10.jpg",
+    "frase": "Ni post-rock ni post-metal ni nada: potencia rock es lo que hacen estos tíos. Brutal."
+  },
+  {
+    "id": "el-altar-del-holocausto",
+    "grupo": "El Altar del Holocausto",
+    "disco": "ECOS",
+    "estilos": "Post-rock instrumental / Doom / Post-metal",
+    "ciudad": "Salamanca",
+    "enlace": "https://elaltardelholocausto.bandcamp.com/album/ecos",
+    "portada": "https://f4.bcbits.com/img/a3241812903_10.jpg",
+    "frase": "A estos ni los presento. Vaya disco se han sacado de la manga esa que tienen. Si queda alguien por ahí que no los haya visto en directo… que vuele. Tienen uno de los mejores directos que se pueden encontrar ahora mismo."
+  },
+  {
+    "id": "le-mur",
+    "grupo": "Le Mur",
+    "disco": "BRUTO",
+    "estilos": "Rock alternativo / Post-rock",
+    "ciudad": "Murcia",
+    "enlace": "https://lemuralternative.bandcamp.com/album/bruto",
+    "portada": "https://f4.bcbits.com/img/a0437945656_10.jpg",
+    "frase": "Muy bruto este disco. Adictivo por la mezcla de estilos, sorpresas, letras. Lo tiene todo."
+  },
+  {
+    "id": "mientras-las-abejas-duermen",
+    "grupo": "Mientras las abejas duermen",
+    "disco": "MLAD",
+    "estilos": "Psicodélico / Stoner / Doom",
+    "ciudad": "Sierra de Cádiz",
+    "enlace": "https://mientraslasabejasduermen.bandcamp.com/album/mlad",
+    "portada": "https://f4.bcbits.com/img/a2017494592_10.jpg",
+    "frase": "¿Rock progresivo, stoner, psicodelia, shoegaze, stoner, heavy, y todo a la vez? Imposible. Sujétame el cubata…"
+  },
+  {
+    "id": "kirson",
+    "grupo": "Kirson",
+    "disco": "KATABASIS",
+    "estilos": "Stoner / Grunge / Rock alternativo",
+    "ciudad": "Zamora",
+    "enlace": "https://kirson.bandcamp.com/album/katabasis",
+    "portada": "https://f4.bcbits.com/img/a2224247269_10.jpg",
+    "frase": "¿Masters of Reality viven ahora en Zamora? Esto suena auténtico por los cuatro costados. Ojo a esta banda."
+  },
+  {
+    "id": "un-lugar-tranquilo",
+    "grupo": "Un Lugar Tranquilo",
+    "disco": "Eterno Retorno",
+    "estilos": "Post-hardcore / Emo / Indie rock",
+    "ciudad": "Madrid",
+    "enlace": "https://unlugartranquilo.bandcamp.com/album/eterno-retorno",
+    "portada": "https://f4.bcbits.com/img/a2932978360_10.jpg",
+    "frase": "¿Un EP de 2 canciones aquí? Sí, porque sí. Y porque son 2 pedazo de canciones que prometen algo grande que hace falta ya."
+  },
+  {
+    "id": "teksuo",
+    "grupo": "Teksuo",
+    "disco": "The Glow Before I Go",
+    "estilos": "Metal alternativo / Metalcore",
+    "ciudad": "Asturias",
+    "enlace": "https://teksuo.bandcamp.com/album/the-glow-before-i-go",
+    "portada": "https://f4.bcbits.com/img/a3882318271_10.jpg",
+    "frase": "5 discos y por aquí sin enterarnos… No tenemos perdón. Ellos dicen metalcore, pero por aquí decimos tremendo."
+  },
+  {
+    "id": "lina-morgan-freeman",
+    "grupo": "Lina Morgan Freeman",
+    "disco": "Luz",
+    "estilos": "Metal moderno / Metal melódico",
+    "ciudad": "Valencia",
+    "enlace": "https://music.apple.com/es/album/luz/1847010765",
+    "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/67/e1/eb67e12a-f76d-c32f-3982-fad31d6b7121/artwork.jpg/600x600bb.jpg",
+    "frase": "¿Alguien se puede creer que esto sea un disco debut? Pues lo es, y es increíble. Ahí lo dejo, no pienso decir nada más."
+  }
+];
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    document.getElementById('discos').innerHTML = DISCOS.map(function (d) {
+      var tienda = d.enlace.indexOf('bandcamp.com') > -1 ? 'Escuchar y comprar' : 'Escuchar en Apple Music';
+      return '<article class="disco">' +
+        '<a href="' + esc(d.enlace) + '"><img src="' + esc(d.portada) + '" alt="Portada de ' + esc(d.disco) + ', de ' + esc(d.grupo) + '" loading="lazy"></a>' +
+        '<div class="disco-texto">' +
+          '<div class="grupo">' + esc(d.grupo) + '</div>' +
+          '<div class="titulo">' + esc(d.disco) + '</div>' +
+          '<div class="detalle">' + esc(d.estilos) + ' · ' + esc(d.ciudad) + '</div>' +
+          (d.frase ? '<p class="frase">' + esc(d.frase) + '</p>' : '') +
+          '<div class="acciones">' +
+            '<a class="boton boton-ambar" href="' + esc(d.enlace) + '">' + tienda + '</a>' +
+            '<a class="boton boton-cian" href="grupo/' + esc(d.id) + '/">Ver en Backline</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  </script>
+</body>
+</html>
