@@ -407,6 +407,28 @@
     mostrar();
   }
 
+  // Franja fija bajo la cabecera, solo en el navegador del móvil: siempre a
+  // mano el botón para bajarse la app de la tienda (la hoja de arriba se puede
+  // cerrar y no vuelve en una semana). No sale dentro de las apps.
+  function pintarBarraApp() {
+    if (window.Nativa && Nativa.es) return;
+    if (!esMovil() || instalada()) return;
+    if (document.querySelector('.barra-app')) return;
+    var cabecera = document.querySelector('.cabecera');
+    if (!cabecera) return;
+    var iphone = esIphone();
+    var barra = crear('div', 'barra-app');
+    barra.appendChild(crear('span', 'barra-app-texto', T('Sigue a tus grupos con la app de Backline: gratis y con avisos al móvil.')));
+    var a = crear('a', 'barra-app-boton', T('Descargar'));
+    a.href = iphone ? TIENDA_IOS : TIENDA_ANDROID;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    barra.appendChild(a);
+    cabecera.parentNode.insertBefore(barra, cabecera.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintarBarraApp);
+  else pintarBarraApp();
+
   window.Instalar = {
     alEntrar: alEntrar,
     mostrar: mostrar,

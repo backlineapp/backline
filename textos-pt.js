@@ -290,6 +290,7 @@
       'O Backline está no Google Play, grátis. Descarrega-o e vais receber no telemóvel os concertos e as novidades das bandas que segues.',
     'Descargar en la App Store': 'Descarregar na App Store',
     'Descargar en Google Play': 'Descarregar no Google Play',
+    'Sigue a tus grupos con la app de Backline: gratis y con avisos al móvil.': 'Segue as tuas bandas com a app do Backline: grátis e com notificações no telemóvel.',
     'Busca el grupo en Explorar y pulsa «Seguir».': 'Procura a banda em Explorar e toca em «Seguir».',
     'Backline está pensada para el móvil. Descárgala gratis en la App Store o en Google Play.':
       'O Backline foi pensado para o telemóvel. Descarrega-o grátis na App Store ou no Google Play.',
