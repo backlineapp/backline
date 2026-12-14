@@ -2010,3 +2010,26 @@ a.volver { display: inline-block; text-decoration: none; }
   .lomejor-portada { width: 100%; height: auto; aspect-ratio: 1; }
 }
 .lomejor-botones .boton-secundario { display: inline-block; padding: 7px 12px; font-size: 13px; }
+
+/* Franja «Descargar la app» (solo web en el móvil) */
+.barra-app {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--superficie-2);
+  border-bottom: 1px solid var(--linea);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--texto);
+}
+.barra-app-texto { flex: 1; }
+.barra-app-boton {
+  flex: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ambar);
+  color: #0B0E13;
+  font-weight: 600;
+  text-decoration: none;
+}
