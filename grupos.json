@@ -13872,7 +13872,7 @@
    "id": "cobra",
    "nombre": "Cobra",
    "estilos": "Stoner / Sludge / Southern rock",
-   "ciudad": "Bilbao",
+   "ciudad": "Euskal Herria",
    "estado": "Activo",
    "enlace_principal": "Bandcamp",
    "bandcamp": "https://cobrarocks.bandcamp.com",
@@ -13881,7 +13881,7 @@
    "youtube": "https://www.youtube.com/user/cobrettirocks",
    "web": "https://www.cobrarocks.com",
    "discografia": "Henko (2025), Fyre (2020), Riffyard (2016), Covered - A Selection of Film Scores [EP] (2012), Thriller! (2011), The Strong Arm of the Rock (2007)",
-   "portada": "https://f4.bcbits.com/img/a3679020286_16.jpg",
+   "portada": "https://f4.bcbits.com/img/0047013761_16.jpg",
    "discos": [
     {
      "titulo": "Henko",
@@ -17500,40 +17500,54 @@
    "apple_music": "https://music.apple.com/es/artist/henkore/1799282711",
    "youtube": "https://www.youtube.com/@Henkoreband",
    "web": "https://henkore.com",
-   "discografia": "Kill The Silence, Poisoned Dreams, Agony, Restart, The Edge",
+   "discografia": "Fearless, Kill The Silence, Poisoned Dreams, Agony, Restart, The Edge",
    "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029d2cddf50e01ec9a965a87ba",
    "discos": [
     {
+     "titulo": "Fearless",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/es/album/fearless/6811913083",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d8/19/9c/d8199ced-f4d1-d986-f3d5-a8e3f15df3d5/artwork.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Resonate",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/es/album/resonate-single/1894308573",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/e2/cd/bae2cd71-a6cc-87a2-10e8-665e092f6877/artwork.jpg/600x600bb.jpg"
+    },
+    {
      "titulo": "Kill The Silence",
-     "anio": "",
+     "anio": "2026",
      "tipo": "single",
      "enlace": "https://open.spotify.com/album/18tefJh8MLk6YmVBI3bqX5",
      "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029d2cddf50e01ec9a965a87ba"
     },
     {
      "titulo": "Poisoned Dreams",
-     "anio": "",
+     "anio": "2026",
      "tipo": "single",
      "enlace": "https://open.spotify.com/track/3WHb2YtHvEPyDHGe2PJqup",
      "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c11ff9ec313ed1e58c15e4ce"
     },
     {
      "titulo": "Agony",
-     "anio": "",
+     "anio": "2025",
      "tipo": "single",
      "enlace": "https://open.spotify.com/track/1ijpiWjuKWZJT3b6pMW5wG",
      "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02cf03806911c5aa4a102fb494"
     },
     {
      "titulo": "Restart",
-     "anio": "",
+     "anio": "2025",
      "tipo": "single",
      "enlace": "https://open.spotify.com/track/2jCRkmbg0vC9DQWNQ3yisD",
      "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022bf1034a96cf1f0431c2dc4a"
     },
     {
      "titulo": "The Edge",
-     "anio": "",
+     "anio": "2025",
      "tipo": "single",
      "enlace": "https://open.spotify.com/track/1ziijkvjxLsYQO1ULAFCBC",
      "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ccf7c8891330c361078946db"
