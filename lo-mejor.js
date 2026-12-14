@@ -58,7 +58,7 @@
       "ciudad": "Madrid",
       "enlace": "https://letempsduloup.bandcamp.com/album/herida",
       "portada": "https://f4.bcbits.com/img/a3165814267_10.jpg",
-      "frase": "¿En serio tengo que justificar que estos monstruos estén en este listado? Discazo y punto."
+      "frase": "No pienso justificar que estos monstruos estén en esta lista. Discazo y punto."
     },
     {
       "id": "syberia",
