@@ -1,7 +1,7 @@
 {
  "pais": "pt",
- "total": 78,
- "actualizado": "2026-12-10",
+ "total": 80,
+ "actualizado": "2026-12-15",
  "grupos": [
   {
    "id": "men-eater",
@@ -3972,6 +3972,96 @@
      "tipo": "disco",
      "enlace": "https://shellfromoceanic.bandcamp.com/album/ambivalence",
      "portada": "https://f4.bcbits.com/img/a0448215778_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "maquina",
+   "nombre": "MAQUINA.",
+   "estilos": "Noise rock / Motorik / Punk industrial",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://maquinaponto.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "https://www.youtube.com/channel/UC3fmKeyOKQMnJz1g9xF2VOg",
+   "web": "http://maquinaband.com",
+   "discografia": "BODY TRANSMISSION (2026), PRATA (2024)",
+   "portada": "https://f4.bcbits.com/img/0044216322_16.jpg",
+   "discos": [
+    {
+     "titulo": "BODY TRANSMISSION",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://maquinaponto.bandcamp.com/album/body-transmission",
+     "portada": "https://f4.bcbits.com/img/a1797975517_16.jpg"
+    },
+    {
+     "titulo": "LIVE AT MUSICBOX, LISBOA '25",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://maquinaponto.bandcamp.com/album/live-at-musicbox-lisboa-25",
+     "portada": "https://f4.bcbits.com/img/a2386669136_16.jpg"
+    },
+    {
+     "titulo": "misfit",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://maquinaponto.bandcamp.com/album/misfit",
+     "portada": "https://f4.bcbits.com/img/a4035579523_16.jpg"
+    },
+    {
+     "titulo": "PRATA",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://maquinaponto.bandcamp.com/album/prata-2",
+     "portada": "https://f4.bcbits.com/img/a2285620833_16.jpg"
+    },
+    {
+     "titulo": "LIVE AT PAREDES DE COURA",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://maquinaponto.bandcamp.com/album/live-at-paredes-de-coura",
+     "portada": "https://f4.bcbits.com/img/a2719266990_16.jpg"
+    },
+    {
+     "titulo": "\"DIRTY TRACKS FOR CLUBBING\"",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://maquinaponto.bandcamp.com/album/dirty-tracks-for-clubbing",
+     "portada": "https://f4.bcbits.com/img/a1453649154_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "maes-solteiras",
+   "nombre": "Mães Solteiras",
+   "estilos": "Punk",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://maesolteiras.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "Puxa-Vida (2026), Vamos ser breves (2026)",
+   "portada": "https://f4.bcbits.com/img/0042277214_16.jpg",
+   "discos": [
+    {
+     "titulo": "Puxa-Vida",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://maesolteiras.bandcamp.com/album/puxa-vida",
+     "portada": "https://f4.bcbits.com/img/a1641951610_16.jpg"
+    },
+    {
+     "titulo": "Vamos ser breves",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://maesolteiras.bandcamp.com/album/vamos-ser-breves",
+     "portada": "https://f4.bcbits.com/img/a2548982110_16.jpg"
     }
    ]
   }
