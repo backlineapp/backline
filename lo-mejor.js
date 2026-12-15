@@ -266,7 +266,7 @@
   };
   // Páginas web para compartir la lista fuera de la app.
   var PAGINAS = { es: 'lo-mejor-2026.html', pt: 'o-melhor-2026.html' };
-  var DIRECCION = 'https://backlineapp.github.io/backline/';
+  var DIRECCION = 'https://backlinescene.com/';
 
   function crear(etiqueta, clase, texto) {
     var n = document.createElement(etiqueta);

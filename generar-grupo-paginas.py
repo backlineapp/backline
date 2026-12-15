@@ -25,23 +25,23 @@ PLANTILLA = '''<!doctype html>
   <meta property="og:title" content="{nombre} · Backline">
   <meta property="og:description" content="{descripcion}">
   <meta property="og:image" content="{imagen}">
-  <meta property="og:url" content="https://backlineapp.github.io/backline/grupo/{id_url}">
+  <meta property="og:url" content="https://backlinescene.com/grupo/{id_url}">
   <meta property="og:type" content="music.musician">
   <meta property="og:site_name" content="Backline">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../icono.svg" type="image/svg+xml">
-  <meta http-equiv="refresh" content="0;url=https://backlineapp.github.io/backline/#/grupo/{id_url}">
+  <meta http-equiv="refresh" content="0;url=https://backlinescene.com/#/grupo/{id_url}">
   <style>
     body {{ background: #0B0E13; color: #EAEEF4; font-family: -apple-system, system-ui, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; text-align: center; }}
     a {{ color: #4FC4D6; }}
   </style>
 </head>
 <body>
-  <p>{abriendo} <a href="https://backlineapp.github.io/backline/#/grupo/{id_url}">{ir}</a></p>
+  <p>{abriendo} <a href="https://backlinescene.com/#/grupo/{id_url}">{ir}</a></p>
 </body>
 </html>'''
 
-ICONO = 'https://backlineapp.github.io/backline/icono-512.png'
+ICONO = 'https://backlinescene.com/icono-512.png'
 
 
 # Textos de cada país.

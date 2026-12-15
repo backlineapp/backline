@@ -609,7 +609,7 @@
     'Entrad en Bandcamp con la cuenta del grupo y abrid vuestra página.': 'Entrem no Bandcamp com a conta da banda e abram a vossa página.',
     'Entrad en la edición del perfil y buscad la zona de enlaces (links), donde ya tenéis vuestro Spotify, vuestra web, etc.':
       'Entrem na edição do perfil e procurem a zona de ligações (links), onde já têm o vosso Spotify, o vosso site, etc.',
-    'Añadid uno nuevo, pegad el enlace y guardad. Bandcamp no deja poner nombre a los enlaces: aparecerá como «backlineapp.github.io».': 'Adicionem uma nova, colem a ligação e guardem. O Bandcamp não deixa dar nome às ligações: vai aparecer como «backlineapp.github.io».',
+    'Añadid uno nuevo, pegad el enlace y guardad. Bandcamp no deja poner nombre a los enlaces: aparecerá como «backlinescene.com».': 'Adicionem uma nova, colem a ligação e guardem. O Bandcamp não deixa dar nome às ligações: vai aparecer como «backlinescene.com».',
     'Copiar': 'Copiar',
     'Copiado': 'Copiado',
     'No se ha podido copiar. Selecciona el texto y cópialo a mano.': 'Não foi possível copiar. Seleciona o texto e copia-o à mão.',

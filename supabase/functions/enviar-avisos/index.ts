@@ -39,7 +39,7 @@
 //     Si falta, los avisos de la web salen igual y los de Android esperan.
 // y los que Supabase pone solo: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 
-const APP = "https://backlineapp.github.io/backline/";
+const APP = "https://backlinescene.com/";
 // Una lista de grupos por país, con su idioma y el país que es "casa".
 const PAISES: { archivo: string; idioma: Idioma }[] = [
   { archivo: "grupos.json", idioma: "es" },
