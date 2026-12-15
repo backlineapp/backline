@@ -1,6 +1,6 @@
 {
- "total": 319,
- "actualizado": "2026-12-10",
+ "total": 322,
+ "actualizado": "2026-12-15",
  "grupos": [
   {
    "id": "el-altar-del-holocausto",
@@ -213,49 +213,49 @@
    "youtube": "https://www.youtube.com/user/DryRiverBand",
    "web": "https://www.dry-river.com",
    "discografia": "Cuarto Creciente (2022), DC (directo) (2020), 2038 (2018), Rock & Rollo... ¡Y Caña! (directo) (2016), Quien Tenga Algo Que Decir... (2014), El Circo de la Tierra (2011)",
-   "portada": "https://backlineapp.github.io/backline/portadas/dry-river/cuarto-creciente.jpg",
+   "portada": "https://backlinescene.com/portadas/dry-river/cuarto-creciente.jpg",
    "discos": [
     {
      "titulo": "Cuarto Creciente",
      "anio": "2022",
      "tipo": "disco",
      "enlace": "https://open.spotify.com/intl-es/album/3cYNiEIew0AyNsTozFrlim",
-     "portada": "https://backlineapp.github.io/backline/portadas/dry-river/cuarto-creciente.jpg"
+     "portada": "https://backlinescene.com/portadas/dry-river/cuarto-creciente.jpg"
     },
     {
      "titulo": "DC (directo)",
      "anio": "2020",
      "tipo": "disco",
      "enlace": "https://music.apple.com/es/album/dc-en-directo/1529124118",
-     "portada": "https://backlineapp.github.io/backline/portadas/dry-river/dc.jpg"
+     "portada": "https://backlinescene.com/portadas/dry-river/dc.jpg"
     },
     {
      "titulo": "2038",
      "anio": "2018",
      "tipo": "disco",
      "enlace": "https://open.spotify.com/intl-es/album/78kmb55FE800J4nl2xDxu2",
-     "portada": "https://backlineapp.github.io/backline/portadas/dry-river/2038.jpg"
+     "portada": "https://backlinescene.com/portadas/dry-river/2038.jpg"
     },
     {
      "titulo": "Rock & Rollo... ¡Y Caña! (directo)",
      "anio": "2016",
      "tipo": "disco",
      "enlace": "https://music.apple.com/es/album/rock-rollo-y-ca%C3%B1a-en-directo/1179786481",
-     "portada": "https://backlineapp.github.io/backline/portadas/dry-river/rock-rollo-y-cana.jpg"
+     "portada": "https://backlinescene.com/portadas/dry-river/rock-rollo-y-cana.jpg"
     },
     {
      "titulo": "Quien Tenga Algo Que Decir...",
      "anio": "2014",
      "tipo": "disco",
      "enlace": "https://open.spotify.com/intl-es/album/1dsE2HWMSJnZLspuZHcm9j",
-     "portada": "https://backlineapp.github.io/backline/portadas/dry-river/quien-tenga-algo-que-decir.jpg"
+     "portada": "https://backlinescene.com/portadas/dry-river/quien-tenga-algo-que-decir.jpg"
     },
     {
      "titulo": "El Circo de la Tierra",
      "anio": "2011",
      "tipo": "disco",
      "enlace": "https://music.apple.com/es/album/el-circo-de-la-tierra/485205001",
-     "portada": "https://backlineapp.github.io/backline/portadas/dry-river/el-circo-de-la-tierra.jpg"
+     "portada": "https://backlinescene.com/portadas/dry-river/el-circo-de-la-tierra.jpg"
     }
    ]
   },
@@ -13872,7 +13872,7 @@
    "id": "cobra",
    "nombre": "Cobra",
    "estilos": "Stoner / Sludge / Southern rock",
-   "ciudad": "Bilbao",
+   "ciudad": "Euskal Herria",
    "estado": "Activo",
    "enlace_principal": "Bandcamp",
    "bandcamp": "https://cobrarocks.bandcamp.com",
@@ -13881,7 +13881,7 @@
    "youtube": "https://www.youtube.com/user/cobrettirocks",
    "web": "https://www.cobrarocks.com",
    "discografia": "Henko (2025), Fyre (2020), Riffyard (2016), Covered - A Selection of Film Scores [EP] (2012), Thriller! (2011), The Strong Arm of the Rock (2007)",
-   "portada": "https://f4.bcbits.com/img/a3679020286_16.jpg",
+   "portada": "https://f4.bcbits.com/img/0047013761_16.jpg",
    "discos": [
     {
      "titulo": "Henko",
@@ -17500,40 +17500,54 @@
    "apple_music": "https://music.apple.com/es/artist/henkore/1799282711",
    "youtube": "https://www.youtube.com/@Henkoreband",
    "web": "https://henkore.com",
-   "discografia": "Kill The Silence, Poisoned Dreams, Agony, Restart, The Edge",
+   "discografia": "Fearless, Kill The Silence, Poisoned Dreams, Agony, Restart, The Edge",
    "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029d2cddf50e01ec9a965a87ba",
    "discos": [
     {
+     "titulo": "Fearless",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/es/album/fearless/6811913083",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d8/19/9c/d8199ced-f4d1-d986-f3d5-a8e3f15df3d5/artwork.jpg/600x600bb.jpg"
+    },
+    {
+     "titulo": "Resonate",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/es/album/resonate-single/1894308573",
+     "portada": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/e2/cd/bae2cd71-a6cc-87a2-10e8-665e092f6877/artwork.jpg/600x600bb.jpg"
+    },
+    {
      "titulo": "Kill The Silence",
-     "anio": "",
+     "anio": "2026",
      "tipo": "single",
      "enlace": "https://open.spotify.com/album/18tefJh8MLk6YmVBI3bqX5",
      "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029d2cddf50e01ec9a965a87ba"
     },
     {
      "titulo": "Poisoned Dreams",
-     "anio": "",
+     "anio": "2026",
      "tipo": "single",
      "enlace": "https://open.spotify.com/track/3WHb2YtHvEPyDHGe2PJqup",
      "portada": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c11ff9ec313ed1e58c15e4ce"
     },
     {
      "titulo": "Agony",
-     "anio": "",
+     "anio": "2025",
      "tipo": "single",
      "enlace": "https://open.spotify.com/track/1ijpiWjuKWZJT3b6pMW5wG",
      "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02cf03806911c5aa4a102fb494"
     },
     {
      "titulo": "Restart",
-     "anio": "",
+     "anio": "2025",
      "tipo": "single",
      "enlace": "https://open.spotify.com/track/2jCRkmbg0vC9DQWNQ3yisD",
      "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022bf1034a96cf1f0431c2dc4a"
     },
     {
      "titulo": "The Edge",
-     "anio": "",
+     "anio": "2025",
      "tipo": "single",
      "enlace": "https://open.spotify.com/track/1ziijkvjxLsYQO1ULAFCBC",
      "portada": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ccf7c8891330c361078946db"
@@ -17749,6 +17763,99 @@
      "tipo": "single",
      "enlace": "https://endwalker.bandcamp.com/track/the-lighthouse",
      "portada": "https://f4.bcbits.com/img/a0103113337_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "solid-relax-project",
+   "nombre": "Solid Relax Project",
+   "estilos": "Rock progresivo / Metal progresivo instrumental",
+   "ciudad": "Alcázar de San Juan",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://solidrelaxproject.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7ovGUpmMU0ZhcarS5VHjLJ",
+   "apple_music": "https://music.apple.com/es/artist/solid-relax-project/1803362845",
+   "youtube": "",
+   "web": "",
+   "discografia": "Génesis (2015)",
+   "portada": "https://f4.bcbits.com/img/0007604797_16.jpg",
+   "discos": [
+    {
+     "titulo": "Génesis",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://solidrelaxproject.bandcamp.com/album/g-nesis",
+     "portada": "https://f4.bcbits.com/img/a2230475050_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "applesmellcolour",
+   "nombre": "AppleSmellColour",
+   "estilos": "Rock progresivo",
+   "ciudad": "Tarragona",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://applesmellcolour.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/1r0yxjIbW0pm7kHsBdLu13",
+   "apple_music": "https://music.apple.com/es/artist/apple-smell-colour/1729035621",
+   "youtube": "",
+   "web": "",
+   "discografia": "Fireplace (2016), Unscrupulousness (2015)",
+   "portada": "https://f4.bcbits.com/img/0006213782_16.jpg",
+   "discos": [
+    {
+     "titulo": "Capsa de Música Live Vol.01",
+     "anio": "2017",
+     "tipo": "single",
+     "enlace": "https://applesmellcolour.bandcamp.com/album/capsa-de-m-sica-live-vol-01-applesmellcolour",
+     "portada": "https://f4.bcbits.com/img/a3529179085_16.jpg"
+    },
+    {
+     "titulo": "Fireplace",
+     "anio": "2016",
+     "tipo": "single",
+     "enlace": "https://applesmellcolour.bandcamp.com/album/fireplace",
+     "portada": "https://f4.bcbits.com/img/a3312442438_16.jpg"
+    },
+    {
+     "titulo": "Unscrupulousness",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://applesmellcolour.bandcamp.com/album/unscrupulousness",
+     "portada": "https://f4.bcbits.com/img/a2431079277_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "fireplace",
+   "nombre": "Fireplace",
+   "estilos": "Rock progresivo / Fusión / Jazz rock",
+   "ciudad": "Catalunya",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://fireplaceproject.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/6c80V9cMAOXoJHakjgGi6J",
+   "apple_music": "https://music.apple.com/es/artist/fireplace/1199334794",
+   "youtube": "",
+   "web": "https://fireplaceproject.com",
+   "discografia": "Test Pressing (2018), Live @ Arbúcies (2017)",
+   "portada": "https://f4.bcbits.com/img/0012422159_16.jpg",
+   "discos": [
+    {
+     "titulo": "Test Pressing",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://fireplaceproject.bandcamp.com/album/test-pressing",
+     "portada": "https://f4.bcbits.com/img/a0945397248_16.jpg"
+    },
+    {
+     "titulo": "Live @ Arbúcies",
+     "anio": "2017",
+     "tipo": "single",
+     "enlace": "https://fireplaceproject.bandcamp.com/album/live-arb-cies",
+     "portada": "https://f4.bcbits.com/img/a2546073799_16.jpg"
     }
    ]
   }

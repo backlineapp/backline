@@ -66,7 +66,7 @@
   ];
 
   // Dirección pública de la app: la que se comparte (también desde la app de las tiendas).
-  var DIRECCION = 'https://backlineapp.github.io/backline/';
+  var DIRECCION = 'https://backlinescene.com/';
 
   // Con cuántos grupos seguidos aparece el buscador de Mis grupos.
   var BUSCADOR_MIOS_DESDE = 8;

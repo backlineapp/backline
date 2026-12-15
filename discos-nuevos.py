@@ -40,7 +40,7 @@ import urllib.request
 
 URL_SUPABASE = os.environ.get('SUPABASE_URL', 'https://zyvrmiqqqdawskurvuvw.supabase.co')
 DIAS_MAXIMO = 14  # solo avisan los discos salidos en estos últimos días
-AGENTE = 'Backline-Bot/1.0 (https://backlineapp.github.io/backline/)'
+AGENTE = 'Backline-Bot/1.0 (https://backlinescene.com/)'
 
 
 # ---------------------------------------------------------------- comprobar

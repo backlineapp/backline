@@ -125,7 +125,7 @@ def obtener_pagina(url):
     """Descarga una página como texto. Devuelve None si falla."""
     try:
         req = urllib.request.Request(url, headers={
-            'User-Agent': 'Backline-Bot/1.0 (https://backlineapp.github.io/backline/)'
+            'User-Agent': 'Backline-Bot/1.0 (https://backlinescene.com/)'
         })
         with urllib.request.urlopen(req, timeout=15) as resp:
             return resp.read().decode('utf-8', errors='replace')
