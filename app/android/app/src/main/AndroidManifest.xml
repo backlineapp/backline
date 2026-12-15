@@ -36,7 +36,6 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
                 <data android:host="backlinescene.com" />
-                <data android:host="www.backlinescene.com" />
                 <data android:pathPrefix="/grupo/" />
                 <data android:path="/" />
             </intent-filter>
