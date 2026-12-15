@@ -73,7 +73,7 @@ Se puede volver a ejecutar sin miedo: no borra móviles ni avisos.
 1. En el ordenador, abre esta página:
 
    ```
-   https://backlineapp.github.io/backline/supabase/claves-avisos.html
+   https://backlinescene.com/supabase/claves-avisos.html
    ```
 
 2. Pulsa **Crear claves**. Las claves se crean dentro de tu navegador, sin enviar nada a ningún sitio.
