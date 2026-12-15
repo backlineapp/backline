@@ -1,0 +1,6 @@
+/* Textos de los permisos de iPhone, en español. */
+"NSCalendarsWriteOnlyAccessUsageDescription" = "Para añadir los conciertos que elijas a tu calendario.";
+"NSCalendarsFullAccessUsageDescription" = "Para añadir los conciertos que elijas a tu calendario.";
+"NSCalendarsUsageDescription" = "Para añadir los conciertos que elijas a tu calendario.";
+"NSRemindersFullAccessUsageDescription" = "Backline no usa tus recordatorios.";
+"NSRemindersUsageDescription" = "Backline no usa tus recordatorios.";
