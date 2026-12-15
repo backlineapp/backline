@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["C447M2DJ2U.io.github.backlineapp"],
+        "components": [
+          { "/": "/grupo/*", "comment": "Ficha de un grupo: se abre en la app" },
+          { "/": "/", "#": "/grupo/*", "comment": "Enlaces antiguos del kit (#/grupo/...)" }
+        ]
+      }
+    ]
+  }
+}

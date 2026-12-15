@@ -1,0 +1,4 @@
+# GitHub Pages: publicar también la carpeta .well-known (las carpetas que
+# empiezan por punto se esconden si no se dice). Ahí van los archivos que
+# permiten que los enlaces de backlinescene.com abran la app instalada.
+include: [".well-known"]

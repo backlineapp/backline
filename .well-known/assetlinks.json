@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.backlineapp",
+      "sha256_cert_fingerprints": [
+        "91:23:B0:9D:2A:00:B2:5F:35:04:52:A8:46:61:9A:45:48:1F:9B:81:51:26:00:59:71:42:A9:F1:40:84:5F:BF"
+      ]
+    }
+  }
+]

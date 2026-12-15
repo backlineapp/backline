@@ -50,7 +50,7 @@
   }
 
   function enlaceFicha(grupo) {
-    return DIRECCION + '#/grupo/' + encodeURIComponent(grupo.id);
+    return DIRECCION + 'grupo/' + encodeURIComponent(grupo.id);
   }
 
   function codigoInsignia(grupo, insignia) {
