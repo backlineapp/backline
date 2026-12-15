@@ -1,5 +1,5 @@
 {
- "total": 320,
+ "total": 321,
  "actualizado": "2026-12-15",
  "grupos": [
   {
@@ -17774,8 +17774,8 @@
    "estado": "Activo",
    "enlace_principal": "Bandcamp",
    "bandcamp": "https://solidrelaxproject.bandcamp.com",
-   "spotify": "",
-   "apple_music": "",
+   "spotify": "https://open.spotify.com/artist/7ovGUpmMU0ZhcarS5VHjLJ",
+   "apple_music": "https://music.apple.com/es/artist/solid-relax-project/1803362845",
    "youtube": "",
    "web": "",
    "discografia": "Génesis (2015)",
@@ -17787,6 +17787,44 @@
      "tipo": "disco",
      "enlace": "https://solidrelaxproject.bandcamp.com/album/g-nesis",
      "portada": "https://f4.bcbits.com/img/a2230475050_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "applesmellcolour",
+   "nombre": "AppleSmellColour",
+   "estilos": "Rock progresivo",
+   "ciudad": "Tarragona",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://applesmellcolour.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/1r0yxjIbW0pm7kHsBdLu13",
+   "apple_music": "https://music.apple.com/es/artist/apple-smell-colour/1729035621",
+   "youtube": "",
+   "web": "",
+   "discografia": "Fireplace (2016), Unscrupulousness (2015)",
+   "portada": "https://f4.bcbits.com/img/0006213782_16.jpg",
+   "discos": [
+    {
+     "titulo": "Capsa de Música Live Vol.01",
+     "anio": "2017",
+     "tipo": "single",
+     "enlace": "https://applesmellcolour.bandcamp.com/album/capsa-de-m-sica-live-vol-01-applesmellcolour",
+     "portada": "https://f4.bcbits.com/img/a3529179085_16.jpg"
+    },
+    {
+     "titulo": "Fireplace",
+     "anio": "2016",
+     "tipo": "single",
+     "enlace": "https://applesmellcolour.bandcamp.com/album/fireplace",
+     "portada": "https://f4.bcbits.com/img/a3312442438_16.jpg"
+    },
+    {
+     "titulo": "Unscrupulousness",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://applesmellcolour.bandcamp.com/album/unscrupulousness",
+     "portada": "https://f4.bcbits.com/img/a2431079277_16.jpg"
     }
    ]
   }
