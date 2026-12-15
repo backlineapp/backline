@@ -11,7 +11,7 @@
 
   // Dirección pública de la app: los enlaces y las imágenes que se copian
   // salen siempre de aquí, se abra el kit desde donde se abra.
-  var DIRECCION = 'https://backlineapp.github.io/backline/';
+  var DIRECCION = 'https://backlinescene.com/';
 
   // Insignias de la carpeta kit/ (los PNG funcionan en cualquier web).
   // En portugués, «Segue-nos no Backline» (backline_seguenos_*).
@@ -50,7 +50,7 @@
   }
 
   function enlaceFicha(grupo) {
-    return DIRECCION + '#/grupo/' + encodeURIComponent(grupo.id);
+    return DIRECCION + 'grupo/' + encodeURIComponent(grupo.id);
   }
 
   function codigoInsignia(grupo, insignia) {
@@ -163,7 +163,7 @@
     [
       T('Entrad en Bandcamp con la cuenta del grupo y abrid vuestra página.'),
       T('Entrad en la edición del perfil y buscad la zona de enlaces (links), donde ya tenéis vuestro Spotify, vuestra web, etc.'),
-      T('Añadid uno nuevo con el nombre «Backline», pegad el enlace y guardad.')
+      T('Añadid uno nuevo, pegad el enlace y guardad. Bandcamp no deja poner nombre a los enlaces: aparecerá como «backlinescene.com».')
     ].forEach(function (p) { pasos.appendChild(crear('li', null, p)); });
     b2.appendChild(pasos);
     b2.appendChild(recuadro(enlace, 'kit-enlace'));
@@ -339,7 +339,7 @@
       ctx.fillStyle = 'rgba(234, 238, 244, 0.6)';
       ctx.font = '600 34px "Inter", sans-serif';
       ctx.textBaseline = 'alphabetic';
-      ctx.fillText('backlineapp.github.io/backline', W / 2, H - 70);
+      ctx.fillText('backlinescene.com', W / 2, H - 70);
 
       return lienzo.toDataURL('image/png');
     });

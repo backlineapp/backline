@@ -273,7 +273,7 @@
     // reproductor.html, una página de la web publicada que carga YouTube.
     var url = v.reproductor;
     if (v.servicio === 'YouTube' && window.Nativa && Nativa.es) {
-      url = 'https://backlineapp.github.io/backline/reproductor.html?v=' + encodeURIComponent(v.id);
+      url = 'https://backlinescene.com/reproductor.html?v=' + encodeURIComponent(v.id);
     }
     iframe.src = url;
     iframe.title = titulo;

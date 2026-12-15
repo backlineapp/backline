@@ -62,7 +62,7 @@ Lo importante es `{{ .Token }}`: ahí Supabase pone el código de 6 cifras.
 2. En **Site URL** escribe la dirección de la app:
 
    ```
-   https://backlineapp.github.io/backline/
+   https://backlinescene.com/
    ```
 
 3. En **Redirect URLs** pulsa **Add URL** y añade esa misma dirección.

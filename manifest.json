@@ -12,7 +12,7 @@
   "theme_color": "#0B0E13",
   "categories": ["music", "entertainment"],
   "related_applications": [
-    { "platform": "webapp", "url": "https://backlineapp.github.io/backline/manifest.json" }
+    { "platform": "webapp", "url": "https://backlinescene.com/manifest.json" }
   ],
   "icons": [
     { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },

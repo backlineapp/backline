@@ -25,6 +25,21 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Enlaces de backlinescene.com que abren la app (App Links):
+                 la ficha de un grupo (/grupo/...) y la portada con #/grupo/...
+                 (enlaces antiguos del kit). Lo comprueba Android con
+                 https://backlinescene.com/.well-known/assetlinks.json -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="backlinescene.com" />
+                <data android:host="www.backlinescene.com" />
+                <data android:pathPrefix="/grupo/" />
+                <data android:path="/" />
+            </intent-filter>
         </activity>
 
         <!-- Avisos (Firebase): icono pequeño, color ámbar y canal por defecto. -->
