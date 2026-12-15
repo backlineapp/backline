@@ -1,5 +1,5 @@
 {
- "total": 321,
+ "total": 322,
  "actualizado": "2026-12-15",
  "grupos": [
   {
@@ -17825,6 +17825,37 @@
      "tipo": "disco",
      "enlace": "https://applesmellcolour.bandcamp.com/album/unscrupulousness",
      "portada": "https://f4.bcbits.com/img/a2431079277_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "fireplace",
+   "nombre": "Fireplace",
+   "estilos": "Rock progresivo / Fusión / Jazz rock",
+   "ciudad": "Catalunya",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://fireplaceproject.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/6c80V9cMAOXoJHakjgGi6J",
+   "apple_music": "https://music.apple.com/es/artist/fireplace/1199334794",
+   "youtube": "",
+   "web": "https://fireplaceproject.com",
+   "discografia": "Test Pressing (2018), Live @ Arbúcies (2017)",
+   "portada": "https://f4.bcbits.com/img/0012422159_16.jpg",
+   "discos": [
+    {
+     "titulo": "Test Pressing",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://fireplaceproject.bandcamp.com/album/test-pressing",
+     "portada": "https://f4.bcbits.com/img/a0945397248_16.jpg"
+    },
+    {
+     "titulo": "Live @ Arbúcies",
+     "anio": "2017",
+     "tipo": "single",
+     "enlace": "https://fireplaceproject.bandcamp.com/album/live-arb-cies",
+     "portada": "https://f4.bcbits.com/img/a2546073799_16.jpg"
     }
    ]
   }
