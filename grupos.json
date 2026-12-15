@@ -1,6 +1,6 @@
 {
- "total": 319,
- "actualizado": "2026-12-10",
+ "total": 320,
+ "actualizado": "2026-12-15",
  "grupos": [
   {
    "id": "el-altar-del-holocausto",
@@ -17763,6 +17763,30 @@
      "tipo": "single",
      "enlace": "https://endwalker.bandcamp.com/track/the-lighthouse",
      "portada": "https://f4.bcbits.com/img/a0103113337_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "solid-relax-project",
+   "nombre": "Solid Relax Project",
+   "estilos": "Rock progresivo / Metal progresivo instrumental",
+   "ciudad": "Alcázar de San Juan",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://solidrelaxproject.bandcamp.com",
+   "spotify": "",
+   "apple_music": "",
+   "youtube": "",
+   "web": "",
+   "discografia": "Génesis (2015)",
+   "portada": "https://f4.bcbits.com/img/0007604797_16.jpg",
+   "discos": [
+    {
+     "titulo": "Génesis",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://solidrelaxproject.bandcamp.com/album/g-nesis",
+     "portada": "https://f4.bcbits.com/img/a2230475050_16.jpg"
     }
    ]
   }
