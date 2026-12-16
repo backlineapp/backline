@@ -1,5 +1,5 @@
 {
- "total": 323,
+ "total": 329,
  "actualizado": "2026-12-16",
  "grupos": [
   {
@@ -17929,6 +17929,346 @@
      "tipo": "disco",
      "enlace": "https://laudano.bandcamp.com/album/on-rico",
      "portada": "https://f4.bcbits.com/img/a3537921678_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "krazark",
+   "nombre": "KrazarK",
+   "estilos": "Stoner",
+   "ciudad": "Madrid",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://krazarkstoner.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0zxFtjpaY82e7QSnBv4jCB",
+   "apple_music": "https://music.apple.com/es/artist/krazark/1435482229",
+   "youtube": "https://www.youtube.com/@krazark",
+   "web": "",
+   "discografia": "Riff Church (2026), FIREFLAKE (2023), KrazarK (2018)",
+   "portada": "https://f4.bcbits.com/img/0048035239_16.jpg",
+   "discos": [
+    {
+     "titulo": "Riff Church",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://krazarkstoner.bandcamp.com/album/riff-church",
+     "portada": "https://f4.bcbits.com/img/a2675683728_16.jpg"
+    },
+    {
+     "titulo": "FIREFLAKE",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://krazarkstoner.bandcamp.com/album/fireflake",
+     "portada": "https://f4.bcbits.com/img/a4227904014_16.jpg"
+    },
+    {
+     "titulo": "KrazarK",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://krazarkstoner.bandcamp.com/album/krazark",
+     "portada": "https://f4.bcbits.com/img/a0185836767_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "juan-belda",
+   "nombre": "Juan Belda & The Bit Band",
+   "estilos": "Rock progresivo / Jazz fusión / Experimental",
+   "ciudad": "Madrid",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://juanbelda.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/186HHKEjJif8xa7IMpLU5Q",
+   "apple_music": "https://music.apple.com/es/artist/juan-belda/202646665",
+   "youtube": "",
+   "web": "",
+   "discografia": "MEMORIES OF A LOSER (2026), La montaña azul china (2024), CreAccion (2022), Moscas en la Playa (2022), No encuentro la tónica (2019), Carretera Mágica (2016), LA RUEDA INFINITA DE HANS (2012), I LOVE YOU !!! (2008), Desde el Hierro (1999), India Música y Encantamiento (1995), TRANSFIXIONES (Hugo Westerdahl-Juan Belda) (1995), Los platos rotos (1992), LA PASION (1989), Juan Belda (1984)",
+   "portada": "https://f4.bcbits.com/img/0018738044_16.jpg",
+   "discos": [
+    {
+     "titulo": "MEMORIES OF A LOSER",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/memories-of-a-loser-2",
+     "portada": "https://f4.bcbits.com/img/a0133245476_16.jpg"
+    },
+    {
+     "titulo": "La montaña azul china",
+     "anio": "2024",
+     "tipo": "single",
+     "enlace": "https://juanbelda.bandcamp.com/track/la-monta-a-azul-china",
+     "portada": "https://f4.bcbits.com/img/a2375885053_16.jpg"
+    },
+    {
+     "titulo": "CreAccion",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/creaccion",
+     "portada": "https://f4.bcbits.com/img/a1259277617_16.jpg"
+    },
+    {
+     "titulo": "Moscas en la Playa",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/moscas-en-la-playa",
+     "portada": "https://f4.bcbits.com/img/a2584332506_16.jpg"
+    },
+    {
+     "titulo": "No encuentro la tónica",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/no-encuentro-la-t-nica",
+     "portada": "https://f4.bcbits.com/img/a0595470779_16.jpg"
+    },
+    {
+     "titulo": "Carretera Mágica",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/carretera-m-gica",
+     "portada": "https://f4.bcbits.com/img/a1581808156_16.jpg"
+    },
+    {
+     "titulo": "LA RUEDA INFINITA DE HANS",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/la-rueda-infinita-de-hans",
+     "portada": "https://f4.bcbits.com/img/a2072298323_16.jpg"
+    },
+    {
+     "titulo": "I LOVE YOU !!!",
+     "anio": "2008",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/i-love-you",
+     "portada": "https://f4.bcbits.com/img/a0850910532_16.jpg"
+    },
+    {
+     "titulo": "Desde el Hierro",
+     "anio": "1999",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/desde-el-hierro",
+     "portada": "https://f4.bcbits.com/img/a3650660906_16.jpg"
+    },
+    {
+     "titulo": "India Música y Encantamiento",
+     "anio": "1995",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/india-m-sica-y-encantamiento",
+     "portada": "https://f4.bcbits.com/img/a3945616882_16.jpg"
+    },
+    {
+     "titulo": "TRANSFIXIONES (Hugo Westerdahl-Juan Belda)",
+     "anio": "1995",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/transfixiones-hugo-westerdahl-juan-belda",
+     "portada": "https://f4.bcbits.com/img/a1549047698_16.jpg"
+    },
+    {
+     "titulo": "Los platos rotos",
+     "anio": "1992",
+     "tipo": "single",
+     "enlace": "https://juanbelda.bandcamp.com/track/los-platos-rotos",
+     "portada": "https://f4.bcbits.com/img/a1009640548_16.jpg"
+    },
+    {
+     "titulo": "LA PASION",
+     "anio": "1989",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/la-pasion",
+     "portada": "https://f4.bcbits.com/img/a3034855483_16.jpg"
+    },
+    {
+     "titulo": "Juan Belda",
+     "anio": "1984",
+     "tipo": "disco",
+     "enlace": "https://juanbelda.bandcamp.com/album/juan-belda",
+     "portada": "https://f4.bcbits.com/img/a1679314541_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "senogul",
+   "nombre": "Senogul",
+   "estilos": "Rock progresivo / Jazz rock / Fusión",
+   "ciudad": "Asturias",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://senogul.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/36BSvlSNWDIqVu6ozjHsgz",
+   "apple_music": "https://music.apple.com/es/artist/senogul/376766149",
+   "youtube": "",
+   "web": "",
+   "discografia": "Senogul III (2011), Concierto de evocación sonora para conjunto instrumental (2009), Senogul (2007)",
+   "portada": "https://f4.bcbits.com/img/0014622551_16.jpg",
+   "discos": [
+    {
+     "titulo": "Senogul III",
+     "anio": "2011",
+     "tipo": "disco",
+     "enlace": "https://senogul.bandcamp.com/album/senogul-iii",
+     "portada": "https://f4.bcbits.com/img/a2171877272_16.jpg"
+    },
+    {
+     "titulo": "Concierto de evocación sonora para conjunto instrumental",
+     "anio": "2009",
+     "tipo": "disco",
+     "enlace": "https://senogul.bandcamp.com/album/concierto-de-evocaci-n-sonora-para-conjunto-instrumental",
+     "portada": "https://f4.bcbits.com/img/a4203157602_16.jpg"
+    },
+    {
+     "titulo": "Senogul",
+     "anio": "2007",
+     "tipo": "disco",
+     "enlace": "https://senogul.bandcamp.com/album/senogul",
+     "portada": "https://f4.bcbits.com/img/a1483496288_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "cielo-drive",
+   "nombre": "Cielo Drive",
+   "estilos": "Experimental / Krautrock / Post-rock",
+   "ciudad": "Lugo",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://cielodriverecords.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/02FzIUONEOt1z3KiNcNWib",
+   "apple_music": "https://music.apple.com/es/artist/cielo-drive/339699580",
+   "youtube": "",
+   "web": "",
+   "discografia": "LIVE S001 (2026), Pieces From a Broken Star (2024)",
+   "portada": "https://f4.bcbits.com/img/0037169272_16.jpg",
+   "discos": [
+    {
+     "titulo": "LIVE S001",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://cielodriverecords.bandcamp.com/album/live-s001",
+     "portada": "https://f4.bcbits.com/img/a0068258876_16.jpg"
+    },
+    {
+     "titulo": "Pieces From a Broken Star",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://cielodriverecords.bandcamp.com/album/pieces-from-a-broken-star",
+     "portada": "https://f4.bcbits.com/img/a3482987297_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "jordi-farreras",
+   "nombre": "Jordi Farreras",
+   "estilos": "Rock progresivo / Folk / Experimental",
+   "ciudad": "Barcelona",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://jordifarreras.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/233gzxi6dWGKmvFtS4mjv8",
+   "apple_music": "https://music.apple.com/es/artist/jordi-farreras/295790246",
+   "youtube": "https://www.youtube.com/@jordifarreras",
+   "web": "",
+   "discografia": "Meridiano Cero (2026), El curioso impertinente (2024), Els amics perduts (2021), La libreta verde (orden de escritura) (2020), La libreta verde (orden de lectura) (2020), L'home sense dits (2020)",
+   "portada": "https://f4.bcbits.com/img/0017859830_16.jpg",
+   "discos": [
+    {
+     "titulo": "Meridiano Cero",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://jordifarreras.bandcamp.com/album/meridiano-cero",
+     "portada": "https://f4.bcbits.com/img/a0941293392_16.jpg"
+    },
+    {
+     "titulo": "El curioso impertinente",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://jordifarreras.bandcamp.com/album/el-curioso-impertinente",
+     "portada": "https://f4.bcbits.com/img/a1418979060_16.jpg"
+    },
+    {
+     "titulo": "Els amics perduts",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://jordifarreras.bandcamp.com/album/els-amics-perduts",
+     "portada": "https://f4.bcbits.com/img/a3149917872_16.jpg"
+    },
+    {
+     "titulo": "La libreta verde (orden de escritura)",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://jordifarreras.bandcamp.com/album/la-libreta-verde-orden-de-escritura-2020",
+     "portada": "https://f4.bcbits.com/img/a4078116229_16.jpg"
+    },
+    {
+     "titulo": "La libreta verde (orden de lectura)",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://jordifarreras.bandcamp.com/album/la-libreta-verde-orden-de-lectura-2020",
+     "portada": "https://f4.bcbits.com/img/a3670962507_16.jpg"
+    },
+    {
+     "titulo": "L'home sense dits",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://jordifarreras.bandcamp.com/album/lhome-sense-dits-2",
+     "portada": "https://f4.bcbits.com/img/a0244277891_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "roman-gil",
+   "nombre": "Román Gil",
+   "estilos": "Rock progresivo / Rock alternativo",
+   "ciudad": "Barcelona",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://roman.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7iz8kNZnSVNfDO6G8evDBS",
+   "apple_music": "https://music.apple.com/es/artist/rom%C3%A1n-gil/1684756568",
+   "youtube": "",
+   "web": "",
+   "discografia": "ATOM NAKED (2026), Vida - Single Version (2023), ATOM (2023), Miau! (2015), Ashes to Ashes (2014), Vía Láctea (2007)",
+   "portada": "https://f4.bcbits.com/img/0030270681_16.jpg",
+   "discos": [
+    {
+     "titulo": "ATOM NAKED",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://roman.bandcamp.com/album/atom-naked",
+     "portada": "https://f4.bcbits.com/img/a3723660908_16.jpg"
+    },
+    {
+     "titulo": "Vida - Single Version",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://roman.bandcamp.com/album/vida-single-version",
+     "portada": "https://f4.bcbits.com/img/a3906195470_16.jpg"
+    },
+    {
+     "titulo": "ATOM",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://roman.bandcamp.com/album/atom",
+     "portada": "https://f4.bcbits.com/img/a2116063853_16.jpg"
+    },
+    {
+     "titulo": "Miau!",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://roman.bandcamp.com/album/miau",
+     "portada": "https://f4.bcbits.com/img/a3172062999_16.jpg"
+    },
+    {
+     "titulo": "Ashes to Ashes",
+     "anio": "2014",
+     "tipo": "single",
+     "enlace": "https://roman.bandcamp.com/album/ashes-to-ashes",
+     "portada": "https://f4.bcbits.com/img/a3535753441_16.jpg"
+    },
+    {
+     "titulo": "Vía Láctea",
+     "anio": "2007",
+     "tipo": "disco",
+     "enlace": "https://roman.bandcamp.com/album/v-a-l-ctea",
+     "portada": "https://f4.bcbits.com/img/a3261774447_16.jpg"
     }
    ]
   }
