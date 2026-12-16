@@ -1,7 +1,7 @@
 {
  "pais": "pt",
- "total": 80,
- "actualizado": "2026-12-15",
+ "total": 81,
+ "actualizado": "2026-12-16",
  "grupos": [
   {
    "id": "men-eater",
@@ -4062,6 +4062,65 @@
      "tipo": "disco",
      "enlace": "https://maesolteiras.bandcamp.com/album/vamos-ser-breves",
      "portada": "https://f4.bcbits.com/img/a2548982110_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "mario-lopes",
+   "nombre": "Mário Lopes",
+   "estilos": "Rock progressivo / Jazz fusão",
+   "ciudad": "Évora",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://mariolopes.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0ItTe9p4FXHKfGlvA6AXq2",
+   "apple_music": "https://music.apple.com/pt/artist/m%C3%A1rio-lopes/1699380110",
+   "youtube": "https://www.youtube.com/@mariolopesdrums",
+   "web": "",
+   "discografia": "QUIMERA (2024), SAGUIM (2023), UMA ESPÉCIE DE CHIBO (2023), GRILO (2023), QUIMERA (pt. 2) (2023), HIDROMEL (2023)",
+   "portada": "https://f4.bcbits.com/img/0034435539_16.jpg",
+   "discos": [
+    {
+     "titulo": "QUIMERA",
+     "anio": "2024",
+     "tipo": "disco",
+     "enlace": "https://mariolopes.bandcamp.com/album/quimera-2",
+     "portada": "https://f4.bcbits.com/img/a0496305143_16.jpg"
+    },
+    {
+     "titulo": "SAGUIM",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://mariolopes.bandcamp.com/track/saguim",
+     "portada": "https://f4.bcbits.com/img/a1614105933_16.jpg"
+    },
+    {
+     "titulo": "UMA ESPÉCIE DE CHIBO",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://mariolopes.bandcamp.com/track/uma-esp-cie-de-chibo",
+     "portada": "https://f4.bcbits.com/img/a2865079026_16.jpg"
+    },
+    {
+     "titulo": "GRILO",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://mariolopes.bandcamp.com/track/grilo",
+     "portada": "https://f4.bcbits.com/img/a3834238872_16.jpg"
+    },
+    {
+     "titulo": "QUIMERA (pt. 2)",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://mariolopes.bandcamp.com/track/quimera-pt-2",
+     "portada": "https://f4.bcbits.com/img/a3643011194_16.jpg"
+    },
+    {
+     "titulo": "HIDROMEL",
+     "anio": "2023",
+     "tipo": "single",
+     "enlace": "https://mariolopes.bandcamp.com/track/hidromel",
+     "portada": "https://f4.bcbits.com/img/a2432470692_16.jpg"
     }
    ]
   }
