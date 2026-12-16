@@ -1,6 +1,6 @@
 {
- "total": 322,
- "actualizado": "2026-12-15",
+ "total": 323,
+ "actualizado": "2026-12-16",
  "grupos": [
   {
    "id": "el-altar-del-holocausto",
@@ -17856,6 +17856,79 @@
      "tipo": "single",
      "enlace": "https://fireplaceproject.bandcamp.com/album/live-arb-cies",
      "portada": "https://f4.bcbits.com/img/a2546073799_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "laudano",
+   "nombre": "Láudano",
+   "estilos": "Metal gótico / Rock progresivo / Neoclásico",
+   "ciudad": "Logroño",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://laudano.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/35h6EW6IL2bAhjrcDMRoNQ",
+   "apple_music": "https://music.apple.com/es/artist/l%C3%A1udano/1162166357",
+   "youtube": "https://www.youtube.com/@LAUDANOCanalOficial",
+   "web": "https://www.laudano.com",
+   "discografia": "Sintopía (2025), Musa (2021), La Última Promesa (2018), QuintaEsencia (2016), Lucifer (2012), El sonido de las Olas (2012), Dies Irae (2006), Onírico (2004)",
+   "portada": "https://f4.bcbits.com/img/0040336432_16.jpg",
+   "discos": [
+    {
+     "titulo": "Sintopía",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://laudano.bandcamp.com/album/sintop-a",
+     "portada": "https://f4.bcbits.com/img/a2036839521_16.jpg"
+    },
+    {
+     "titulo": "Musa",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://laudano.bandcamp.com/album/musa",
+     "portada": "https://f4.bcbits.com/img/a2792882491_16.jpg"
+    },
+    {
+     "titulo": "La Última Promesa",
+     "anio": "2018",
+     "tipo": "single",
+     "enlace": "https://laudano.bandcamp.com/track/la-ltima-promesa",
+     "portada": "https://f4.bcbits.com/img/a4131921297_16.jpg"
+    },
+    {
+     "titulo": "QuintaEsencia",
+     "anio": "2016",
+     "tipo": "disco",
+     "enlace": "https://laudano.bandcamp.com/album/quintaesencia",
+     "portada": "https://f4.bcbits.com/img/a0907769544_16.jpg"
+    },
+    {
+     "titulo": "Lucifer",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://laudano.bandcamp.com/album/lucifer",
+     "portada": "https://f4.bcbits.com/img/a2874873920_16.jpg"
+    },
+    {
+     "titulo": "El sonido de las Olas",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://laudano.bandcamp.com/album/el-sonido-de-las-olas",
+     "portada": "https://f4.bcbits.com/img/a3413742901_16.jpg"
+    },
+    {
+     "titulo": "Dies Irae",
+     "anio": "2006",
+     "tipo": "disco",
+     "enlace": "https://laudano.bandcamp.com/album/dies-irae",
+     "portada": "https://f4.bcbits.com/img/a0140177042_16.jpg"
+    },
+    {
+     "titulo": "Onírico",
+     "anio": "2004",
+     "tipo": "disco",
+     "enlace": "https://laudano.bandcamp.com/album/on-rico",
+     "portada": "https://f4.bcbits.com/img/a3537921678_16.jpg"
     }
    ]
   }
