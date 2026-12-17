@@ -1,5 +1,5 @@
 {
- "total": 329,
+ "total": 330,
  "actualizado": "2026-12-16",
  "grupos": [
   {
@@ -18276,6 +18276,37 @@
      "tipo": "disco",
      "enlace": "https://roman.bandcamp.com/album/v-a-l-ctea",
      "portada": "https://f4.bcbits.com/img/a3261774447_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "porcelina",
+   "nombre": "Porcelina",
+   "estilos": "Grunge / Rock alternativo",
+   "ciudad": "Sevilla",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "https://porcelina.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/517xiXDeK9lisZwF8DGlCg",
+   "apple_music": "https://music.apple.com/es/artist/porcelina/204867532",
+   "youtube": "https://www.youtube.com/channel/UCerlB1_kNcb-UqjLAhghSOA",
+   "web": "",
+   "discografia": "17D (2026), Vorágine Aborigen (2007)",
+   "portada": "https://backlinescene.com/portadas/porcelina/17d.jpg",
+   "discos": [
+    {
+     "titulo": "17D",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/2mDkhHHYXCy268YjzPHrZa",
+     "portada": "https://backlinescene.com/portadas/porcelina/17d.jpg"
+    },
+    {
+     "titulo": "Vorágine Aborigen",
+     "anio": "2007",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/es/album/vor%C3%A1gine-aborigen/1756361035",
+     "portada": "https://backlinescene.com/portadas/porcelina/voragine-aborigen.jpg"
     }
    ]
   }
