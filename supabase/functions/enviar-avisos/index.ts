@@ -32,11 +32,19 @@
 // empieza por "fcm:": a esos se les envía a través de Google Firebase, sin
 // cifrar nosotros (ya lo protege Android).
 //
+// Los móviles con la app de iPhone (App Store) tienen una dirección que
+// empieza por "apns:": a esos se les envía a través de Apple (APNs), con la
+// llave de avisos de Apple.
+//
 // Se pega entero en el editor de funciones de Supabase. No necesita nada más.
 // Secretos que usa (Edge Functions > Secrets), NUNCA en el repositorio:
 //   VAPID_PUBLICA, VAPID_PRIVADA, CLAVE_TAREAS
 //   FCM_CUENTA: el archivo de la "cuenta de servicio" de Firebase, entero.
 //     Si falta, los avisos de la web salen igual y los de Android esperan.
+//   APNS_CLAVE: el archivo .p8 de la llave de avisos de Apple, entero.
+//   APNS_ID: el «Key ID» de esa llave (10 letras).
+//   APNS_EQUIPO: el «Team ID» de la cuenta de desarrollador (10 letras).
+//     Si falta alguno, los avisos de iPhone esperan (los demás salen igual).
 // y los que Supabase pone solo: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 
 const APP = "https://backlinescene.com/";
@@ -326,6 +334,76 @@ export async function enviarFcm(sus: Suscripcion, aviso: Aviso, acceso: string, 
   // Dirección que Firebase ya no reconoce (app desinstalada, por ejemplo).
   if (r.status === 404 || /UNREGISTERED|registration token is not a valid/i.test(texto)) return 404;
   console.warn(`aviso no aceptado por Firebase (${r.status}): ${texto.slice(0, 300)}`);
+  return r.status;
+}
+
+// ---------- App de iPhone: envío por Apple (APNs) ----------
+
+const TEMA_APNS = "io.github.backlineapp";
+type DatosApns = { p8: string; id: string; equipo: string };
+let claveApns: CryptoKey | null = null;
+let permisoApnsGuardado: { valor: string; creado: number } | null = null;
+
+function leerDatosApns(): DatosApns | null {
+  const p8 = Deno.env.get("APNS_CLAVE") || "";
+  const id = (Deno.env.get("APNS_ID") || "").trim();
+  const equipo = (Deno.env.get("APNS_EQUIPO") || "").trim();
+  return p8 && id && equipo ? { p8, id, equipo } : null;
+}
+
+// Permiso firmado con la llave de Apple. Apple lo acepta durante 1 hora; se
+// renueva cada 40 minutos.
+export async function permisoApns(d: DatosApns): Promise<string> {
+  if (permisoApnsGuardado && Date.now() - permisoApnsGuardado.creado < 40 * 60_000) return permisoApnsGuardado.valor;
+  if (!claveApns) {
+    const base64 = d.p8.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+    claveApns = await crypto.subtle.importKey(
+      "pkcs8",
+      deBase64url(base64),
+      { name: "ECDSA", namedCurve: "P-256" },
+      false,
+      ["sign"],
+    );
+  }
+  const cabecera = aBase64url(codificador.encode(JSON.stringify({ alg: "ES256", kid: d.id })));
+  const datos = aBase64url(codificador.encode(JSON.stringify({ iss: d.equipo, iat: Math.floor(Date.now() / 1000) })));
+  const firma = new Uint8Array(await crypto.subtle.sign(
+    { name: "ECDSA", hash: "SHA-256" },
+    claveApns,
+    codificador.encode(cabecera + "." + datos),
+  ));
+  permisoApnsGuardado = { valor: `${cabecera}.${datos}.${aBase64url(firma)}`, creado: Date.now() };
+  return permisoApnsGuardado.valor;
+}
+
+// Envía un aviso a un iPhone con la app. Devuelve el código de respuesta
+// (410 si ese iPhone ya no acepta avisos: app desinstalada, por ejemplo).
+export async function enviarApns(sus: Suscripcion, aviso: Aviso, permiso: string): Promise<number> {
+  const token = sus.endpoint.slice(5);
+  const r = await fetch(`https://api.push.apple.com/3/device/${token}`, {
+    method: "POST",
+    headers: {
+      "authorization": "bearer " + permiso,
+      "apns-topic": TEMA_APNS,
+      "apns-push-type": "alert",
+      "apns-priority": "10",
+      "apns-expiration": String(Math.floor(Date.now() / 1000) + CADUCIDAD_SEGUNDOS),
+      "apns-collapse-id": aviso.etiqueta.slice(0, 64),
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      aps: { alert: { title: aviso.titulo, body: aviso.texto }, sound: "default", "thread-id": aviso.etiqueta },
+      ruta: aviso.ruta,
+      etiqueta: aviso.etiqueta,
+    }),
+  });
+  if (r.ok) {
+    await r.body?.cancel();
+    return r.status;
+  }
+  const texto = await r.text();
+  if (r.status === 410 || /BadDeviceToken|Unregistered|DeviceTokenNotForTopic/.test(texto)) return 410;
+  console.warn(`aviso no aceptado por Apple (${r.status}): ${texto.slice(0, 300)}`);
   return r.status;
 }
 
@@ -657,6 +735,21 @@ export async function atender(peticion: Request): Promise<Response> {
     }
   }
 
+  // Móviles con la app de iPhone: hace falta la llave de Apple.
+  const datosApns = leerDatosApns();
+  let permisoApple = "";
+  const hayIphone = encargos.some((e) => e.suscripciones.some((s) => s.endpoint.startsWith("apns:")));
+  if (hayIphone) {
+    if (!datosApns) console.warn("faltan los secretos APNS_CLAVE, APNS_ID o APNS_EQUIPO: los avisos de iPhone esperan");
+    else {
+      try {
+        permisoApple = await permisoApns(datosApns);
+      } catch (e) {
+        console.warn("llave de Apple:", e instanceof Error ? e.message : e);
+      }
+    }
+  }
+
   for (const { aviso, suscripciones } of encargos) {
     for (const sus of suscripciones) {
       tareas.push(async () => {
@@ -671,8 +764,14 @@ export async function atender(peticion: Request): Promise<Response> {
             estado = await enviarFcm(sus, aviso, acceso, cuenta.project_id);
           } else if (sus.endpoint.startsWith("https://")) {
             estado = await enviarUno(sus, aviso, publica, privada);
+          } else if (sus.endpoint.startsWith("apns:")) {
+            // Sin la llave de Apple no se envía, pero el móvil no se borra.
+            if (!permisoApple) {
+              resumen.fallidos++;
+              return;
+            }
+            estado = await enviarApns(sus, aviso, permisoApple);
           } else {
-            // iPhone con la app de la App Store: llegará en otro paso.
             resumen.fallidos++;
             return;
           }
