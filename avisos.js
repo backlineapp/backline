@@ -21,7 +21,8 @@
 // En la app de Android de Google Play no hay sw.js: los avisos llegan por el
 // sistema del propio móvil (Google Firebase) y los muestra Android. Lo que
 // sabe Supabase es lo mismo: una dirección de avisos (que empieza por "fcm:")
-// y la lista de grupos. En iPhone (App Store) llegará en otro paso.
+// y la lista de grupos. En la app de iPhone (App Store) es igual, pero a
+// través de Apple: la dirección empieza por "apns:".
 //
 // Órdenes que usa el resto de la app:
 //   Avisos.pintar(contenedor)  -> pinta el recuadro de Mis grupos
@@ -49,7 +50,7 @@
 
   function soportado() {
     // En la app de las tiendas los avisos van por el sistema del móvil (de
-    // momento solo en Android); los avisos de la web no funcionan ahí.
+    // Android y iPhone); los avisos de la web no funcionan ahí.
     if (enApp()) return nativa();
     return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   }
@@ -88,9 +89,10 @@
     return Promise.resolve(Notification.permission === 'denied');
   }
 
-  // ---------- App de Android (Google Play) ----------
+  // ---------- Apps de las tiendas (Android e iPhone) ----------
 
-  // Lo que guarda el móvil: { token: dirección de Firebase, clave: aleatoria }.
+  // Lo que guarda el móvil: { token: dirección de Firebase (Android) o de
+  // Apple (iPhone), clave: aleatoria }.
   var CLAVE_NATIVA = 'backline.avisos.app';
   var esperandoToken = null;
 
@@ -100,7 +102,11 @@
   }
 
   function nativa() {
-    return !!pluginNativo() && Nativa.plataforma === 'android';
+    return !!pluginNativo() && (Nativa.plataforma === 'android' || Nativa.plataforma === 'ios');
+  }
+
+  function esIos() {
+    return Nativa.plataforma === 'ios';
   }
 
   function leerNativo() {
@@ -126,7 +132,7 @@
   // Se comporta como la suscripción de un navegador, para que el resto del
   // archivo no tenga que distinguir.
   function suscripcionNativa(datos) {
-    var endpoint = 'fcm:' + datos.token;
+    var endpoint = esIos() ? 'apns:' + String(datos.token).toLowerCase() : 'fcm:' + datos.token;
     return {
       endpoint: endpoint,
       toJSON: function () { return { endpoint: endpoint, keys: { auth: datos.clave } }; },
@@ -146,6 +152,7 @@
 
   // El "canal" de Android: el nombre que se ve en Ajustes > Notificaciones.
   function crearCanal() {
+    if (esIos()) return Promise.resolve();
     return pluginNativo().createChannel({
       id: 'avisos',
       name: T('Novedades de tus grupos'),
@@ -158,7 +165,7 @@
     }).catch(function () {});
   }
 
-  // Pide a Android la dirección de avisos de este móvil.
+  // Pide al móvil (Android o iPhone) su dirección de avisos.
   function registrarNativo() {
     return new Promise(function (resolver, rechazar) {
       var limite = setTimeout(function () {
@@ -190,7 +197,7 @@
       });
   }
 
-  // Android puede cambiar la dirección de avisos sin avisar: al abrir la app
+  // El móvil puede cambiar la dirección de avisos sin avisar: al abrir la app
   // se pide de nuevo y, si ha cambiado, se sustituye en Supabase.
   function alNuevoToken(token) {
     var datos = leerNativo();
@@ -232,9 +239,10 @@
       var d = (a && a.notification && a.notification.data) || {};
       irA(d.ruta);
     });
-    // Con la app abierta, Android no enseña el aviso: se muestra aquí.
+    // Con la app abierta, Android no enseña el aviso: se muestra aquí. (En
+    // iPhone lo enseña el propio sistema, como un aviso normal.)
     P.addListener('pushNotificationReceived', function (n) {
-      if (n && n.title) avisoBreve(n.title);
+      if (!esIos() && n && n.title) avisoBreve(n.title);
     });
 
     var datos = leerNativo();
@@ -484,7 +492,7 @@
     if (!soportado()) {
       contenedor.textContent = '';
       // iPhone sin instalar: se explica cómo instalarla. Otros navegadores sin
-      // avisos (y, de momento, la app de iPhone): no se muestra nada.
+      // avisos: no se muestra nada.
       if (!enApp() && esIphone() && !instalada()) contenedor.appendChild(instalarPrimero());
       return;
     }
