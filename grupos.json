@@ -4866,8 +4866,15 @@
    "youtube": "https://www.youtube.com/channel/UCyGT6U_FzYar_7jMYu-Kafg",
    "web": "",
    "discografia": "Blusa",
-   "portada": "https://f4.bcbits.com/img/a1245419746_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a1042785490_16.jpg",
    "discos": [
+    {
+     "titulo": "Grandes Hoteles",
+     "anio": "",
+     "tipo": "disco",
+     "enlace": "https://blusa.bandcamp.com/album/grandes-hoteles",
+     "portada": "https://f4.bcbits.com/img/a1042785490_16.jpg"
+    },
     {
      "titulo": "Solaris",
      "anio": "",
@@ -9131,8 +9138,15 @@
    "youtube": "",
    "web": "",
    "discografia": "Bolsa de piedras, He venido a abandonar",
-   "portada": "https://f4.bcbits.com/img/a3379721765_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a2301400591_16.jpg",
    "discos": [
+    {
+     "titulo": "Katadreams",
+     "anio": "",
+     "tipo": "single",
+     "enlace": "https://pionera.bandcamp.com/track/katadreams",
+     "portada": "https://f4.bcbits.com/img/a2301400591_16.jpg"
+    },
     {
      "titulo": "Bolsa de piedras",
      "anio": "2022",
