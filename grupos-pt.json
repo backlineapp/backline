@@ -1,6 +1,6 @@
 {
  "pais": "pt",
- "total": 81,
+ "total": 82,
  "actualizado": "2026-12-16",
  "grupos": [
   {
@@ -4121,6 +4121,51 @@
      "tipo": "single",
      "enlace": "https://mariolopes.bandcamp.com/track/hidromel",
      "portada": "https://f4.bcbits.com/img/a2432470692_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "the-bateleurs",
+   "nombre": "The Bateleurs",
+   "estilos": "Blues rock / Rock",
+   "ciudad": "Lisboa",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://thebateleurs.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/4UmCVMGQSPE1S9h5WPsFGu",
+   "apple_music": "https://music.apple.com/pt/artist/the-bateleurs/1438689543",
+   "youtube": "https://www.youtube.com/@TheBateleursBand",
+   "web": "",
+   "discografia": "A Light In The Darkness (2025), The Bateleurs 2020 VC Sessions (2023), The Sun In The Tenth House (2022), The Immanent Fire (2018)",
+   "portada": "https://f4.bcbits.com/img/0039051215_16.jpg",
+   "discos": [
+    {
+     "titulo": "A Light In The Darkness",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://thebateleurs.bandcamp.com/album/a-light-in-the-darkness",
+     "portada": "https://f4.bcbits.com/img/a1989257204_16.jpg"
+    },
+    {
+     "titulo": "The Bateleurs 2020 VC Sessions",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://thebateleurs.bandcamp.com/album/the-bateleurs-2020-vc-sessions",
+     "portada": "https://f4.bcbits.com/img/a1963330775_16.jpg"
+    },
+    {
+     "titulo": "The Sun In The Tenth House",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://thebateleurs.bandcamp.com/album/the-sun-in-the-tenth-house",
+     "portada": "https://f4.bcbits.com/img/a1491468484_16.jpg"
+    },
+    {
+     "titulo": "The Immanent Fire",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://thebateleurs.bandcamp.com/album/the-immanent-fire",
+     "portada": "https://f4.bcbits.com/img/a2310349476_16.jpg"
     }
    ]
   }
