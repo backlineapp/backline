@@ -1,5 +1,5 @@
 {
- "total": 330,
+ "total": 336,
  "actualizado": "2026-12-16",
  "grupos": [
   {
@@ -17642,7 +17642,7 @@
    "estado": "Activo",
    "enlace_principal": "Bandcamp",
    "bandcamp": "https://thewhisperbcn.bandcamp.com",
-   "spotify": "",
+   "spotify": "https://open.spotify.com/artist/7g0mg6xI0nkn7C6AvNrFQc",
    "apple_music": "https://music.apple.com/es/album/find-a-way-in-ep/6812033479",
    "youtube": "",
    "web": "",
@@ -18321,6 +18321,325 @@
      "tipo": "disco",
      "enlace": "https://music.apple.com/es/album/vor%C3%A1gine-aborigen/1756361035",
      "portada": "https://backlinescene.com/portadas/porcelina/voragine-aborigen.jpg"
+    }
+   ]
+  },
+  {
+   "id": "tort",
+   "nombre": "Tort",
+   "estilos": "Death doom / Sludge / Doom",
+   "ciudad": "Barcelona",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://tort.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0aJi0xmrHl8WDN0sbXnaQe",
+   "apple_music": "https://music.apple.com/es/artist/tort/1469747371",
+   "youtube": "",
+   "web": "",
+   "discografia": "Dimonis de la Sauva Negra (2026), Split on Your Grave (con Blazar) (2021), Void Addiction (2019), II (2015), Tort (2012)",
+   "portada": "https://f4.bcbits.com/img/0045647147_16.jpg",
+   "discos": [
+    {
+     "titulo": "Dimonis de la Sauva Negra",
+     "anio": "2026",
+     "tipo": "disco",
+     "enlace": "https://tort.bandcamp.com/album/dimonis-de-la-sauva-negra",
+     "portada": "https://f4.bcbits.com/img/a4093396149_16.jpg"
+    },
+    {
+     "titulo": "Split on Your Grave (con Blazar)",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://tort.bandcamp.com/album/split-on-your-grave",
+     "portada": "https://f4.bcbits.com/img/a0376379619_16.jpg"
+    },
+    {
+     "titulo": "Void Addiction",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://tort.bandcamp.com/album/void-addiction",
+     "portada": "https://f4.bcbits.com/img/a1703139574_16.jpg"
+    },
+    {
+     "titulo": "II",
+     "anio": "2015",
+     "tipo": "disco",
+     "enlace": "https://tort.bandcamp.com/album/ii",
+     "portada": "https://f4.bcbits.com/img/a4136607137_16.jpg"
+    },
+    {
+     "titulo": "Tort",
+     "anio": "2012",
+     "tipo": "disco",
+     "enlace": "https://tort.bandcamp.com/album/tort",
+     "portada": "https://f4.bcbits.com/img/a2181145830_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "marasme",
+   "nombre": "Marasme",
+   "estilos": "Post-metal / Doom / Black metal",
+   "ciudad": "Mallorca",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://marasme.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/7tw9blGBbyMbvMZNs5hXeN",
+   "apple_music": "https://music.apple.com/es/artist/marasme/852452417",
+   "youtube": "https://www.youtube.com/@marasme9262",
+   "web": "",
+   "discografia": "Fel (2025), Malviure (2020), Malsons (2018), De llums i ombres (2014), Aquí les ombres mai no arribaran (2013), Mirroir (2010), Marasme (2008)",
+   "portada": "https://f4.bcbits.com/img/0039351465_16.jpg",
+   "discos": [
+    {
+     "titulo": "Fel",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://marasme.bandcamp.com/album/fel",
+     "portada": "https://f4.bcbits.com/img/a0598770523_16.jpg"
+    },
+    {
+     "titulo": "Malviure",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://marasme.bandcamp.com/album/malviure",
+     "portada": "https://f4.bcbits.com/img/a3725716753_16.jpg"
+    },
+    {
+     "titulo": "Malsons",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://marasme.bandcamp.com/album/malsons",
+     "portada": "https://f4.bcbits.com/img/a1196017693_16.jpg"
+    },
+    {
+     "titulo": "De llums i ombres",
+     "anio": "2014",
+     "tipo": "disco",
+     "enlace": "https://marasme.bandcamp.com/album/de-llums-i-ombres",
+     "portada": "https://f4.bcbits.com/img/a2757350921_16.jpg"
+    },
+    {
+     "titulo": "Aquí les ombres mai no arribaran",
+     "anio": "2013",
+     "tipo": "single",
+     "enlace": "https://marasme.bandcamp.com/album/aqu-les-ombres-mai-no-arribaran",
+     "portada": "https://f4.bcbits.com/img/a2443230160_16.jpg"
+    },
+    {
+     "titulo": "Mirroir",
+     "anio": "2010",
+     "tipo": "disco",
+     "enlace": "https://marasme.bandcamp.com/album/mirroir",
+     "portada": "https://f4.bcbits.com/img/a3639132240_16.jpg"
+    },
+    {
+     "titulo": "Marasme",
+     "anio": "2008",
+     "tipo": "disco",
+     "enlace": "https://marasme.bandcamp.com/album/marasme",
+     "portada": "https://f4.bcbits.com/img/a2000894261_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "black-bomber",
+   "nombre": "Black Bomber",
+   "estilos": "Heavy rock / Stoner / Punk",
+   "ciudad": "El Bierzo",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://blackbomber.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0dzfi7PdHRxmcKp9kHzukU",
+   "apple_music": "https://music.apple.com/es/artist/black-bomber/828521593",
+   "youtube": "https://www.youtube.com/@blackbomberband",
+   "web": "",
+   "discografia": "Heading To Hell (2025), Blacklisted (2022), Outlaw (2022), Vol. 1 (2019), Baptized In Beer (demo EP) (2018)",
+   "portada": "https://f4.bcbits.com/img/0041637410_16.jpg",
+   "discos": [
+    {
+     "titulo": "Heading To Hell",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://blackbomber.bandcamp.com/album/heading-to-hell",
+     "portada": "https://f4.bcbits.com/img/a4234718929_16.jpg"
+    },
+    {
+     "titulo": "Blacklisted",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://blackbomber.bandcamp.com/album/blacklisted",
+     "portada": "https://f4.bcbits.com/img/a2274006930_16.jpg"
+    },
+    {
+     "titulo": "Outlaw",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://blackbomber.bandcamp.com/track/outlaw-single",
+     "portada": "https://f4.bcbits.com/img/a1679561397_16.jpg"
+    },
+    {
+     "titulo": "Vol. 1",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://blackbomber.bandcamp.com/album/vol-1",
+     "portada": "https://f4.bcbits.com/img/a3576015424_16.jpg"
+    },
+    {
+     "titulo": "Baptized In Beer (demo EP)",
+     "anio": "2018",
+     "tipo": "disco",
+     "enlace": "https://blackbomber.bandcamp.com/album/baptized-in-beer-demo-ep",
+     "portada": "https://f4.bcbits.com/img/a0741840954_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "the-sky-creepers",
+   "nombre": "The Sky Creepers",
+   "estilos": "Stoner / Doom",
+   "ciudad": "Marbella",
+   "estado": "Activo",
+   "enlace_principal": "Bandcamp",
+   "bandcamp": "https://theskycreepers.bandcamp.com",
+   "spotify": "https://open.spotify.com/artist/0If6FXNl5EFGXBDz0AVYeC",
+   "apple_music": "https://music.apple.com/es/artist/the-sky-creepers/1604457831",
+   "youtube": "https://www.youtube.com/@theskycreepers1855",
+   "web": "",
+   "discografia": "Beyond the Void (2025), Ars Moriendi (con Lunavieja) (2025), Moon Valley (2022), Pantomime (2022), Gotta Go (2021), Ritual (2021)",
+   "portada": "https://f4.bcbits.com/img/0026547826_16.jpg",
+   "discos": [
+    {
+     "titulo": "Beyond the Void",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://theskycreepers.bandcamp.com/album/beyond-the-void",
+     "portada": "https://f4.bcbits.com/img/a0389040873_16.jpg"
+    },
+    {
+     "titulo": "Ars Moriendi (con Lunavieja)",
+     "anio": "2025",
+     "tipo": "single",
+     "enlace": "https://theskycreepers.bandcamp.com/track/ars-moriendi",
+     "portada": "https://f4.bcbits.com/img/a3685690189_16.jpg"
+    },
+    {
+     "titulo": "Moon Valley",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://theskycreepers.bandcamp.com/album/moon-valley",
+     "portada": "https://f4.bcbits.com/img/a0996329851_16.jpg"
+    },
+    {
+     "titulo": "Pantomime",
+     "anio": "2022",
+     "tipo": "single",
+     "enlace": "https://theskycreepers.bandcamp.com/track/pantomime",
+     "portada": "https://f4.bcbits.com/img/a0507053877_16.jpg"
+    },
+    {
+     "titulo": "Gotta Go",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://theskycreepers.bandcamp.com/track/gotta-go",
+     "portada": "https://f4.bcbits.com/img/a0066426158_16.jpg"
+    },
+    {
+     "titulo": "Ritual",
+     "anio": "2021",
+     "tipo": "single",
+     "enlace": "https://theskycreepers.bandcamp.com/track/ritual",
+     "portada": "https://f4.bcbits.com/img/a0205991875_16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "king-sapo",
+   "nombre": "King Sapo",
+   "estilos": "Rock / Blues rock / Hard rock",
+   "ciudad": "Madrid",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/1bwttHGw3BRWOfqtGZNdGo",
+   "apple_music": "https://music.apple.com/es/artist/king-sapo/1436445385",
+   "youtube": "https://www.youtube.com/@kingsapo3846",
+   "web": "",
+   "discografia": "Hysteria (2026), El Fuego de Ayer Vol. 1 (2026), El Dios de América (2025), Sexo en Marte (2022), Lengua Púrpura (EP) (2021), Niño Gurú (2019)",
+   "portada": "https://backlinescene.com/portadas/king-sapo/el-dios-de-america.jpg",
+   "discos": [
+    {
+     "titulo": "Hysteria",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://open.spotify.com/album/0nbh1QDYm2WZIRH7qJB2Ke",
+     "portada": "https://backlinescene.com/portadas/king-sapo/hysteria.jpg"
+    },
+    {
+     "titulo": "El Fuego de Ayer Vol. 1",
+     "anio": "2026",
+     "tipo": "single",
+     "enlace": "https://music.apple.com/es/album/el-fuego-de-ayer-vol-1-single/6822725836",
+     "portada": "https://backlinescene.com/portadas/king-sapo/el-fuego-de-ayer-vol-1.jpg"
+    },
+    {
+     "titulo": "El Dios de América",
+     "anio": "2025",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/4CpXugE081C6VmhakSzzej",
+     "portada": "https://backlinescene.com/portadas/king-sapo/el-dios-de-america.jpg"
+    },
+    {
+     "titulo": "Sexo en Marte",
+     "anio": "2022",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/es/album/sexo-en-marte/1624421055",
+     "portada": "https://backlinescene.com/portadas/king-sapo/sexo-en-marte.jpg"
+    },
+    {
+     "titulo": "Lengua Púrpura (EP)",
+     "anio": "2021",
+     "tipo": "disco",
+     "enlace": "https://music.apple.com/es/album/lengua-p%C3%BArpura-ep/1564469080",
+     "portada": "https://backlinescene.com/portadas/king-sapo/lengua-purpura.jpg"
+    },
+    {
+     "titulo": "Niño Gurú",
+     "anio": "2019",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/19yi66GmhHlUccBjIm2CC9",
+     "portada": "https://backlinescene.com/portadas/king-sapo/nino-guru.jpg"
+    }
+   ]
+  },
+  {
+   "id": "queen-marsa",
+   "nombre": "Queen Marsa",
+   "estilos": "Stoner / Rock",
+   "ciudad": "Mallorca",
+   "estado": "Activo",
+   "enlace_principal": "Spotify",
+   "bandcamp": "",
+   "spotify": "https://open.spotify.com/artist/0mX5TbDIqnslNtOEF268iq",
+   "apple_music": "https://music.apple.com/es/artist/queen-marsa/1525708978",
+   "youtube": "https://www.youtube.com/@queenmarsa9393",
+   "web": "",
+   "discografia": "I Am the Land (2023), Queen Marsa (EP) (2020)",
+   "portada": "https://backlinescene.com/portadas/queen-marsa/i-am-the-land.jpg",
+   "discos": [
+    {
+     "titulo": "I Am the Land",
+     "anio": "2023",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/4XzXikxeJiCHb2OXyslxvm",
+     "portada": "https://backlinescene.com/portadas/queen-marsa/i-am-the-land.jpg"
+    },
+    {
+     "titulo": "Queen Marsa (EP)",
+     "anio": "2020",
+     "tipo": "disco",
+     "enlace": "https://open.spotify.com/album/3MgNPqwwx7SR8hOB0Fabrr",
+     "portada": "https://backlinescene.com/portadas/queen-marsa/queen-marsa-ep.jpg"
     }
    ]
   }
