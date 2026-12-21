@@ -18455,8 +18455,15 @@
    "youtube": "https://www.youtube.com/@blackbomberband",
    "web": "",
    "discografia": "Heading To Hell (2025), Blacklisted (2022), Outlaw (2022), Vol. 1 (2019), Baptized In Beer (demo EP) (2018)",
-   "portada": "https://f4.bcbits.com/img/0041637410_16.jpg",
+   "portada": "https://f4.bcbits.com/img/a0643748996_16.jpg",
    "discos": [
+    {
+     "titulo": "Blacklisted (Single)",
+     "anio": "",
+     "tipo": "single",
+     "enlace": "https://blackbomber.bandcamp.com/track/blacklisted-single",
+     "portada": "https://f4.bcbits.com/img/a0643748996_16.jpg"
+    },
     {
      "titulo": "Heading To Hell",
      "anio": "2025",
