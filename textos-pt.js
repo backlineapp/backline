@@ -243,6 +243,13 @@
     'Activar avisos': 'Ativar notificações',
     'Activando avisos…': 'A ativar notificações…',
     'Avisos activados': 'Notificações ativadas',
+    'Recibir también las novedades de Backline': 'Receber também as novidades do Backline',
+    'Te avisaremos de las novedades de Backline.': 'Vamos avisar-te das novidades do Backline.',
+    'Ya no recibirás las novedades de Backline.': 'Deixarás de receber as novidades do Backline.',
+    'No se ha podido guardar. Vuelve a intentarlo.': 'Não foi possível guardar. Tenta outra vez.',
+    '¿Te avisamos cuando {grupo} publique algo o anuncie un concierto?': 'Queres que te avisemos quando {grupo} publicar algo ou anunciar um concerto?',
+    'Activa los avisos en este móvil': 'Ativa as notificações neste telemóvel',
+    'Te avisaremos cuando se apruebe algo de tu ficha, de las novedades de Backline para grupos y de lo que publiquen los grupos que sigues. Nunca de noche.': 'Vamos avisar-te quando algo da tua página for aprovado, das novidades do Backline para bandas e do que publicarem as bandas que segues. Nunca de noite.',
     'Te avisaremos cuando tus grupos publiquen conciertos, discos, vídeos o noticias. Nunca de noche. Para silenciar un grupo, toca la campanita de su ficha.':
       'Vamos avisar-te quando as tuas bandas publicarem concertos, discos, vídeos ou notícias. Nunca de noite. Para silenciar uma banda, toca no sino da página dela.',
     'Como administrador, también te avisaremos de cada solicitud nueva para gestionar o retirar una ficha.':

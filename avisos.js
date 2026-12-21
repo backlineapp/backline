@@ -27,6 +27,10 @@
 // Órdenes que usa el resto de la app:
 //   Avisos.pintar(contenedor)  -> pinta el recuadro de Mis grupos
 //   Avisos.campanita(grupo)    -> botón de la campanita para la ficha
+//   Avisos.ofrecer(grupo)      -> al seguir el primer grupo: ofrece activar
+//                                 los avisos (una sola vez)
+//   Avisos.tarjetaPanel(caja)  -> en Mi panel de los grupos: tarjeta para
+//                                 activar los avisos si este móvil no los tiene
 
 (function () {
   'use strict';
@@ -309,12 +313,51 @@
   function enviarLista(sus, forzar) {
     var json = sus.toJSON();
     var grupos = Seguidos.idsConAvisos();
-    var firma = json.endpoint + '|' + grupos.slice().sort().join(',') + '|' + idCuenta() + (esAdmin() ? '|admin' : '');
+    var firma = json.endpoint + '|' + grupos.slice().sort().join(',') + '|' + idCuenta() + (esAdmin() ? '|admin' : '') + (quiereNovedades() ? '|novedades' : '');
     var ultimo = leer();
     if (!forzar && ultimo.firma === firma && Date.now() - (ultimo.enviado || 0) < REPASO) return Promise.resolve();
     return Nube.apuntarAvisos(json, grupos).then(function () {
+      // Si este móvil quiere las novedades de Backline, se vuelve a decir
+      // (por si es una suscripción nueva, que empieza sin ellas).
+      if (quiereNovedades()) return Nube.avisosNovedades(json, true).catch(function () {});
+    }).then(function () {
       escribir({ firma: firma, enviado: Date.now() });
     });
+  }
+
+  // ---------- Novedades de Backline (casilla del recuadro) ----------
+  // Los comunicados de Backline llegan a quien gestiona una ficha y, si
+  // marca la casilla, a cualquier fan. Empieza sin marcar.
+  var CLAVE_NOVEDADES = 'backline.novedades';
+
+  function quiereNovedades() {
+    try { return localStorage.getItem(CLAVE_NOVEDADES) === '1'; } catch (e) { return false; }
+  }
+
+  function casillaNovedades(sus) {
+    var etiqueta = crear('label', 'avisos-casilla');
+    var casilla = crear('input');
+    casilla.type = 'checkbox';
+    casilla.checked = quiereNovedades();
+    etiqueta.appendChild(casilla);
+    etiqueta.appendChild(crear('span', '', T('Recibir también las novedades de Backline')));
+    casilla.addEventListener('change', function () {
+      var si = casilla.checked;
+      casilla.disabled = true;
+      Nube.avisosNovedades(sus.toJSON(), si).then(function () {
+        try {
+          if (si) localStorage.setItem(CLAVE_NOVEDADES, '1');
+          else localStorage.removeItem(CLAVE_NOVEDADES);
+        } catch (e) { /* nada */ }
+        casilla.disabled = false;
+        avisoBreve(si ? T('Te avisaremos de las novedades de Backline.') : T('Ya no recibirás las novedades de Backline.'));
+      }, function () {
+        casilla.checked = !si;
+        casilla.disabled = false;
+        avisoBreve(T('No se ha podido guardar. Vuelve a intentarlo.'));
+      });
+    });
+    return etiqueta;
   }
 
   // Al seguir, dejar de seguir o silenciar: se envía la lista nueva al poco
@@ -472,6 +515,7 @@
         T('Te avisaremos cuando tus grupos publiquen conciertos, discos, vídeos o noticias. Nunca de noche. Para silenciar un grupo, toca la campanita de su ficha.'));
       c.classList.add('activos');
       if (esAdmin()) c.appendChild(crear('p', 'avisos-nota', T('Como administrador, también te avisaremos de cada solicitud nueva para gestionar o retirar una ficha.')));
+      else c.appendChild(casillaNovedades(sus));
       c.appendChild(boton(T('Desactivar avisos'), 'boton-texto', desactivar));
     } else if (bloqueado) {
       c = caja(T('Avisos bloqueados'), nativa()
@@ -548,6 +592,68 @@
     return b;
   }
 
+  // ---------- Ofrecer los avisos al seguir el primer grupo ----------
+  // Una sola vez por móvil: si dice «Ahora no», no se vuelve a preguntar
+  // (siempre puede activarlos en Mis grupos).
+  var CLAVE_OFRECIDO = 'backline.avisos-ofrecido';
+
+  function yaOfrecido() {
+    try { return localStorage.getItem(CLAVE_OFRECIDO) === '1'; } catch (e) { return true; }
+  }
+
+  function marcarOfrecido() {
+    try { localStorage.setItem(CLAVE_OFRECIDO, '1'); } catch (e) { /* nada */ }
+  }
+
+  function ofrecer(grupo) {
+    if (yaOfrecido() || ocupado || !soportado()) return;
+    Promise.all([suscripcionActual(), bloqueados()]).then(function (r) {
+      var sus = r[0];
+      if (sus || r[1] || yaOfrecido() || document.querySelector('.avisos-oferta')) return;
+      marcarOfrecido();
+      var hoja = crear('div', 'avisos-oferta');
+      hoja.setAttribute('role', 'dialog');
+      hoja.setAttribute('aria-live', 'polite');
+      var icono = crear('span', 'avisos-icono');
+      icono.innerHTML = ICONO;
+      hoja.appendChild(icono);
+      hoja.appendChild(crear('p', 'avisos-oferta-texto', T('¿Te avisamos cuando {grupo} publique algo o anuncie un concierto?', { grupo: grupo.nombre })));
+      var botones = crear('div', 'avisos-oferta-botones');
+      function cerrar() { if (hoja.parentNode) hoja.parentNode.removeChild(hoja); }
+      botones.appendChild(boton(T('Ahora no'), 'boton-secundario', cerrar));
+      var si = boton(T('Activar avisos'), 'boton', function () {
+        cerrar();
+        activar();
+        avisoBreve(T('Activando avisos…'));
+      });
+      si.disabled = false;
+      botones.appendChild(si);
+      hoja.appendChild(botones);
+      document.body.appendChild(hoja);
+    });
+  }
+
+  // ---------- Tarjeta de Mi panel (grupos) ----------
+  // Solo si este móvil no tiene los avisos: así el grupo se entera de cuándo
+  // se aprueba algo y de las novedades de Backline.
+  function tarjetaPanel(contenedor) {
+    if (!soportado()) {
+      if (!enApp() && esIphone() && !instalada()) contenedor.appendChild(instalarPrimero());
+      return;
+    }
+    Promise.all([suscripcionActual(), bloqueados()]).then(function (r) {
+      if (r[0] || r[1] || !contenedor.isConnected) return;
+      // Al activarlos, este recuadro pasa a decir «Avisos activados».
+      contenedorActual = contenedor;
+      contenedor.textContent = '';
+      var c = caja(T('Activa los avisos en este móvil'),
+        T('Te avisaremos cuando se apruebe algo de tu ficha, de las novedades de Backline para grupos y de lo que publiquen los grupos que sigues. Nunca de noche.'));
+      c.open = true;
+      c.appendChild(boton(T('Activar avisos'), 'boton', activar));
+      contenedor.appendChild(c);
+    });
+  }
+
   // ---------- Arranque ----------
 
   Seguidos.alCambiar(alCambiarSeguidos);
@@ -576,6 +682,8 @@
   window.Avisos = {
     pintar: function (contenedor) { pintar(contenedor, '', false); },
     campanita: campanita,
+    ofrecer: ofrecer,
+    tarjetaPanel: tarjetaPanel,
     breve: avisoBreve
   };
 })();

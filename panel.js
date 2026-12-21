@@ -477,6 +477,12 @@
 
     // Grupos: Novedades de Backline (lo que escribe el administrador).
     if (!cuenta.admin) novedadesBackline(contenedor, cuenta);
+    // Grupos sin avisos en este móvil: tarjeta para activarlos.
+    if (!cuenta.admin && window.Avisos && Avisos.tarjetaPanel) {
+      var cajaAvisos = crear('div', 'panel-avisos');
+      contenedor.appendChild(cajaAvisos);
+      Avisos.tarjetaPanel(cajaAvisos);
+    }
 
     // Administrador: Solicitudes (con las pendientes) y Miembros.
     if (cuenta.admin) {

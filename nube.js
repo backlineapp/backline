@@ -33,6 +33,7 @@
 //   Nube.leerSeguidos()                -> los grupos seguidos (u ocultos) guardados en
 //                                         la cuenta de quien ha entrado (lo usa seguidos.js)
 //   Nube.subirSeguidos(filas, borrar)  -> guarda esos cambios en la cuenta (seguidos.js)
+//   Nube.avisosNovedades(sus, si)      -> quiere (o no) las novedades de Backline
 //
 // La clave de abajo es la PÚBLICA (publishable): puede estar a la vista.
 // Lo que protege los datos son las reglas de la base de datos
@@ -564,6 +565,12 @@
     }).then(comprobar);
   }
 
+  // Novedades de Backline: este móvil las quiere (o deja de quererlas).
+  function avisosNovedades(sus, si) {
+    if (!cliente) return sinConexion();
+    return cliente.rpc('avisos_novedades', { p_endpoint: sus.endpoint, p_auth: sus.keys.auth, p_si: !!si }).then(comprobar);
+  }
+
   function borrarAvisos(sus) {
     if (!cliente) return sinConexion();
     return cliente.rpc('avisos_borrar', { p_endpoint: sus.endpoint, p_auth: sus.keys.auth }).then(comprobar);
@@ -727,6 +734,7 @@
     borrarComunicado: borrarComunicado,
     claveAvisos: claveAvisos,
     apuntarAvisos: apuntarAvisos,
+    avisosNovedades: avisosNovedades,
     borrarAvisos: borrarAvisos,
     leerSeguidos: leerSeguidos,
     subirSeguidos: subirSeguidos,
