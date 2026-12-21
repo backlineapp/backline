@@ -1113,7 +1113,8 @@
       b.setAttribute('aria-label', T(sigo ? 'Dejar de seguir a {grupo}' : 'Seguir a {grupo}', { grupo: grupo.nombre }));
     }
     b.addEventListener('click', function () {
-      Seguidos.alternar(grupo.id);
+      // Al seguir (no al dejar de seguir), se ofrecen los avisos una vez.
+      if (Seguidos.alternar(grupo.id) && window.Avisos && Avisos.ofrecer) Avisos.ofrecer(grupo);
       actualizar();
     });
     actualizar();
@@ -1472,7 +1473,8 @@
       b.setAttribute('aria-label', T(sigo ? 'Dejar de seguir a {grupo}' : 'Seguir a {grupo}', { grupo: grupo.nombre }));
     }
     b.addEventListener('click', function () {
-      Seguidos.alternar(grupo.id);
+      // Al seguir (no al dejar de seguir), se ofrecen los avisos una vez.
+      if (Seguidos.alternar(grupo.id) && window.Avisos && Avisos.ofrecer) Avisos.ofrecer(grupo);
       actualizar();
     });
     actualizar();
