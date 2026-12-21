@@ -1600,6 +1600,7 @@ a.volver { display: inline-block; text-decoration: none; }
 }
 .comunicado-texto { margin: 0; font-size: 14px; line-height: 1.5; color: var(--texto); white-space: pre-line; }
 .comunicado-fecha { margin: 0; font-size: 12px; color: var(--tenue); }
+.comunicado-boton { text-decoration: none; text-align: center; margin: 4px 0; }
 .comunicado .boton-pequeno { align-self: flex-start; }
 
 /* Estado de una solicitud */

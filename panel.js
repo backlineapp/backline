@@ -1581,6 +1581,28 @@
     try { localStorage.setItem(claveVisto(cuenta), iso); } catch (e) { /* nada */ }
   }
 
+  // Texto de un comunicado. Una línea con la forma [Texto](#/ruta) o
+  // [Texto](https://…) se pinta como botón: las rutas #/… abren esa
+  // pantalla dentro de la app; las direcciones web, en el navegador.
+  function textoComunicado(caja, texto) {
+    var parrafo = [];
+    function soltar() {
+      var t = parrafo.join('\n').trim();
+      if (t) caja.appendChild(crear('p', 'comunicado-texto', t));
+      parrafo = [];
+    }
+    String(texto || '').split('\n').forEach(function (linea) {
+      var m = linea.trim().match(/^\[([^\]]+)\]\((#\/[^)\s]+|https:\/\/[^)\s]+)\)$/);
+      if (!m) { parrafo.push(linea); return; }
+      soltar();
+      var a = crear('a', 'boton boton-ancho comunicado-boton', m[1]);
+      a.href = m[2];
+      if (m[2].indexOf('#/') !== 0) { a.target = '_blank'; a.rel = 'noopener'; }
+      caja.appendChild(a);
+    });
+    soltar();
+  }
+
   // Recuadro de Mi panel de los grupos: los 3 últimos comunicados. Si no hay
   // ninguno, no se muestra nada.
   function novedadesBackline(contenedor, cuenta) {
@@ -1601,7 +1623,7 @@
         cab.appendChild(crear('h3', 'comunicado-titulo', c.titulo));
         if (nuevo) cab.appendChild(crear('span', 'comunicado-nuevo', T('Nuevo')));
         art.appendChild(cab);
-        art.appendChild(crear('p', 'comunicado-texto', c.texto));
+        textoComunicado(art, c.texto);
         art.appendChild(crear('p', 'comunicado-fecha', fechaHora(c.creado)));
         caja.appendChild(art);
       });
@@ -1622,7 +1644,7 @@
     var titulo = entrada('text', '', { maxlength: '80', autocomplete: 'off', placeholder: 'Ej.: Nueva función: Kit para vuestra web' });
     var texto = areaTexto('', { maxlength: '2000', rows: '6', placeholder: 'Lo que quieras contarles' });
     form.appendChild(campo('Título', titulo, 'Es lo que se lee en el aviso del móvil. Corto.'));
-    form.appendChild(campo('Texto', texto));
+    form.appendChild(campo('Texto', texto, 'Para un botón, una línea así: [Ver Lo mejor de 2026 →](#/lo-mejor)'));
     var enviar = crear('button', 'boton boton-ancho', 'Enviar a los grupos');
     enviar.type = 'submit';
     form.appendChild(enviar);
@@ -1661,7 +1683,7 @@
       lista.forEach(function (c) {
         var li = crear('li', 'comunicado');
         li.appendChild(crear('h3', 'comunicado-titulo', c.titulo));
-        li.appendChild(crear('p', 'comunicado-texto', c.texto));
+        textoComunicado(li, c.texto);
         li.appendChild(crear('p', 'comunicado-fecha', fechaHora(c.creado)));
         li.appendChild(boton('Borrar', 'boton-secundario boton-pequeno peligro', function (e) {
           if (!confirm('¿Borrar «' + c.titulo + '»? Los grupos dejarán de verlo en su panel.')) return;
