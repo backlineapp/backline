@@ -28,6 +28,7 @@
 //   Nube.claveAvisos()                 -> clave pública de los avisos al móvil
 //   Nube.apuntarAvisos(sus, grupos)    -> apunta este móvil (o le cambia la lista)
 //   Nube.borrarAvisos(sus)             -> borra este móvil de los avisos
+//   Nube.avisosNovedades(sus, si)      -> quiere (o no) las novedades de Backline
 //
 // La clave de abajo es la PÚBLICA (publishable): puede estar a la vista.
 // Lo que protege los datos son las reglas de la base de datos
@@ -541,6 +542,12 @@
     }).then(comprobar);
   }
 
+  // Novedades de Backline: este móvil las quiere (o deja de quererlas).
+  function avisosNovedades(sus, si) {
+    if (!cliente) return sinConexion();
+    return cliente.rpc('avisos_novedades', { p_endpoint: sus.endpoint, p_auth: sus.keys.auth, p_si: !!si }).then(comprobar);
+  }
+
   function borrarAvisos(sus) {
     if (!cliente) return sinConexion();
     return cliente.rpc('avisos_borrar', { p_endpoint: sus.endpoint, p_auth: sus.keys.auth }).then(comprobar);
@@ -582,6 +589,7 @@
     borrarComunicado: borrarComunicado,
     claveAvisos: claveAvisos,
     apuntarAvisos: apuntarAvisos,
+    avisosNovedades: avisosNovedades,
     borrarAvisos: borrarAvisos
   };
 })();
