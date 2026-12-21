@@ -16,9 +16,10 @@
 //   6. Avisa a quien acaba de ser aprobado para gestionar una ficha:
 //      "Backline · Ya gestionáis la ficha de Dry River"
 //      (avisos_preparar_aprobaciones: solo a sus móviles, nunca de noche).
-//   7. Avisa a quienes gestionan alguna ficha de cada comunicado del
-//      administrador: "Backline · [título]" (avisos_preparar_comunicados:
-//      uno por móvil, nunca de noche).
+//   7. Avisa a quienes gestionan alguna ficha, y a los fans que marcaron
+//      «Novedades de Backline», de cada comunicado del administrador:
+//      "Backline · [título]" (avisos_preparar_comunicados: uno por móvil,
+//      nunca de noche). Si trae un botón [Texto](#/ruta), abre esa pantalla.
 //   8. Avisa al administrador de cada denuncia nueva de una publicación:
 //      "Backline · Denuncia en Dry River" (avisos_preparar_denuncias).
 //   9. Borra los móviles que ya no aceptan avisos.
@@ -555,12 +556,17 @@ export function componerAprobacion(nombre: string, a: Aprobacion, idioma: Idioma
   };
 }
 
-// Comunicado del administrador a los grupos: abre Mi panel, donde se lee entero.
+// Comunicado del administrador («Novedades de Backline»): a los grupos y a
+// los fans que marcaron la casilla. Si el texto trae un botón
+// [Texto](#/ruta), el aviso abre esa pantalla; si no, Mi panel.
+const BOTON = /^\s*\[[^\]]+\]\((#\/[a-z0-9/_-]+)\)\s*$/im;
 export function componerComunicado(c: Comunicado): Aviso {
+  const boton = BOTON.exec(c.texto || "");
+  const texto = (c.texto || "").replace(/^\s*\[[^\]]+\]\([^)\s]+\)\s*$/gm, "");
   return {
     titulo: `Backline · ${c.titulo}`,
-    texto: extracto(c.texto) || "Toca para leerlo en tu panel.",
-    ruta: "#/panel",
+    texto: extracto(texto) || "Toca para verlo.",
+    ruta: boton ? boton[1] : "#/panel",
     etiqueta: "comunicado-" + c.id,
   };
 }
